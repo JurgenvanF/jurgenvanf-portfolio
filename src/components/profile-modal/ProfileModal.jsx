@@ -1,7 +1,6 @@
 import "./ProfileModal.scss";
 import { useCallback, useEffect, useRef, useState } from "react";
 import profile2 from "../../assets/profilepicture2.jpg";
-import madridStreet from "../../assets/madrid-street.jpg";
 import { Cake, MapPin, Mail, X } from "lucide-react";
 import useScrollLock from "../../hooks/useScrollLock";
 import useEscapeKey from "../../hooks/useEscapeKey";
@@ -118,15 +117,6 @@ function ProfileModal({ isModalOpen, closeModal }) {
             groei enorm heeft versterkt. Van nature ben ik rustig en werk ik
             graag geconcentreerd door, soms zó gefocust dat ik de tijd vergeet.
           </p>
-          <figure className="profile-modal__figure">
-            <img
-              src={madridStreet}
-              alt="Een straat in Madrid met een rode kerktoren op de achtergrond"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>Madrid, tijdens mijn Minor</figcaption>
-          </figure>
         </div>
       </div>
     </div>

@@ -34,6 +34,24 @@
     box-shadow: var(--shadow-card);
   }
 
+  // A small second photo that overlaps the corner of the first
+  &__second {
+    position: absolute;
+    right: -8%;
+    bottom: -4%;
+    width: 36%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 62%;
+    border: 6px solid var(--color-bg);
+    border-radius: 18px;
+    box-shadow: var(--shadow-card);
+
+    @media (max-width: 860px) {
+      right: -2%;
+    }
+  }
+
   &__eyebrow {
     display: flex;
     align-items: center;

@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import profile from "../../assets/madrid-portrait.jpg";
+import street from "../../assets/madrid-street.jpg";
 import Button from "../button/Button";
 import "./AboutTeaser.scss";
 
@@ -13,6 +14,13 @@ export default function AboutTeaser({ onOpen }) {
           className="about-teaser__image"
           src={profile}
           alt="Jurgen van Fraeijenhove in Madrid, in de avond"
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          className="about-teaser__second"
+          src={street}
+          alt="Een straat in Madrid met een rode kerktoren"
           loading="lazy"
           decoding="async"
         />
