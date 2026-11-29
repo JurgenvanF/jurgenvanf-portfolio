@@ -9,3 +9,38 @@
     gap: 30px;
   }
 }
+
+// The description on the left and the photo of the class on the right
+.study-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 1rem 2.5rem;
+  align-items: start;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+
+  &__figure {
+    margin: 25px 0 15px;
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    figcaption {
+      margin-top: 0.5rem;
+      color: var(--color-text-secondary);
+      font-size: var(--text-xs);
+    }
+  }
+
+  // The description keeps its own width inside the column
+  .card-body__description {
+    max-width: none;
+  }
+}
