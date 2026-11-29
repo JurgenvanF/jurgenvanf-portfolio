@@ -38,7 +38,7 @@ export default function HeadScene({ visible, active, onReady }) {
   return (
     <Canvas
       className={`head-viewer__scene ${visible ? "head-viewer__scene--visible" : ""}`}
-      camera={{ position: [0, 0, 3] }}
+      camera={{ position: [0, 0, 3.6] }}
       dpr={[1, 2]}
       // Fill the container (R3F otherwise applies its own inline sizing)
       style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
