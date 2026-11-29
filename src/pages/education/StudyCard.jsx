@@ -60,24 +60,28 @@ export default function StudyCard({ study, openId, onToggle, onOpenPdf }) {
 
       <CardBody>
         <div className="study-intro">
-          {study.photo && (
-            <figure className="study-intro__figure">
-              <img
-                src={study.photo.src}
-                alt={study.photo.alt}
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption>{study.photo.caption}</figcaption>
-            </figure>
-          )}
+          <p className="card-body__description">{study.description}</p>
 
-          <div className="study-intro__text">
-            <p className="card-body__description">{study.description}</p>
-            <CardFocus title="Specialisatie">{study.focus}</CardFocus>
-            <CardList icon={Award} title="Prestaties" items={study.list} />
+          <div className="study-intro__grid">
+            {study.photo && (
+              <figure className="study-intro__figure">
+                <img
+                  src={study.photo.src}
+                  alt={study.photo.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>{study.photo.caption}</figcaption>
+              </figure>
+            )}
+
+            <div className="study-intro__side">
+              <CardFocus title="Specialisatie">{study.focus}</CardFocus>
+              <CardList icon={Award} title="Prestaties" items={study.list} />
+            </div>
           </div>
         </div>
+
         {study.accordionSections?.map((section) => (
           <div key={section.sectionTitle}>
             <div className="accordion__section-title">

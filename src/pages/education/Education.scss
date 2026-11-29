@@ -10,47 +10,43 @@
   }
 }
 
-// The photo runs up to the left edge of the card, the text sits beside it.
-// The negative margins cancel the padding of the card body.
+// The description on top, then the photo in full beside the specialisation
+// and the achievements
 .study-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  margin: -20px -30px 0;
-
-  @media (max-width: 900px) {
-    grid-template-columns: 1fr;
+  .card-body__description {
+    max-width: 80ch;
   }
 
-  &__text {
-    padding: 20px 30px 0 2.5rem;
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 1rem 2.5rem;
+    align-items: start;
 
     @media (max-width: 900px) {
-      padding: 20px 30px 0;
+      grid-template-columns: 1fr;
     }
   }
 
-  .card-body__description {
-    max-width: none;
-  }
-
-  // The photo is shown in full. The panel beside the text takes the color of
-  // the card header, so any room under the photo looks intended.
   &__figure {
-    display: flex;
-    flex-direction: column;
     margin: 0;
-    background: var(--accent-header-bg);
 
     img {
       display: block;
       width: 100%;
       height: auto;
+      border-radius: 14px;
     }
 
     figcaption {
-      padding: 0.75rem 1rem;
+      margin-top: 0.6rem;
       color: var(--color-text-secondary);
       font-size: var(--text-xs);
     }
+  }
+
+  // The specialisation box has its own spacing, so line it up with the photo
+  &__side .card-focus {
+    margin-top: 0;
   }
 }
