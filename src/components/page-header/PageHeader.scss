@@ -5,6 +5,18 @@
   padding: clamp(3rem, 6vw, 5rem) 0 1rem;
   text-align: left;
 
+  // With a photo: text on the left, the photo on the right
+  &--with-image {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: center;
+    gap: 2.5rem 4rem;
+
+    @media (max-width: 900px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
   &__eyebrow {
     display: flex;
     align-items: center;
@@ -32,5 +44,31 @@
     margin: 1.25rem 0 0;
     font-size: var(--text-lg);
     line-height: 1.6;
+  }
+
+  // The photo with a tinted block in the accent color behind it
+  &__figure {
+    position: relative;
+    margin: 0;
+    padding: 0 1.25rem 1.25rem 0;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 1.25rem 0 0 1.25rem;
+      border-radius: 20px;
+      background: color-mix(in srgb, var(--accent-level-bg, var(--color-brand)) 20%, transparent);
+    }
+  }
+
+  &__image {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: 35% 50%;
+    border-radius: 20px;
+    box-shadow: var(--shadow-card);
   }
 }
