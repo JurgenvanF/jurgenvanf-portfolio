@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import "./Home.css";
+import "./Home.scss";
 import {
   GraduationCap,
   Briefcase,
@@ -12,8 +11,10 @@ import {
   Heart,
   User,
 } from "lucide-react";
-import ProfileModal from "../../components/profile-modal/ProfileModal";
 import HeadViewer from "../../components/head-viewer/HeadViewer";
+import ProfileModal from "../../components/profile-modal/ProfileModal";
+import Button from "../../components/button/Button";
+import RouteCard from "./RouteCard";
 import usePageTitle from "../../hooks/usePageTitle";
 import {
   MAIL_LINK,
@@ -44,147 +45,122 @@ const STATS = [
 function Home() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const openModal = () => setIsModalOpen(true);
-  const closeModal = () => setIsModalOpen(false);
-
   usePageTitle("Home");
 
   return (
     <>
       <HeadViewer />
 
-      <h1 className="title__home">Jurgen van Fraeijenhove</h1>
-      <p className="title__semititle">Front-end Designer & Developer 🚀</p>
-      <p className="title__description">
+      <h1 className="home__title">Jurgen van Fraeijenhove</h1>
+      <p className="home__subtitle">Front-end Designer & Developer 🚀</p>
+      <p className="home__description">
         Hallo! 👋 Ik ben een developer met een passie voor design en houd ervan
         om websites te maken en ontwerpen. Wanneer ik niet aan het coderen ben
         speel ik graag een spelletje 🎮
       </p>
 
-      <div className="title__buttons">
-        <a
-          href={MAIL_LINK}
-          className="title__buttons__mail"
-        >
-          <Mail className="title__buttons__mail__icon" />
+      <div className="home__buttons">
+        <Button icon={Mail} href={MAIL_LINK}>
           Let's Chat
-        </a>
-
-        <button onClick={openModal} className="title__buttons__modal">
-          <User className="title__buttons__modal__icon" />
+        </Button>
+        <Button
+          variant="accent"
+          icon={User}
+          onClick={() => setIsModalOpen(true)}
+        >
           Over Mij
-        </button>
-
-        <a
-          href={GITHUB_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="title__buttons__github"
-        >
-          <Github className="title__buttons__github__icon" />
+        </Button>
+        <Button variant="outline" icon={Github} href={GITHUB_URL} external>
           GitHub
-        </a>
+        </Button>
       </div>
 
-      <div className="pageRouting">
-        <Link to="/opleiding" className="pageRouting__education">
-          <GraduationCap className="pageRouting__education__icon" />
-          <br />
-          <h2 className="pageRouting__education__title">Opleiding 🎓</h2>
-          <p className="pageRouting__education__text">
-            Mijn academische avonturen
-          </p>
-        </Link>
-
-        <Link
+      <nav className="home__routes" aria-label="Pagina's">
+        <RouteCard
+          to="/opleiding"
+          theme="education"
+          icon={GraduationCap}
+          title="Opleiding 🎓"
+          text="Mijn academische avonturen"
+        />
+        <RouteCard
           to="/beroep"
-          className={`pageRouting__profession${OPEN_TO_WORK ? " open-position" : ""}`}
-        >
-          {OPEN_TO_WORK && <span className="open-position-icon">🔍</span>}
-          <Briefcase className="pageRouting__profession__icon" />
-          <h2 className="pageRouting__profession__title">Beroep 💼</h2>
-          <p className="pageRouting__profession__text">
-            Waar ik heb gewerkt en wat ik heb gebouwd
-          </p>
-        </Link>
+          theme="profession"
+          icon={Briefcase}
+          title="Beroep 💼"
+          text="Waar ik heb gewerkt en wat ik heb gebouwd"
+          highlight={OPEN_TO_WORK}
+          highlightIcon="🔍"
+        />
+        <RouteCard
+          to="/projecten"
+          theme="projects"
+          icon={Folder}
+          title="Projecten 🎨"
+          text="Coole dingen die ik heb gemaakt"
+        />
+      </nav>
 
-        <Link to="/projecten" className="pageRouting__projects">
-          <Folder className="pageRouting__projects__icon" />
-          <h2 className="pageRouting__projects__title">Projecten 🎨</h2>
-          <p className="pageRouting__projects__text">
-            Coole dingen die ik heb gemaakt
-          </p>
-        </Link>
-      </div>
-
-      <h2 className="skills__title">
-        <Rocket className="skills__icon" />
+      <h2 className="home__section-title">
+        <Rocket className="home__section-icon" aria-hidden="true" />
         Skills & Tech Stack
       </h2>
       <p>Technologieën waar ik mee gewerkt heb</p>
 
-      <div className="skills__container">
+      <ul className="skills">
         {SKILLS.map((skill) => (
-          <div className="skills__container__item" key={skill.key}>
-            <span className={`skills__container__text ${skill.key}`}>
+          <li className="skills__item" key={skill.key}>
+            <span
+              className="skills__text"
+              style={{ "--skill-gradient": `var(--grad-${skill.key})` }}
+            >
               {skill.label}
             </span>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
 
-      <div className="data__container">
+      <ul className="stats">
         {STATS.map((stat) => (
-          <div className="data__container__item" key={stat.key}>
-            <span className="data__container__icon">{stat.icon}</span>
-            <br />
-            <span className={`data__container__text ${stat.key}`}>
+          <li className="stats__item" key={stat.key}>
+            <span className="stats__icon" aria-hidden="true">
+              {stat.icon}
+            </span>
+            <span
+              className="stats__value"
+              style={{ "--stat-color": `var(--color-data-${stat.key})` }}
+            >
               {stat.value}
             </span>
-            <p className="data__container__subtext">{stat.label}</p>
-          </div>
+            <p className="stats__label">{stat.label}</p>
+          </li>
         ))}
-      </div>
+      </ul>
 
-      <div className="finish">
-        <Heart className="finish__icon" />
-        <h2 className="finish__text">Ik vind het leuk dat je er bent!</h2>
-        <p className="finish__subtext">
+      <section className="finish">
+        <Heart className="finish__icon" aria-hidden="true" />
+        <h2 className="finish__title">Ik vind het leuk dat je er bent!</h2>
+        <p className="finish__text">
           Heb je een interessant project in gedachten? Of wil je simpelweg
           contact met mij opnemen? Ik sta altijd open voor een praatje!!
         </p>
-        <div className="finish__socialbuttons">
-          <a
-            href={MAIL_LINK}
-            className="finish__buttons mail"
-          >
-            <Mail className="finish__buttons__icon mail" />
+        <div className="finish__buttons">
+          <Button variant="light" icon={Mail} href={MAIL_LINK}>
             Stuur Email
-          </a>
-
-          <a
-            href={LINKEDIN_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="finish__buttons linkedin"
-          >
-            <Linkedin className="finish__buttons__icon linkedin" />
+          </Button>
+          <Button variant="light" icon={Linkedin} href={LINKEDIN_URL} external>
             LinkedIn
-          </a>
-
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="finish__buttons github"
-          >
-            <Github className="finish__buttons__icon github" />
+          </Button>
+          <Button variant="light" icon={Github} href={GITHUB_URL} external>
             GitHub
-          </a>
+          </Button>
         </div>
-      </div>
+      </section>
 
-      <ProfileModal isModalOpen={isModalOpen} closeModal={closeModal} />
+      <ProfileModal
+        isModalOpen={isModalOpen}
+        closeModal={() => setIsModalOpen(false)}
+      />
     </>
   );
 }

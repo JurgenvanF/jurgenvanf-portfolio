@@ -1,0 +1,129 @@
+.profile-modal {
+  position: relative;
+  width: 90%;
+  max-width: 600px;
+  max-height: 90dvh;
+  margin: 0 10px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 12px;
+  background: var(--modal-background);
+  text-align: left;
+
+  &--show {
+    animation: modalPopIn 0.25s ease forwards;
+  }
+
+  &--hide {
+    animation: modalPopOut 0.25s ease forwards;
+  }
+
+  &__overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.5);
+    touch-action: none;
+
+    &--show {
+      animation: fadeIn 0.25s ease forwards;
+    }
+
+    &--hide {
+      animation: fadeOut 0.25s ease forwards;
+    }
+  }
+
+  &__close {
+    position: sticky;
+    top: 10px;
+    right: 15px;
+    float: right;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--modal-content-color);
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+
+  // Name and details on the left, picture on the right
+  &__header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 1.5rem;
+    padding: 2rem 2rem 0.1rem;
+  }
+
+  &__title {
+    grid-column: 1;
+    margin-top: 0;
+  }
+
+  &__info {
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 0.25rem;
+    color: var(--modal-content-color);
+    font-size: 0.875rem;
+  }
+
+  &__icon {
+    margin-right: 0.25rem;
+    padding-right: 10px;
+    vertical-align: middle;
+    color: var(--modal-content-color);
+  }
+
+  &__picture {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: 130px;
+    height: fit-content;
+    border-radius: 20px;
+  }
+
+  &__content {
+    margin-top: 20px;
+    padding: 1rem 2rem;
+    border-top: 1px solid var(--projects-divider);
+
+    p {
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+  }
+
+  @media (max-width: 555px) {
+    &__picture {
+      width: 110px;
+    }
+  }
+
+  // Not enough room beside the text: show the picture above it
+  @media (max-width: 440px) {
+    &__header {
+      grid-template-columns: 1fr;
+      justify-items: center;
+    }
+
+    &__picture {
+      grid-column: 1;
+      grid-row: auto;
+    }
+
+    &__title,
+    &__info {
+      justify-self: start;
+    }
+
+    &__title {
+      margin-top: 10px;
+    }
+  }
+}

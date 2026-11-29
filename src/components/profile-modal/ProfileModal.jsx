@@ -10,7 +10,6 @@ const CLOSE_ANIMATION_MS = 250;
 
 function ProfileModal({ isModalOpen, closeModal }) {
   const [isClosing, setIsClosing] = useState(false);
-  const [imgLoaded, setImgLoaded] = useState(false);
   const closeTimer = useRef(null);
   const closeButtonRef = useRef(null);
 
@@ -21,7 +20,6 @@ function ProfileModal({ isModalOpen, closeModal }) {
     closeTimer.current = setTimeout(() => {
       setIsClosing(false);
       closeModal();
-      setImgLoaded(false); // reset loader for next open
     }, CLOSE_ANIMATION_MS);
   }, [closeModal]);
 
@@ -39,11 +37,11 @@ function ProfileModal({ isModalOpen, closeModal }) {
 
   return (
     <div
-      className={`modal__overlay ${isClosing ? "modal__overlay--hide" : "modal__overlay--show"}`}
+      className={`profile-modal__overlay ${isClosing ? "profile-modal__overlay--hide" : "profile-modal__overlay--show"}`}
       onClick={handleClose}
     >
       <div
-        className={`modal ${isClosing ? "modal--hide" : "modal--show"}`}
+        className={`profile-modal ${isClosing ? "profile-modal--hide" : "profile-modal--show"}`}
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
@@ -51,40 +49,36 @@ function ProfileModal({ isModalOpen, closeModal }) {
       >
         <button
           ref={closeButtonRef}
-          className="modal__close"
+          className="profile-modal__close"
           onClick={handleClose}
           aria-label="Sluiten"
         >
           ✕
         </button>
 
-        <div className="modal__header">
-          <div className="modal__picture-wrapper">
-            {!imgLoaded && <div className="modal__picture-spinner"></div>}
-            <img
-              className="modal__picture"
-              src={profile2}
-              alt="Portret van Jurgen van Fraeijenhove"
-              onLoad={() => setImgLoaded(true)}
-              style={{ display: imgLoaded ? "block" : "none" }}
-            />
-          </div>
+        <div className="profile-modal__header">
+          <img
+            className="profile-modal__picture"
+            src={profile2}
+            alt="Portret van Jurgen van Fraeijenhove"
+            decoding="async"
+          />
 
-          <h2 id="profile-modal-title">Jurgen van Fraeijenhove</h2>
-          <p className="modal__info">
+          <h2 id="profile-modal-title" className="profile-modal__title">Jurgen van Fraeijenhove</h2>
+          <p className="profile-modal__info">
             <span>
-              <Cake size={16} className="modal__icon" /> 2 januari 2002
+              <Cake size={16} className="profile-modal__icon" /> 2 januari 2002
             </span>
             <span>
-              <MapPin size={16} className="modal__icon" /> Terneuzen, Zeeland
+              <MapPin size={16} className="profile-modal__icon" /> Terneuzen, Zeeland
             </span>
             <span>
-              <Mail size={16} className="modal__icon" /> {EMAIL}
+              <Mail size={16} className="profile-modal__icon" /> {EMAIL}
             </span>
           </p>
         </div>
 
-        <div className="modal__content">
+        <div className="profile-modal__content">
           <p>
             Ik ben een afgestudeerde Media Design / ICT-student met een passie
             voor hoe design het gedrag en de ervaring van mensen beïnvloedt.

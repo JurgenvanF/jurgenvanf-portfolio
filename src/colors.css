@@ -45,11 +45,11 @@
   --color-bg-card: white;
   --color-bg-model: #f8fafc;
   --color-bg-toggle: #4f46e5;
+  --color-brand: #7c3aed;
   --color-border-card: #d1d5db;
   --shadow-card: 0 10px 25px rgba(0, 0, 0, 0.08);
   --color-card-bg: white;
-  --color-text-button: #1e293b;
-  --color-bg-focus: #f9f9f9;
+    --color-bg-focus: #f9f9f9;
 }
 
 .dark {
@@ -268,7 +268,7 @@
   --modal-background: #1e1b2e;
   --modal-background-hover: #26223a;
   --modal-content-color: #f3f4f6;
-  --color-finish-background-dark: linear-gradient(to right, #5b21b6, #be185d, #c2410c);
+  --color-finish-background: linear-gradient(to right, #5b21b6, #be185d, #c2410c);
 }
 
 /* ============================================================================
@@ -283,6 +283,9 @@
   --accent-level-bg: var(--color-bg-level--education);
   --accent-bullet: var(--color-bullet--education);
   --accent-focus-border: var(--color-focus-border--education);
+  --accent-card-bg: var(--gradient-card-education);
+  --accent-card-title: var(--gradient-title-education);
+  --accent-border-hover: var(--border-color-education-hover);
 }
 
 [data-theme="profession"] {
@@ -292,9 +295,15 @@
   --accent-level-bg: var(--color-bg-level--profession);
   --accent-bullet: var(--color-bullet--profession);
   --accent-focus-border: var(--color-focus-border--profession);
+  --accent-card-bg: var(--gradient-card-profession);
+  --accent-card-title: var(--gradient-title-profession);
+  --accent-border-hover: var(--border-color-profession-hover);
 }
 
 [data-theme="projects"] {
   --accent-gradient: var(--gradient-projects);
   --accent-title: var(--title-projects);
+  --accent-card-bg: var(--gradient-card-projects);
+  --accent-card-title: var(--gradient-title-projects);
+  --accent-border-hover: var(--border-color-projects-hover);
 }
