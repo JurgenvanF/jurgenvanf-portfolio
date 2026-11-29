@@ -10,26 +10,26 @@
   }
 }
 
-// Two clear columns: the story with the photo on the left, the facts on the
-// right. The accordions below use the full width.
+// The description runs over the full width. Below it the photo sits beside the
+// specialisation and the achievements.
 .study-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 1rem 3rem;
-  align-items: start;
-  margin-bottom: 0.5rem;
-
-  @media (max-width: 900px) {
-    grid-template-columns: 1fr;
-  }
-
   .card-body__description {
     max-width: none;
-    margin-top: 5px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 1rem 3rem;
+    align-items: start;
+
+    @media (max-width: 900px) {
+      grid-template-columns: 1fr;
+    }
   }
 
   &__figure {
-    margin: 1.5rem 0 0;
+    margin: 0;
 
     img {
       display: block;
@@ -45,13 +45,7 @@
     }
   }
 
-  &__side {
-    .card-focus {
-      margin-top: 5px;
-    }
-
-    .card-tags__items {
-      padding-bottom: 0;
-    }
+  &__side .card-focus {
+    margin-top: 0;
   }
 }
