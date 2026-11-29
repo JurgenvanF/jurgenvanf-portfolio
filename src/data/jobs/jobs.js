@@ -1,6 +1,12 @@
+// Official logos of the organisations, shown in the card header
+import infodatekLogo from "../../assets/orgs/infodatek-mark.svg";
+import nedbaseLogo from "../../assets/orgs/nedbase.svg";
+import yoursurpriseLogo from "../../assets/orgs/yoursurprise.svg";
+
 const jobs = [
   {
     id: "infodatek",
+    logo: infodatekLogo,
     status: "active",
     profile: false,
     title: "Product Owner",
@@ -27,6 +33,7 @@ const jobs = [
   },
   {
     id: "nedbase",
+    logo: nedbaseLogo,
     status: "inactive",
     profile: false,
     title: "Frontend Developer",
@@ -53,6 +60,7 @@ const jobs = [
   },
   {
     id: "yoursurprise",
+    logo: yoursurpriseLogo,
     status: "inactive",
     profile: false,
     title: "Software Engineer",

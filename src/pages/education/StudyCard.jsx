@@ -55,6 +55,7 @@ export default function StudyCard({ study, openId, onToggle, onOpenPdf }) {
         tag={study.tag}
         location={study.location}
         date={study.date}
+        logo={study.logo}
       />
 
       <CardBody>

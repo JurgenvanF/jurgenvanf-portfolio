@@ -30,6 +30,7 @@ export default function JobCard({ job, onOpenProfile }) {
           tag={job.tag}
           location={job.location}
           date={job.date}
+          logo={job.logo}
         />
 
         <CardBody>

@@ -1,6 +1,11 @@
+// Official logos of the schools, shown in the card header
+import tilburgLogo from "../../assets/orgs/tilburg-university.svg";
+import hzLogo from "../../assets/orgs/hz.svg";
+
 const studies = [
   {
     id: "tilburg-university",
+    logo: tilburgLogo,
     title: "MSc Communicatie- en Informatiewetenschappen",
     subtitle: "Tilburg University",
     tag: "Master",
@@ -47,6 +52,7 @@ const studies = [
   },
   {
     id: "hz-university-of-applied-sciences",
+    logo: hzLogo,
     title: "HBO-ICT",
     subtitle: "HZ, University of Applied Sciences",
     tag: "Bachelor",
