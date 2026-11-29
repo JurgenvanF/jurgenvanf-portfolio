@@ -1,15 +1,36 @@
-.not-found {
+.error-page {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   align-items: center;
   gap: 3rem 5rem;
   width: min(92%, var(--content-width));
   margin: 0 auto;
-  padding: clamp(3rem, 8vw, 6rem) 0 0;
+  padding: clamp(3rem, 8vw, 6rem) 0;
   text-align: left;
+  // The big number behind the text is larger than the page and gets clipped
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
 
   @media (max-width: 860px) {
     grid-template-columns: 1fr;
+  }
+
+  // The error code as a large, faint shape in the background, like the logos
+  &__watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    color: color-mix(in srgb, var(--color-brand) 10%, transparent);
+    font-family: var(--font-family-serif);
+    font-size: clamp(14rem, 38vw, 34rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    transform: translate(-50%, -50%);
+    user-select: none;
+    pointer-events: none;
+    white-space: nowrap;
   }
 
   &__label {
@@ -40,6 +61,12 @@
     font-weight: 400;
     letter-spacing: -0.025em;
     line-height: 1.05;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
   }
 
   &__text {
