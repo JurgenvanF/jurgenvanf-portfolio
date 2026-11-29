@@ -7,6 +7,7 @@ export default function Button({
   variant = "primary",
   size = "md",
   icon: Icon,
+  iconOnly = false,
   as: Component,
   href,
   external = false,
@@ -14,7 +15,8 @@ export default function Button({
   children,
   ...props
 }) {
-  const classes = `button button--${variant} button--${size} ${className}`.trim();
+  const classes =
+    `button button--${variant} button--${size} ${iconOnly ? "button--icon" : ""} ${className}`.trim();
   const content = (
     <>
       {Icon && <Icon className="button__icon" aria-hidden="true" />}

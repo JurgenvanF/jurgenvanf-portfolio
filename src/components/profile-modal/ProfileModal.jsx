@@ -4,7 +4,7 @@ import profile2 from "../../assets/profilepicture2.jpg";
 import { Cake, MapPin, Mail } from "lucide-react";
 import useScrollLock from "../../hooks/useScrollLock";
 import useEscapeKey from "../../hooks/useEscapeKey";
-import { EMAIL } from "../../data/contact";
+import { EMAIL, LOCATION } from "../../data/contact";
 
 const CLOSE_ANIMATION_MS = 250;
 
@@ -70,7 +70,7 @@ function ProfileModal({ isModalOpen, closeModal }) {
               <Cake size={16} className="profile-modal__icon" /> 2 januari 2002
             </span>
             <span>
-              <MapPin size={16} className="profile-modal__icon" /> Terneuzen, Zeeland
+              <MapPin size={16} className="profile-modal__icon" /> {LOCATION}
             </span>
             <span>
               <Mail size={16} className="profile-modal__icon" /> {EMAIL}

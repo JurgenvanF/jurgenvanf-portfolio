@@ -1,0 +1,56 @@
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  width: min(92%, var(--content-width));
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1.5rem 0.75rem 1.25rem;
+  text-align: center;
+  border: 1px solid var(--color-border-card);
+  border-radius: 20px;
+  background: var(--color-card-bg);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card);
+    }
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 0.5rem;
+    border-radius: 14px;
+    // A soft tint of the accent color behind the icon
+    background: color-mix(in srgb, var(--stat-color) 14%, transparent);
+    color: var(--stat-color);
+  }
+
+  &__value {
+    color: var(--stat-color);
+    font-size: clamp(1.75rem, 7vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  &__label {
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+  }
+}

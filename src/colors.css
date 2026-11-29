@@ -53,6 +53,7 @@
 }
 
 .dark {
+  --color-brand: #a78bfa;
   --color-text-primary: #f9fafb;
   --color-text-secondary: #d1d5db;
   --color-bg-navbar: #1f2937;
@@ -245,7 +246,7 @@
   --grad-sql: linear-gradient(to right, #22d3ee, #3b82f6);
   --grad-git: linear-gradient(to right, #a78bfa, #ec4899);
   --grad-ux: linear-gradient(to right, #fda4af, #fb923c);
-  --color-finish-background: linear-gradient(to right, #7c3aed, #ec4899, #f97316);
+  --color-finish-background: linear-gradient(to right, #6d28d9, #be185d, #c2410c);
   --modal-border: #e9d5ff;
   --modal-border-hover: #d8b4fe;
   --modal-background: #ffffff;

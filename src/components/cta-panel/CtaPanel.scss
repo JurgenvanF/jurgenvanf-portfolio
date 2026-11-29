@@ -1,0 +1,48 @@
+.cta-panel {
+  width: min(90%, 1000px);
+  margin: 0 auto;
+  padding: 3.5rem 2rem;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--color-finish-background);
+  color: var(--color-text-white);
+  box-shadow: var(--shadow-card);
+
+  &__icon {
+    width: 72px;
+    height: 72px;
+    color: var(--color-text-white);
+    fill: var(--color-text-white);
+    animation: floatBetter 3s ease-in-out infinite;
+  }
+
+  &__title {
+    margin: 1.25rem 0 0;
+    color: var(--color-text-white);
+    font-family: var(--font-family-serif);
+    font-size: var(--text-3xl);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  &__text {
+    max-width: 38rem;
+    margin: 1rem auto 0;
+    color: var(--color-text-white);
+    font-size: var(--text-lg);
+    opacity: 0.95;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 700px) {
+    padding: 2.75rem 1.25rem;
+  }
+}
