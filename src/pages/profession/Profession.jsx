@@ -15,7 +15,7 @@ const SUMMARY = [
 ];
 
 function Profession() {
-  usePageTitle("Beroep 💼");
+  usePageTitle("Beroep");
 
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -23,7 +23,7 @@ function Profession() {
     <div data-theme="profession">
       <PageHeader
         icon={Briefcase}
-        title="Beroep 💼"
+        title="Beroep"
         subtitle="Dit is mijn werkervaring!"
       />
 

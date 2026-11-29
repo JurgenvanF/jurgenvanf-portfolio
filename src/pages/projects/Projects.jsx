@@ -9,13 +9,13 @@ import usePageTitle from "../../hooks/usePageTitle";
 import { GITHUB_URL } from "../../data/contact";
 
 function Projects() {
-  usePageTitle("Projecten 🎨");
+  usePageTitle("Projecten");
 
   return (
     <div data-theme="projects">
       <PageHeader
         icon={Folder}
-        title="Projecten 🎨"
+        title="Projecten"
         subtitle="Dit zijn een aantal grote projecten die ik gedaan heb!"
       />
 

@@ -9,7 +9,7 @@ import studies from "../../data/studies/studies.js";
 import usePageTitle from "../../hooks/usePageTitle.js";
 
 function Education() {
-  usePageTitle("Opleiding 🎓");
+  usePageTitle("Opleiding");
 
   // Only one accordion item is open at a time, across all studies
   const [openId, setOpenId] = useState(null);
@@ -21,7 +21,7 @@ function Education() {
     <div data-theme="education">
       <PageHeader
         icon={GraduationCap}
-        title="Opleiding 🎓"
+        title="Opleiding"
         subtitle="Deze opleidingen heb ik gevolgd!"
       />
 

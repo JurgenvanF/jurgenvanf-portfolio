@@ -5,7 +5,7 @@ import Button from "../../components/button/Button";
 import usePageTitle from "../../hooks/usePageTitle";
 
 export default function NotFound() {
-  usePageTitle("404 👻");
+  usePageTitle("Pagina niet gevonden");
 
   return (
     <div className="not-found">

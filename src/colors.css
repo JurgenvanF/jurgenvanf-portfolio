@@ -6,9 +6,9 @@
 
 /* ---- Typography ---- */
 :root {
-  --font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --font-family: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-family-serif: "Young Serif", serif;
-  --line-height: 1.5;
+  --line-height: 1.6;
   --font-weight: 400;
 }
 

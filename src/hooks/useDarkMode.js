@@ -2,30 +2,47 @@ import { useState, useEffect } from "react";
 
 const STORAGE_KEY = "darkMode";
 
-// The saved choice wins, otherwise follow the system preference
-function readInitialValue() {
+function readSavedChoice() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved !== null) return saved === "true";
   } catch {
     // localStorage can be unavailable (private mode, blocked storage)
   }
-  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  return null;
 }
 
+// The saved choice wins, otherwise follow the system preference
 export default function useDarkMode() {
-  const [darkMode, setDarkMode] = useState(readInitialValue);
+  const [darkMode, setDarkMode] = useState(
+    () => readSavedChoice() ?? window.matchMedia("(prefers-color-scheme: dark)").matches,
+  );
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", darkMode);
-    try {
-      localStorage.setItem(STORAGE_KEY, darkMode);
-    } catch {
-      // ignore storage errors
-    }
   }, [darkMode]);
 
-  const toggleDarkMode = () => setDarkMode((value) => !value);
+  // Follow the system while the visitor has not chosen
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = (e) => {
+      if (readSavedChoice() === null) setDarkMode(e.matches);
+    };
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
+
+  const toggleDarkMode = () => {
+    setDarkMode((value) => {
+      const next = !value;
+      try {
+        localStorage.setItem(STORAGE_KEY, next);
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
 
   return [darkMode, toggleDarkMode];
 }

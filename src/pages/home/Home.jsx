@@ -80,14 +80,14 @@ function Home() {
           to="/opleiding"
           theme="education"
           icon={GraduationCap}
-          title="Opleiding 🎓"
+          title="Opleiding"
           text="Mijn academische avonturen"
         />
         <RouteCard
           to="/beroep"
           theme="profession"
           icon={Briefcase}
-          title="Beroep 💼"
+          title="Beroep"
           text="Waar ik heb gewerkt en wat ik heb gebouwd"
           highlight={OPEN_TO_WORK}
           highlightIcon="🔍"
@@ -96,7 +96,7 @@ function Home() {
           to="/projecten"
           theme="projects"
           icon={Folder}
-          title="Projecten 🎨"
+          title="Projecten"
           text="Coole dingen die ik heb gemaakt"
         />
       </nav>
