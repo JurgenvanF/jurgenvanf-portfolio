@@ -151,7 +151,7 @@
 
   &__focus {
     margin: 2rem 0;
-    background: var(--color-bg-specialization);
+    background: var(--color-bg-focus);
     padding: 0.75rem 1rem;
     border-radius: 4px;
 
@@ -220,10 +220,10 @@
       &__item {
         border: 1px solid var(--color-border-card);
         border-radius: calc(0.625rem - 2px);
-        color: var(--color-course-text);
+        color: var(--color-tag-text);
         font-size: 0.9rem;
         padding: 2px 8px;
-        background: var(--color-course-background);
+        background: var(--color-tag-background);
         transition: all 0.2s ease;
 
         &::marker {
