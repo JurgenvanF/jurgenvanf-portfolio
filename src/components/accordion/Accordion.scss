@@ -13,7 +13,6 @@
   &__item {
     border-top: 1px solid var(--color-border-card);
     padding: 15px 0;
-    cursor: pointer;
     transition: all 0.2s ease;
 
     &:last-child {
@@ -25,6 +24,13 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
     font-weight: 600;
     color: var(--color-text-primary);
 

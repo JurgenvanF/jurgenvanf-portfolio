@@ -7,6 +7,52 @@ import {
   Lock,
 } from "lucide-react";
 
+const SELF_HOST = "jurgenvanfraeijenhove.nl";
+
+function isYoutube(url) {
+  return url.includes("youtube.com") || url.includes("youtu.be");
+}
+
+function DemoButton({ demo }) {
+  // Not defined at all: render nothing
+  if (demo === undefined) return null;
+
+  // Defined but unavailable
+  if (!demo) {
+    return (
+      <div className="projects__button__demo hide">
+        <ExternalLink className="projects__button__demo__icon" />
+        Open
+      </div>
+    );
+  }
+
+  // The visitor is already on this site
+  if (demo.includes(SELF_HOST)) {
+    return (
+      <div className="projects__button__demo disable">
+        <MonitorCheck className="projects__button__demo__icon" />
+        Je bent er al
+      </div>
+    );
+  }
+
+  const youtube = isYoutube(demo);
+  const Icon = youtube ? Youtube : ExternalLink;
+
+  return (
+    <a
+      href={demo}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="projects__button__demo"
+    >
+      <Icon className="projects__button__demo__icon" />
+      {youtube ? "Demo" : "Open"}
+    </a>
+  );
+}
+
 function ProjectCard({ project }) {
   return (
     <div className="projects__container__item">
@@ -15,25 +61,27 @@ function ProjectCard({ project }) {
         className="projects__picture"
         src={project.image}
         alt={project.alt}
+        loading="lazy"
+        decoding="async"
       />
       <h3 className="projects__name">{project.title}</h3>
       <p className="projects__description">{project.description}</p>
 
-      {project.highlights && project.highlights.length > 0 && (
+      {project.highlights?.length > 0 && (
         <>
           <p className="projects__highlights">Belangrijkste punten</p>
           <ul className="projects__highlights__list">
-            {project.highlights.map((item, i) => (
-              <li key={i}>{item}</li>
+            {project.highlights.map((item) => (
+              <li key={item}>{item}</li>
             ))}
           </ul>
         </>
       )}
 
-      {project.tech && project.tech.length > 0 && (
+      {project.tech?.length > 0 && (
         <div className="projects__tech">
-          {project.tech.map((tech, i) => (
-            <div key={i} className="projects__tech__item">
+          {project.tech.map((tech) => (
+            <div key={tech} className="projects__tech__item">
               {tech}
             </div>
           ))}
@@ -58,42 +106,7 @@ function ProjectCard({ project }) {
               Code
             </a>
           )}
-
-          {project.demo !== undefined &&
-            (project.demo ? (
-              project.demo.includes("jurgenvanfraeijenhove.nl") ? (
-                <div className="projects__button__demo disable">
-                  <MonitorCheck className="projects__button__demo__icon" />
-                  Je bent er al
-                </div>
-              ) : project.demo.includes("youtube.com") ||
-                project.demo.includes("youtu.be") ? (
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="projects__button__demo"
-                >
-                  <Youtube className="projects__button__demo__icon" />
-                  Demo
-                </a>
-              ) : (
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="projects__button__demo"
-                >
-                  <ExternalLink className="projects__button__demo__icon" />
-                  Open
-                </a>
-              )
-            ) : (
-              <div className="projects__button__demo hide">
-                <ExternalLink className="projects__button__demo__icon" />
-                Open
-              </div>
-            ))}
+          <DemoButton demo={project.demo} />
         </div>
       )}
     </div>

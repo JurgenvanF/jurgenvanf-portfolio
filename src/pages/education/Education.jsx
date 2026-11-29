@@ -1,5 +1,5 @@
 import "./Education.scss";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { GraduationCap, Award } from "lucide-react";
 
@@ -9,11 +9,10 @@ import CardBody from "../../components/card/card-body/CardBody.jsx";
 import Accordion from "../../components/accordion/Accordion.jsx";
 import PdfModal from "../../components/pdf-modal/PdfModal.jsx";
 import studies from "../../data/studies/studies.js";
+import usePageTitle from "../../hooks/usePageTitle.js";
 
 function Education() {
-  useEffect(() => {
-    document.title = "Portfolio | Opleiding 🎓";
-  }, []);
+  usePageTitle("Opleiding 🎓");
 
   const [openIndex, setOpenIndex] = useState(null);
   const [showPdfModal, setShowPdfModal] = useState(false);
@@ -45,8 +44,8 @@ function Education() {
 
         <div className="education__container__items">
           {studies.map((study, studyIndex) => (
-            <div className="education__container__item" key={studyIndex}>
-              <Card study={study}>
+            <div className="education__container__item" key={study.title}>
+              <Card>
                 <div className="card__header">
                   <CardHeader
                     color={color}

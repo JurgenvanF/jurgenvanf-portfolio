@@ -1,3 +1,4 @@
+import { useId } from "react";
 import "./Accordion.scss";
 
 export default function Accordion({
@@ -7,13 +8,17 @@ export default function Accordion({
   onToggle,
   children,
 }) {
+  const contentId = useId();
+
   return (
-    <div
-      className={`accordion__item ${isOpen ? "accordion__item--open" : ""}`}
-      onClick={onToggle}
-    >
-      {/* Header */}
-      <div className="accordion__header">
+    <div className={`accordion__item ${isOpen ? "accordion__item--open" : ""}`}>
+      <button
+        type="button"
+        className="accordion__header"
+        onClick={onToggle}
+        aria-expanded={isOpen}
+        aria-controls={contentId}
+      >
         <span className="accordion__header-title">{sectionTitle}</span>
         <svg
           className={`accordion__header-triangle accordion__header-triangle__${color} ${isOpen ? "accordion__header-triangle--rotated" : ""}`}
@@ -25,10 +30,12 @@ export default function Accordion({
         >
           <path d="M8 5l8 7-8 7z" />
         </svg>
-      </div>
+      </button>
 
-      {/* Content */}
-      <div className="accordion__content">{children}</div>
+      {/* "inert" keeps links in a collapsed panel out of the tab order */}
+      <div id={contentId} className="accordion__content" inert={!isOpen}>
+        {children}
+      </div>
     </div>
   );
 }

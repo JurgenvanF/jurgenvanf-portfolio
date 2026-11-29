@@ -1,12 +1,10 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { House, Ghost } from "lucide-react";
 import "./NotFound.css";
+import usePageTitle from "../../hooks/usePageTitle";
 
 export default function NotFound() {
-  useEffect(() => {
-    document.title = "Portfolio | 404 👻";
-  }, []);
+  usePageTitle("404 👻");
 
   return (
     <div className="error-page">

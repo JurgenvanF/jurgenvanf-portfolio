@@ -1,18 +1,13 @@
 import "./Projects.scss";
-import { useEffect } from "react";
-import {
-  Folder,
-  Github,
-  Code2,
-} from "lucide-react";
+import { Folder, Github, Code2 } from "lucide-react";
 
 import projects from "../../data/projects/projects";
 import ProjectCard from "../../components/card/project-card/ProjectCard";
+import usePageTitle from "../../hooks/usePageTitle";
+import { GITHUB_URL } from "../../data/contact";
 
 function Projects() {
-  useEffect(() => {
-    document.title = "Portfolio | Projecten 🎨";
-  }, []);
+  usePageTitle("Projecten 🎨");
 
   return (
     <>
@@ -23,7 +18,7 @@ function Projects() {
       <div className="projects__container">
         <div className="projects__container__items">
           {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+            <ProjectCard key={project.title} project={project} />
           ))}
         </div>
       </div>
@@ -36,7 +31,7 @@ function Projects() {
           mijn studie
         </p>
         <a
-          href="https://github.com/JurgenvanF"
+          href={GITHUB_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="projects__github__button"

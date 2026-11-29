@@ -1,40 +1,39 @@
 import "./ProfileModal.scss";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import profile2 from "../../assets/profilepicture2.jpg";
 import { Cake, MapPin, Mail } from "lucide-react";
+import useScrollLock from "../../hooks/useScrollLock";
+import useEscapeKey from "../../hooks/useEscapeKey";
+import { EMAIL } from "../../data/contact";
+
+const CLOSE_ANIMATION_MS = 250;
 
 function ProfileModal({ isModalOpen, closeModal }) {
   const [isClosing, setIsClosing] = useState(false);
-  const [imgLoaded, setImgLoaded] = useState(false); // ← track image
+  const [imgLoaded, setImgLoaded] = useState(false);
+  const closeTimer = useRef(null);
+  const closeButtonRef = useRef(null);
 
-  useEffect(() => {
-    if (isModalOpen) {
-      const scrollY = window.scrollY;
-      document.body.style.position = "fixed";
-      document.body.style.top = `-${scrollY}px`;
-      document.body.style.left = "0";
-      document.body.style.right = "0";
-      document.body.style.width = "100%";
+  useScrollLock(isModalOpen);
 
-      return () => {
-        document.body.style.position = "";
-        document.body.style.top = "";
-        document.body.style.left = "";
-        document.body.style.right = "";
-        document.body.style.width = "";
-        window.scrollTo(0, scrollY);
-      };
-    }
-  }, [isModalOpen]);
-
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     setIsClosing(true);
-    setTimeout(() => {
+    closeTimer.current = setTimeout(() => {
       setIsClosing(false);
       closeModal();
       setImgLoaded(false); // reset loader for next open
-    }, 250);
-  };
+    }, CLOSE_ANIMATION_MS);
+  }, [closeModal]);
+
+  useEscapeKey(isModalOpen && !isClosing, handleClose);
+
+  // Move focus into the dialog when it opens
+  useEffect(() => {
+    if (isModalOpen) closeButtonRef.current?.focus();
+  }, [isModalOpen]);
+
+  // Clear a pending close animation when unmounting
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
 
   if (!isModalOpen) return null;
 
@@ -46,8 +45,16 @@ function ProfileModal({ isModalOpen, closeModal }) {
       <div
         className={`modal ${isClosing ? "modal--hide" : "modal--show"}`}
         onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="profile-modal-title"
       >
-        <button className="modal__close" onClick={handleClose}>
+        <button
+          ref={closeButtonRef}
+          className="modal__close"
+          onClick={handleClose}
+          aria-label="Sluiten"
+        >
           ✕
         </button>
 
@@ -57,13 +64,13 @@ function ProfileModal({ isModalOpen, closeModal }) {
             <img
               className="modal__picture"
               src={profile2}
-              alt="Profile"
+              alt="Portret van Jurgen van Fraeijenhove"
               onLoad={() => setImgLoaded(true)}
               style={{ display: imgLoaded ? "block" : "none" }}
             />
           </div>
 
-          <h2>Jurgen van Fraeijenhove</h2>
+          <h2 id="profile-modal-title">Jurgen van Fraeijenhove</h2>
           <p className="modal__info">
             <span>
               <Cake size={16} className="modal__icon" /> 2 januari 2002
@@ -72,7 +79,7 @@ function ProfileModal({ isModalOpen, closeModal }) {
               <MapPin size={16} className="modal__icon" /> Terneuzen, Zeeland
             </span>
             <span>
-              <Mail size={16} className="modal__icon" /> jurgenvanf@gmail.com
+              <Mail size={16} className="modal__icon" /> {EMAIL}
             </span>
           </p>
         </div>
