@@ -1,0 +1,85 @@
+.about-teaser {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 3rem clamp(2rem, 6vw, 5rem);
+  width: min(92%, var(--content-width));
+  margin: 0 auto;
+  text-align: left;
+
+  // The photo with a tinted block behind it, mirrored from the hero
+  &__photo {
+    position: relative;
+    width: min(100%, 440px);
+    aspect-ratio: 1;
+    justify-self: center;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 9% 9% 0 0;
+      border-radius: 28px;
+      background: color-mix(in srgb, var(--color-accent-warm) 22%, transparent);
+    }
+  }
+
+  &__image {
+    position: absolute;
+    inset: 0 0 9% 9%;
+    width: calc(100% - 9%);
+    height: calc(100% - 9%);
+    object-fit: cover;
+    border-radius: 28px;
+    box-shadow: var(--shadow-card);
+  }
+
+  &__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 1rem;
+    color: var(--color-brand);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+
+    &::before {
+      content: "";
+      width: 32px;
+      height: 2px;
+      background: currentColor;
+    }
+  }
+
+  &__title {
+    max-width: 18ch;
+    margin: 0 0 1.5rem;
+    color: var(--color-text-primary);
+    font-family: var(--font-family-serif);
+    font-size: clamp(2rem, 4.2vw, 3rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+  }
+
+  &__text {
+    max-width: 36rem;
+    margin: 0 0 1rem;
+    font-size: var(--text-lg);
+    line-height: 1.65;
+  }
+
+  .button {
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+
+    &__photo {
+      justify-self: start;
+      width: min(100%, 320px);
+    }
+  }
+}

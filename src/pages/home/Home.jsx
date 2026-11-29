@@ -17,6 +17,7 @@ import SectionHeading from "../../components/section-heading/SectionHeading";
 import ProcessSteps from "../../components/process-steps/ProcessSteps";
 import StatCard, { StatGrid } from "../../components/stat-card/StatCard";
 import CtaPanel from "../../components/cta-panel/CtaPanel";
+import AboutTeaser from "../../components/about-teaser/AboutTeaser";
 import RouteCard from "./RouteCard";
 import jobs from "../../data/jobs/jobs";
 import usePageTitle from "../../hooks/usePageTitle";
@@ -216,6 +217,10 @@ function Home() {
         />
         <ProcessSteps steps={APPROACH} />
       </section>
+
+      <div className="home-section">
+        <AboutTeaser onOpen={() => setIsModalOpen(true)} />
+      </div>
 
       <section className="home-section" aria-labelledby="routes-title">
         <SectionHeading
