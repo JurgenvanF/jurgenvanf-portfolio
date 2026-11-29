@@ -1,11 +1,12 @@
 .process-steps {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  gap: 2.5rem;
   width: min(92%, var(--content-width));
   margin: 0 auto;
   padding: 0;
   list-style: none;
+  text-align: left;
 
   @media (max-width: 960px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -13,54 +14,26 @@
 
   @media (max-width: 560px) {
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    gap: 2rem;
   }
 
+  // A rule in the brand color above every step
   &__item {
-    position: relative;
-    padding: 1.75rem 1.5rem 1.5rem;
-    border: 1px solid var(--color-border-card);
-    border-top: 4px solid var(--color-brand);
-    border-radius: 20px;
-    background: var(--color-card-bg);
-    text-align: left;
-
-    // A line that leads the eye from step to step on wide screens
-    @media (min-width: 961px) {
-      &:not(:last-child)::after {
-        content: "";
-        position: absolute;
-        top: 2.75rem;
-        right: -21px;
-        width: 22px;
-        height: 2px;
-        background: var(--color-border-card);
-      }
-    }
+    padding-top: 1.5rem;
+    border-top: 3px solid var(--color-brand);
   }
 
   &__number {
-    position: absolute;
-    top: 1.25rem;
-    right: 1.5rem;
-    color: var(--color-border-card);
-    font-size: 2.5rem;
-    font-weight: 800;
+    display: block;
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
+    font-size: 2.75rem;
+    letter-spacing: -0.02em;
     line-height: 1;
   }
 
-  &__icon {
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    background: color-mix(in srgb, var(--color-brand) 14%, transparent);
-    color: var(--color-brand);
-  }
-
   &__title {
-    margin: 1.25rem 0 0.5rem;
+    margin: 1.25rem 0 0.6rem;
     color: var(--color-text-primary);
     font-size: var(--text-xl);
     font-weight: 800;
@@ -68,29 +41,7 @@
 
   &__text {
     margin: 0;
-    font-size: var(--text-sm);
-  }
-
-  // Small screens: icon on the left and the text beside it, to save height.
-  // Kept after the base rules so it wins.
-  @media (max-width: 560px) {
-    &__item {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      column-gap: 16px;
-      padding: 1.25rem;
-    }
-
-    &__icon {
-      grid-row: 1 / span 2;
-    }
-
-    &__title {
-      margin: 0 0 0.35rem;
-    }
-
-    &__number {
-      display: none;
-    }
+    font-size: var(--text-base);
+    line-height: 1.65;
   }
 }

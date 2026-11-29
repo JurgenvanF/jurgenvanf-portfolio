@@ -1,65 +1,33 @@
+// Statistics as an open row of large numbers, each under a rule in its color
 .stat-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 2rem;
   width: min(92%, var(--content-width));
   margin: 0 auto;
   padding: 0;
   list-style: none;
-
-  // An odd last card would sit alone on the left on a two column grid: center it
-  @media (max-width: 480px) {
-    > .stat-card:last-child:nth-child(odd) {
-      grid-column: 1 / -1;
-      justify-self: center;
-      width: calc(50% - 8px);
-    }
-  }
+  text-align: left;
 }
 
 .stat-card {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 1.5rem 0.75rem 1.25rem;
-  text-align: center;
-  border: 1px solid var(--color-border-card);
-  border-radius: 20px;
-  background: var(--color-card-bg);
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-
-  @media (hover: hover) {
-    &:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-card);
-    }
-  }
-
-  &__icon {
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    margin-bottom: 0.5rem;
-    border-radius: 14px;
-    // A soft tint of the accent color behind the icon
-    background: color-mix(in srgb, var(--stat-color) 14%, transparent);
-    color: var(--stat-color);
-  }
+  gap: 0.5rem;
+  padding-top: 1.25rem;
+  border-top: 3px solid var(--stat-color);
 
   &__value {
     color: var(--stat-color);
-    font-size: clamp(1.75rem, 7vw, 2.5rem);
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    font-family: var(--font-family-serif);
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    letter-spacing: -0.03em;
+    line-height: 1;
   }
 
   &__label {
+    max-width: 16rem;
     color: var(--color-text-secondary);
-    font-size: var(--text-sm);
+    font-size: var(--text-base);
   }
 }

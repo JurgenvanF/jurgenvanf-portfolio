@@ -2,6 +2,7 @@ import { useEffect, lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Home from "./pages/home/Home.jsx";
 import Navbar from "./components/navbar/Navbar.jsx";
+import Footer from "./components/footer/Footer.jsx";
 
 const Education = lazy(() => import("./pages/education/Education.jsx"));
 const Profession = lazy(() => import("./pages/profession/Profession.jsx"));
@@ -50,6 +51,8 @@ function AppContent() {
           </Routes>
         </Suspense>
       </main>
+
+      <Footer />
     </>
   );
 }

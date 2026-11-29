@@ -1,6 +1,6 @@
 import "./Profession.scss";
 import { useState } from "react";
-import { Briefcase, Building2, CalendarClock, GraduationCap } from "lucide-react";
+import { Briefcase } from "lucide-react";
 
 import jobs from "../../data/jobs/jobs.js";
 import PageHeader from "../../components/page-header/PageHeader.jsx";
@@ -12,9 +12,9 @@ import usePageTitle from "../../hooks/usePageTitle.js";
 import { employerCount, internshipCount, workMonths } from "../../data/stats.js";
 
 const SUMMARY = [
-  { key: "employers", icon: Building2, value: employerCount, label: "Organisaties waar ik heb gewerkt", color: "var(--color-data-work)" },
-  { key: "internships", icon: GraduationCap, value: internshipCount, label: "Afgeronde stages", color: "var(--color-data-study)" },
-  { key: "months", icon: CalendarClock, value: workMonths, label: "Maanden werkervaring", color: "var(--color-data-work)" },
+  { key: "employers", value: employerCount, label: "Organisaties waar ik heb gewerkt", color: "var(--color-data-work)" },
+  { key: "internships", value: internshipCount, label: "Afgeronde stages", color: "var(--color-data-study)" },
+  { key: "months", value: workMonths, label: "Maanden werkervaring", color: "var(--color-data-work)" },
 ];
 
 function Profession() {
@@ -26,8 +26,9 @@ function Profession() {
     <div data-theme="profession">
       <PageHeader
         icon={Briefcase}
-        title="Beroep"
-        subtitle="Van developer naar Product Owner: dit is mijn werkervaring."
+        label="Beroep"
+        title="Van developer naar Product Owner"
+        subtitle="Mijn werkervaring: eerst bouwde ik zelf, nu bepaal ik samen met gebruikers en het team waar we aan bouwen."
       />
 
       <section className="profession__container">
@@ -50,7 +51,6 @@ function Profession() {
           {SUMMARY.map((item) => (
             <StatCard
               key={item.key}
-              icon={item.icon}
               value={item.value}
               label={item.label}
               color={item.color}

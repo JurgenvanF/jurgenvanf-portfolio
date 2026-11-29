@@ -1,16 +1,19 @@
 .cta-panel {
   position: relative;
-  width: min(90%, 1000px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem 3rem;
+  width: min(92%, var(--content-width));
   margin: 0 auto;
-  padding: 3.5rem 2rem;
+  padding: clamp(2.5rem, 6vw, 4.5rem);
   overflow: hidden;
-  border-radius: 28px;
-  // Takes the accent of the page it is on (data-theme), indigo on Home
+  border-radius: 24px;
   background: var(--accent-gradient, var(--color-finish-background));
   color: var(--color-text-white);
-  box-shadow: var(--shadow-card);
+  text-align: left;
 
-  // Two flat, translucent circles in the corners
+  // Two flat, translucent circles as quiet decoration
   &::before,
   &::after {
     content: "";
@@ -20,19 +23,19 @@
   }
 
   &::before {
-    top: -90px;
-    right: -60px;
-    width: 260px;
-    height: 260px;
+    top: -110px;
+    right: -70px;
+    width: 300px;
+    height: 300px;
     background: rgba(255, 255, 255, 0.07);
   }
 
   &::after {
-    bottom: -70px;
-    left: -50px;
+    bottom: -90px;
+    right: 22%;
     width: 180px;
     height: 180px;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.07);
   }
 
   > * {
@@ -40,40 +43,36 @@
     z-index: 1;
   }
 
-  &__icon {
-    width: 64px;
-    height: 64px;
-    color: var(--color-text-white);
-    fill: var(--color-text-white);
-  }
-
   &__title {
-    margin: 1.25rem 0 0;
+    margin: 0;
     color: var(--color-text-white);
     font-family: var(--font-family-serif);
     font-size: var(--text-3xl);
-    font-style: italic;
     font-weight: 400;
-    line-height: 1.2;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
   }
 
   &__text {
-    max-width: 38rem;
-    margin: 1rem auto 0;
+    max-width: 34rem;
+    margin: 1rem 0 0;
     color: var(--color-text-white);
     font-size: var(--text-lg);
-    opacity: 0.95;
+    opacity: 0.92;
   }
 
   &__actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 16px;
-    margin-top: 2rem;
+    justify-content: flex-end;
+    gap: 12px;
   }
 
-  @media (max-width: 700px) {
-    padding: 2.75rem 1.25rem;
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+
+    &__actions {
+      justify-content: flex-start;
+    }
   }
 }

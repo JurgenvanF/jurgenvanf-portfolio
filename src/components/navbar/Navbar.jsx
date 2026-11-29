@@ -49,7 +49,10 @@ export default function Navbar() {
     <nav className="navbar" aria-label="Hoofdnavigatie">
       <NavLink to="/" className="navbar__brand">
         <Logo className="navbar__logo" />
-        <p className="navbar__brand-name">Portfolio</p>
+        <span className="navbar__brand-text">
+          <span className="navbar__brand-name">Jurgen van Fraeijenhove</span>
+          <span className="navbar__brand-role">Product Owner</span>
+        </span>
       </NavLink>
 
       <button

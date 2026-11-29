@@ -1,5 +1,5 @@
 import "./Projects.scss";
-import { Folder, Github, CodeXml } from "lucide-react";
+import { Folder, Github } from "lucide-react";
 
 import projects from "../../data/projects/projects";
 import PageHeader from "../../components/page-header/PageHeader";
@@ -16,8 +16,9 @@ function Projects() {
     <div data-theme="projects">
       <PageHeader
         icon={Folder}
-        title="Projecten"
-        subtitle="Producten die ik heb ontworpen en gebouwd. Ze vormen de basis van hoe ik nu als Product Owner naar development kijk."
+        label="Projecten"
+        title="Producten die ik heb gebouwd"
+        subtitle="Ze vormen de basis van hoe ik nu als Product Owner naar development kijk."
       />
 
       <section className="projects__container">
@@ -29,11 +30,16 @@ function Projects() {
       </section>
 
       <CtaPanel
-        icon={CodeXml}
         title="Wil je meer zien?"
         text="Bekijk mijn GitHub profiel voor meer projecten en bijdragen tijdens mijn studie."
       >
-        <Button variant="light" icon={Github} href={GITHUB_URL} external>
+        <Button
+          variant="light"
+          size="lg"
+          icon={Github}
+          href={GITHUB_URL}
+          external
+        >
           Bekijk GitHub profiel
         </Button>
       </CtaPanel>

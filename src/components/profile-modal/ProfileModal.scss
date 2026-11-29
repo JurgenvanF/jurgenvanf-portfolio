@@ -1,13 +1,14 @@
+// "Over mij": a dark side panel with the photo and facts, text on the right
 .profile-modal {
   position: relative;
-  width: 90%;
-  max-width: 600px;
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  width: min(92vw, 960px);
   max-height: 90dvh;
-  margin: 0 10px;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  border-radius: 12px;
+  overflow: hidden;
+  border-radius: 20px;
   background: var(--modal-background);
+  color: var(--modal-content-color);
   text-align: left;
 
   &--show {
@@ -25,7 +26,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(0, 0, 0, 0.55);
     touch-action: none;
 
     &--show {
@@ -38,92 +39,149 @@
   }
 
   &__close {
-    position: sticky;
-    top: 10px;
-    right: 15px;
-    float: right;
-    padding: 0;
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
     border: none;
-    background: transparent;
+    border-radius: 50%;
+    background: var(--color-bg-band);
     color: var(--modal-content-color);
-    font-size: 1.2rem;
     cursor: pointer;
   }
 
-  // Name and details on the left, picture on the right
-  &__header {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    column-gap: 1.5rem;
-    padding: 2rem 2rem 0.1rem;
-  }
-
-  &__title {
-    grid-column: 1;
-    margin-top: 0;
-  }
-
-  &__info {
-    grid-column: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    margin-top: 0.25rem;
-    color: var(--modal-content-color);
-    font-size: 0.875rem;
-  }
-
-  &__icon {
-    margin-right: 0.25rem;
-    padding-right: 10px;
-    vertical-align: middle;
-    color: var(--modal-content-color);
+  &__aside {
+    padding: 2.5rem 2rem;
+    background: var(--color-finish-background);
+    color: var(--color-text-white);
   }
 
   &__picture {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    width: 130px;
-    height: fit-content;
-    border-radius: 20px;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+
+  &__title {
+    margin: 1.5rem 0 0;
+    color: var(--color-text-white);
+    font-family: var(--font-family-serif);
+    font-size: var(--text-2xl);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  &__role {
+    margin: 0.4rem 0 0;
+    color: #c7d2fe;
+    font-weight: 600;
+  }
+
+  &__info {
+    display: grid;
+    gap: 0.9rem;
+    margin: 1.75rem 0 0;
+    padding: 1.5rem 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--color-text-white);
+      font-size: var(--text-sm);
+      overflow-wrap: anywhere;
+    }
+
+    svg {
+      flex-shrink: 0;
+      color: #c7d2fe;
+    }
+
+    a {
+      color: var(--color-text-white);
+    }
   }
 
   &__content {
-    margin-top: 20px;
-    padding: 1rem 2rem;
-    border-top: 1px solid var(--projects-divider);
+    max-height: 90dvh;
+    padding: 2.5rem 2.5rem 2rem;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
 
     p {
-      margin-bottom: 1rem;
-      line-height: 1.5;
+      margin: 0 0 1rem;
+      color: var(--modal-content-color);
+      font-size: var(--text-base);
+      line-height: 1.7;
     }
   }
 
-  @media (max-width: 555px) {
-    &__picture {
-      width: 110px;
+  &__heading {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.75rem 0 0.75rem;
+    color: var(--color-brand);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+
+    &:first-child {
+      margin-top: 0;
+    }
+
+    &::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: currentColor;
     }
   }
 
-  // Not enough room beside the text: show the picture above it
-  @media (max-width: 440px) {
-    &__header {
-      grid-template-columns: 1fr;
-      justify-items: center;
+  // Small screens: the panel sits above the text and the whole window scrolls
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+
+    &__aside {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: 0 1.25rem;
+      align-items: center;
+      padding: 1.5rem;
     }
 
     &__picture {
-      grid-column: 1;
-      grid-row: auto;
-    }
-
-    &__title,
-    &__info {
-      justify-self: start;
+      grid-row: 1 / span 2;
     }
 
     &__title {
-      margin-top: 10px;
+      margin: 0;
+      padding-right: 2rem;
+    }
+
+    &__role {
+      align-self: start;
+    }
+
+    &__info {
+      grid-column: 1 / -1;
+      margin-top: 1.25rem;
+    }
+
+    &__content {
+      max-height: none;
+      overflow: visible;
+      padding: 1.75rem 1.5rem;
     }
   }
 }

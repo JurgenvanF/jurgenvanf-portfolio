@@ -21,8 +21,9 @@ function Education() {
     <div data-theme="education">
       <PageHeader
         icon={GraduationCap}
-        title="Opleiding"
-        subtitle="De opleidingen waarop mijn werk als Product Owner rust."
+        label="Opleiding"
+        title="De basis onder mijn werk"
+        subtitle="Onderzoek, UX en software: de opleidingen waarop mijn werk als Product Owner rust."
       />
 
       <section className="education__container">

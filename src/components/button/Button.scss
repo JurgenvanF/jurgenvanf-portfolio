@@ -9,9 +9,8 @@
   font-weight: 600;
   height: 2.75rem;
   padding: 0 1.5rem;
-  border-radius: 9999px;
+  border-radius: var(--radius-control);
   border: 1px solid transparent;
-  box-shadow: var(--shadow-sm);
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -29,6 +28,12 @@
   &--sm {
     height: 2.25rem;
     padding: 0 1.25rem;
+  }
+
+  &--lg {
+    height: 3.25rem;
+    padding: 0 1.75rem;
+    font-size: var(--text-base);
   }
 
   // Square (round) button with only an icon; needs an aria-label
@@ -63,9 +68,13 @@
   }
 
   @media (hover: hover) {
-    &:hover {
-      transform: scale(1.05);
-      box-shadow: var(--shadow-card);
+    &--outline:hover {
+      border-color: var(--color-brand);
+      color: var(--color-brand);
+    }
+
+    &--light:hover {
+      background: rgba(255, 255, 255, 0.88);
     }
 
     &--primary:hover {

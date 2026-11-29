@@ -1,27 +1,43 @@
+// An editorial heading: a small label with a rule, a large serif title and a
+// subtitle, all aligned to the left edge of the content.
 .section-heading {
-  max-width: 40rem;
-  margin: 0 auto 2.5rem;
-  padding: 0 20px;
+  width: min(92%, var(--content-width));
+  margin: 0 auto 3rem;
+  text-align: left;
 
   &__eyebrow {
-    margin: 0 0 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 1rem;
     color: var(--color-brand);
     font-size: var(--text-xs);
     font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
+
+    &::before {
+      content: "";
+      width: 32px;
+      height: 2px;
+      background: currentColor;
+    }
   }
 
   &__title {
+    max-width: 22ch;
     margin: 0;
     color: var(--color-text-primary);
-    font-size: var(--text-3xl);
-    font-weight: 800;
-    line-height: 1.2;
+    font-family: var(--font-family-serif);
+    font-size: clamp(2rem, 4.2vw, 3rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
   }
 
   &__subtitle {
-    margin: 0.75rem 0 0;
+    max-width: 40rem;
+    margin: 1rem 0 0;
     font-size: var(--text-lg);
   }
 }

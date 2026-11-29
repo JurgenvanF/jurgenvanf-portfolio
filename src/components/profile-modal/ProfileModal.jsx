@@ -1,10 +1,10 @@
 import "./ProfileModal.scss";
 import { useCallback, useEffect, useRef, useState } from "react";
 import profile2 from "../../assets/profilepicture2.jpg";
-import { Cake, MapPin, Mail } from "lucide-react";
+import { Cake, MapPin, Mail, X } from "lucide-react";
 import useScrollLock from "../../hooks/useScrollLock";
 import useEscapeKey from "../../hooks/useEscapeKey";
-import { EMAIL, LOCATION } from "../../data/contact";
+import { EMAIL, MAIL_LINK, LOCATION } from "../../data/contact";
 
 const CLOSE_ANIMATION_MS = 250;
 
@@ -49,41 +49,46 @@ function ProfileModal({ isModalOpen, closeModal }) {
       >
         <button
           ref={closeButtonRef}
+          type="button"
           className="profile-modal__close"
           onClick={handleClose}
           aria-label="Sluiten"
         >
-          ✕
+          <X size={20} aria-hidden="true" />
         </button>
 
-        <div className="profile-modal__header">
+        <aside className="profile-modal__aside">
           <img
             className="profile-modal__picture"
             src={profile2}
             alt="Portret van Jurgen van Fraeijenhove"
             decoding="async"
           />
+          <h2 id="profile-modal-title" className="profile-modal__title">
+            Jurgen van Fraeijenhove
+          </h2>
+          <p className="profile-modal__role">Product Owner</p>
 
-          <h2 id="profile-modal-title" className="profile-modal__title">Jurgen van Fraeijenhove</h2>
-          <p className="profile-modal__info">
-            <span>
-              <Cake size={16} className="profile-modal__icon" /> 2 januari 2002
-            </span>
-            <span>
-              <MapPin size={16} className="profile-modal__icon" /> {LOCATION}
-            </span>
-            <span>
-              <Mail size={16} className="profile-modal__icon" /> {EMAIL}
-            </span>
-          </p>
-        </div>
+          <ul className="profile-modal__info">
+            <li>
+              <Cake size={18} aria-hidden="true" />
+              2 januari 2002
+            </li>
+            <li>
+              <MapPin size={18} aria-hidden="true" />
+              {LOCATION}
+            </li>
+            <li>
+              <Mail size={18} aria-hidden="true" />
+              <a href={MAIL_LINK}>{EMAIL}</a>
+            </li>
+          </ul>
+        </aside>
 
         <div className="profile-modal__content">
+          <h3 className="profile-modal__heading">Wie ik ben</h3>
           <p>
             Ik ben Product Owner met een achtergrond in Media Design en ICT, en een passie voor hoe design het gedrag en de ervaring van mensen beïnvloedt. Tijdens mijn studie heb ik veel geleerd over cognitieve psychologie en hoe visuele keuzes bepalen hoe mensen informatie verwerken en gebruiken.
-          </p>
-          <p>
-            Mijn technische achtergrond komt uit front-end development. Als Product Owner gebruik ik die om de brug te slaan tussen gebruikers, business en development. Ik vind het belangrijk om zowel technisch als conceptueel te denken, zodat ideeën niet alleen mooi aanvoelen, maar ook goed functioneren.
           </p>
           <p>
             Ik ben erg detailgericht en kan me volledig vastbijten in een
@@ -93,9 +98,16 @@ function ProfileModal({ isModalOpen, closeModal }) {
             systeem met een fijne flow en een fijne uitstraling. Overzicht, rust
             en gebruiksgemak vind ik heel belangrijk.
           </p>
+
+          <h3 className="profile-modal__heading">Als Product Owner</h3>
+          <p>
+            Mijn technische achtergrond komt uit front-end development. Als Product Owner gebruik ik die om de brug te slaan tussen gebruikers, business en development. Ik vind het belangrijk om zowel technisch als conceptueel te denken, zodat ideeën niet alleen mooi aanvoelen, maar ook goed functioneren.
+          </p>
           <p>
             Als Product Owner combineer ik mijn technische achtergrond met mijn kennis van UX en digitale producten. Ik wil me blijven ontwikkelen in het vertalen van gebruikersbehoeften naar producten die echt waarde leveren.
           </p>
+
+          <h3 className="profile-modal__heading">Buiten werk</h3>
           <p>
             Buiten design heb ik een grote fascinatie voor de ruimte. Als kind
             wilde ik astronaut worden (stiekem nog steeds) en ik zou later dan

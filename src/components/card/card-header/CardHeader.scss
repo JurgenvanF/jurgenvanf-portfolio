@@ -1,7 +1,7 @@
 .card-header {
-  padding: var(--card-header-padding-top) 25px 20px;
+  padding: var(--card-header-padding-top) 30px 22px;
   background: var(--accent-header-bg);
-  border-radius: 25px 25px 0 0;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
   transition: all 0.2s ease;
 
   &__main {
@@ -34,7 +34,7 @@
     box-sizing: border-box;
     height: var(--card-tag-height);
     padding: 2px 8px;
-    border-radius: calc(0.625rem - 2px);
+    border-radius: 8px;
     background: var(--accent-level-bg);
     color: var(--color-text-white);
     font-weight: bold;
