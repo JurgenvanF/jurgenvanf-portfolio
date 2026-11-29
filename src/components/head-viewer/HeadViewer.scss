@@ -84,6 +84,8 @@ $picture-size: 250px;
     pointer-events: none;
     transition: opacity 0.8s ease;
     animation: floatBetter 3s ease-in-out infinite;
+    will-change: transform;
+    backface-visibility: hidden;
 
     &--visible {
       opacity: 1;
