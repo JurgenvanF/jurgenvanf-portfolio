@@ -115,37 +115,46 @@ body.home footer {
   opacity: 1;
 }
 
-/* Blob styles */
+/* Blob styles
+   A soft radial gradient instead of a blurred, blended circle: it looks the
+   same, but a continuously animated blur filter plus blend mode over the whole
+   viewport is very expensive without GPU acceleration. */
 .blob {
   position: absolute;
-  width: 288px;
-  height: 288px;
+  width: 520px;
+  height: 520px;
+  /* keeps the center of the previous 288px blob */
+  margin: -116px 0 0 -116px;
   border-radius: 50%;
-  opacity: 0.2;
-  filter: blur(60px);
-  mix-blend-mode: multiply;
+  background: radial-gradient(
+    circle closest-side,
+    var(--blob-color) 0%,
+    var(--blob-color) 25%,
+    transparent 100%
+  );
+  opacity: 0.25;
+  will-change: transform;
   animation: blob 7s infinite;
 }
 
 .dark .blob {
-  opacity: 0.1;
-  mix-blend-mode: screen;
+  opacity: 0.12;
 }
 
 .blob.purple {
-  background-color: var(--blob-purple);
+  --blob-color: var(--blob-purple);
   top: 2%;
   left: 1%;
   animation-delay: 0s;
 }
 .blob.pink {
-  background-color: var(--blob-pink);
+  --blob-color: var(--blob-pink);
   top: 70%;
   left: 5%;
   animation-delay: 2s;
 }
 .blob.yellow {
-  background-color: var(--blob-yellow);
+  --blob-color: var(--blob-yellow);
   top: 20%;
   left: 85%;
   animation-delay: 4s;
