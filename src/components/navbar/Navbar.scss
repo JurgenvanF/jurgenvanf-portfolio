@@ -117,6 +117,13 @@ $mobile: 1100px;
     }
   }
 
+  // Parts that are only used in the drawer on small screens
+  &__menu-title,
+  &__menu-footer,
+  &__darkmode-label {
+    display: none;
+  }
+
   &__darkmode {
     position: relative;
     z-index: 2200;
@@ -182,14 +189,16 @@ $mobile: 1100px;
       top: 0;
       right: 0;
       z-index: 2100;
+      display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 20px;
-      width: 250px;
+      align-items: stretch;
+      gap: 6px;
+      width: min(86vw, 340px);
       height: 100dvh;
-      padding: 80px 16px;
+      padding: 88px 24px 28px;
+      overflow-y: auto;
       background-color: var(--color-bg-navbar);
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow-card);
       transform: translateX(100%);
 
       &--open {
@@ -197,16 +206,87 @@ $mobile: 1100px;
       }
     }
 
-    &__link {
-      width: 210px;
+    &__menu-title {
+      display: block;
+      margin: 0 0 0.75rem;
+      color: var(--color-text-secondary);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
     }
 
+    // Large links with the accent of their section: a bar and a light tint
+    &__link {
+      order: 1;
+      width: 100%;
+      gap: 14px;
+      padding: 14px 14px;
+      border-left: 3px solid transparent;
+      border-radius: 10px;
+      font-family: var(--font-family-serif);
+      font-size: var(--text-xl);
+      font-weight: 400;
+
+      svg {
+        flex-shrink: 0;
+        color: var(--accent-title, var(--color-brand));
+      }
+
+      &:hover {
+        transform: none;
+      }
+
+      &--active,
+      &--active:hover {
+        border-left-color: var(--accent-title, var(--color-brand));
+        background: color-mix(
+          in srgb,
+          var(--accent-title, var(--color-brand)) 10%,
+          transparent
+        );
+        color: var(--accent-title, var(--color-brand));
+      }
+    }
+
+    // The theme switch becomes a clear row at the bottom of the drawer
     &__darkmode {
-      position: absolute;
-      top: 16px;
-      left: 30px;
-      margin: 0;
-      padding: 4px;
+      order: 2;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      margin: auto 0 0;
+      padding: 14px 16px;
+      border: 1px solid var(--color-border-card);
+      border-radius: 12px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+
+      &:hover {
+        transform: none;
+      }
+    }
+
+    &__darkmode-label {
+      display: inline;
+    }
+
+    &__menu-footer {
+      order: 3;
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+
+      a {
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border: 1px solid var(--color-border-card);
+        border-radius: 12px;
+        color: var(--color-text-primary);
+      }
     }
 
     &__toggle {

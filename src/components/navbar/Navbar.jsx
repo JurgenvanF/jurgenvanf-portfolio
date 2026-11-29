@@ -9,10 +9,14 @@ import {
   Folder,
   Sun,
   Moon,
+  Mail,
+  Linkedin,
+  Github,
 } from "lucide-react";
 import Logo from "../logo/Logo";
 import useScrollLock from "../../hooks/useScrollLock";
 import useDarkMode from "../../hooks/useDarkMode";
+import { MAIL_LINK, LINKEDIN_URL, GITHUB_URL } from "../../data/contact";
 import "./Navbar.scss";
 
 // "theme" picks the accent color of the active link; Home uses the brand color
@@ -76,6 +80,8 @@ export default function Navbar() {
         id="main-menu"
         className={`navbar__menu ${menuOpen ? "navbar__menu--open" : ""}`}
       >
+        <p className="navbar__menu-title">Menu</p>
+
         <button
           type="button"
           className="navbar__darkmode"
@@ -85,6 +91,9 @@ export default function Navbar() {
           }
         >
           {darkMode ? <Sun size={24} /> : <Moon size={24} />}
+          <span className="navbar__darkmode-label" aria-hidden="true">
+            {darkMode ? "Lichte modus" : "Donkere modus"}
+          </span>
         </button>
 
         {NAV_ITEMS.map((item) => (
@@ -101,6 +110,28 @@ export default function Navbar() {
             <span>{item.label}</span>
           </NavLink>
         ))}
+
+        <div className="navbar__menu-footer">
+          <a href={MAIL_LINK} aria-label="E-mail">
+            <Mail size={20} aria-hidden="true" />
+          </a>
+          <a
+            href={LINKEDIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          >
+            <Linkedin size={20} aria-hidden="true" />
+          </a>
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+          >
+            <Github size={20} aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </nav>
   );
