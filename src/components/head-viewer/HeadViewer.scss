@@ -20,6 +20,9 @@ $picture-size: 250px;
   // Photo and 3D model share the same stage; the button sits below it
   &__stage {
     position: relative;
+    // A 3D context makes Firefox render the slow float with subpixel precision;
+    // without it the movement visibly steps. Removing this brings the stutter back.
+    perspective: 1000px;
     width: 95vw;
     max-width: 800px;
     height: 300px;
@@ -110,6 +113,7 @@ $picture-size: 250px;
     object-fit: cover;
     border-radius: 9999px;
     box-shadow: var(--shadow-card);
+    transform-style: preserve-3d;
     // Promote to its own layer up front, so the first hover does not have to
     // create it in the middle of the wiggle animation
     will-change: transform;
