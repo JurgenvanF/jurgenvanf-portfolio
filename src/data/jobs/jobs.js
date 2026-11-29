@@ -11,6 +11,8 @@ const jobs = [
     description:
       "Als Product Owner bij Infodatek werk ik aan de ontwikkeling van digitale oplossingen die de samenwerking tussen klanten en organisatie verbeteren. Ik houd mij bezig met het vertalen van gebruikersbehoeften naar duidelijke requirements, het prioriteren van werkzaamheden en het verbinden van business, gebruikers en development. Hierbij combineer ik mijn technische achtergrond met mijn kennis van UX en digitale producten.",
     focus: "Productontwikkeling",
+    relevance:
+      "Hier komt alles samen: ik combineer mijn technische achtergrond met mijn kennis van UX en digitale producten om business, gebruikers en development met elkaar te verbinden.",
     responsibilities: [
       "Vertalen van gebruikerswensen en bedrijfsdoelen naar concrete requirements",
       "Opstellen en beheren van user stories en backlog items",
@@ -37,6 +39,8 @@ const jobs = [
     description:
       "Tijdens mijn stage bij Nedbase heb ik de basis gelegd voor MijnNedbase, een interne tool waarmee klanten een overzichtelijk dashboard krijgen van hun projecten, resultaten, financiën, contactpersonen en nog veel meer. Ik heb interviews gehouden met alle afdelingen, relevante informatie geanalyseerd, feedback van klanten verwerkt en het ontwerp samen met het UX-team verfijnd. Vervolgens heb ik de frontend gebouwd in Angular, gebruikmakend van componenten en gestructureerde CSS voor een consistente en efficiënte gebruikerservaring.",
     focus: "Maatwerk",
+    relevance:
+      "Ik haalde de wensen op bij alle afdelingen, werkte die samen met het UX-team uit tot een ontwerp en bouwde het daarna zelf. Zo leerde ik hoe goede requirements ontstaan en wat ze betekenen voor degene die ze moet bouwen.",
     responsibilities: [
       "Interviews afnemen bij alle afdelingen om te bepalen welke informatie relevant is voor de klant",
       "Analyse van klantbehoeften en haalbaarheid van de implementatie",
@@ -63,6 +67,8 @@ const jobs = [
     description:
       "Tijdens mijn stage bij YourSurprise heb ik gewerkt aan TIM (Theme Image Manager) binnen hun Page Manager, een systeem om thema-afbeeldingen voor producten te beheren. Ik heb de wensen van verschillende afdelingen geïnventariseerd, de interface ontworpen, het uploaden en koppelen van afbeeldingen via Bynder geïmplementeerd, combi-artikelen gekoppeld en tests geschreven om de functionaliteit te waarborgen. Tot slot heb ik een advies met wireflow opgesteld voor toekomstige uitbreidingen zoals een afbeeldingplanner en gestructureerde opslag.",
     focus: "Webshop Development",
+    relevance:
+      "Ik inventariseerde de wensen van verschillende afdelingen, werkte ze uit tot een ontwerp en schreef tot slot een advies met wireflow voor vervolgstappen. Dat is productdenken: niet alleen bouwen, maar ook vooruitkijken naar wat er daarna nodig is.",
     responsibilities: [
       "Interviews houden met afdelingen om wensen en huidige workflow te inventariseren",
       "Ontwerpen en stylen van de frontend van TIM, inclusief sidebar en datavakken",

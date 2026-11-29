@@ -17,7 +17,7 @@ function Projects() {
       <PageHeader
         icon={Folder}
         title="Projecten"
-        subtitle="Dit zijn een aantal grote projecten die ik gedaan heb!"
+        subtitle="Producten die ik heb ontworpen en gebouwd. Ze vormen de basis van hoe ik nu als Product Owner naar development kijk."
       />
 
       <section className="projects__container">

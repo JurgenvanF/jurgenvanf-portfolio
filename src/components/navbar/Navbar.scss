@@ -89,7 +89,7 @@ $mobile: 1100px;
       transform: scale(0.98);
     }
 
-    // The accent comes from the link's data-theme, Home uses the brand gradient
+    // The accent comes from the link's data-theme, Home uses the brand color
     &--active,
     &--active:hover {
       background: var(--accent-gradient, var(--gradient-home));

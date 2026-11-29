@@ -18,16 +18,16 @@ import "./Navbar.scss";
 const NAV_ITEMS = [
   { to: "/", label: "Home", icon: <User /> },
   {
-    to: "/opleiding",
-    label: "Opleiding",
-    icon: <GraduationCap />,
-    theme: "education",
-  },
-  {
     to: "/beroep",
     label: "Beroep",
     icon: <Briefcase />,
     theme: "profession",
+  },
+  {
+    to: "/opleiding",
+    label: "Opleiding",
+    icon: <GraduationCap />,
+    theme: "education",
   },
   {
     to: "/projecten",

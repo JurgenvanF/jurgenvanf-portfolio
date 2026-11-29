@@ -89,9 +89,6 @@ Al deze verbeterpunten hoop ik in de loop van tijd op mijn portfolio pagina aan 
 
    ```
    npm install
-   npm install sass
-   npm install react-router-dom
-   npm install three @react-three/fiber @react-three/drei
    ```
 
 3. Start de ontwikkelserver

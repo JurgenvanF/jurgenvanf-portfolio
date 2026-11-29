@@ -27,7 +27,7 @@ function Profession() {
       <PageHeader
         icon={Briefcase}
         title="Beroep"
-        subtitle="Dit is mijn werkervaring!"
+        subtitle="Van developer naar Product Owner: dit is mijn werkervaring."
       />
 
       <section className="profession__container">

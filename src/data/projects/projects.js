@@ -54,7 +54,7 @@ const projects = [
       "Volledige ontwikkeling met React",
       "Responsive design voor mobiel, tablet en desktop",
       "Gebruik van componentgebaseerde structuur en herbruikbare modules",
-      "Experimenten met nieuwe technieken: 3D-modellen invoegen, animaties en interactieve elementen",
+      "Experimenten met nieuwe technieken: animaties en interactieve elementen",
     ],
     tech: ["React", "JavaScript", "HTML / CSS", "Git"],
     github: "https://github.com/JurgenvanF/jurgenvanf-portfolio",

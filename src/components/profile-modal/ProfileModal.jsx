@@ -80,19 +80,10 @@ function ProfileModal({ isModalOpen, closeModal }) {
 
         <div className="profile-modal__content">
           <p>
-            Ik ben een afgestudeerde Media Design / ICT-student met een passie
-            voor hoe design het gedrag en de ervaring van mensen beïnvloedt.
-            Tijdens mijn studie heb ik veel geleerd over cognitieve psychologie
-            en hoe visuele keuzes bepalen hoe mensen informatie verwerken en
-            gebruiken.
+            Ik ben Product Owner met een achtergrond in Media Design en ICT, en een passie voor hoe design het gedrag en de ervaring van mensen beïnvloedt. Tijdens mijn studie heb ik veel geleerd over cognitieve psychologie en hoe visuele keuzes bepalen hoe mensen informatie verwerken en gebruiken.
           </p>
           <p>
-            Mijn huidige kracht ligt vooral in front-end development, dankzij de
-            praktische ervaring tijdens mijn bachelor. Daarentegen is mijn
-            ambitie gericht op UX-design. Ik vind het belangrijk om zowel
-            technisch als conceptueel te denken, zodat ideeën niet alleen mooi
-            aanvoelen, maar ook goed functioneren. Deze combinatie helpt mij om
-            de brug te slaan tussen design en uitvoering.
+            Mijn technische achtergrond komt uit front-end development. Als Product Owner gebruik ik die om de brug te slaan tussen gebruikers, business en development. Ik vind het belangrijk om zowel technisch als conceptueel te denken, zodat ideeën niet alleen mooi aanvoelen, maar ook goed functioneren.
           </p>
           <p>
             Ik ben erg detailgericht en kan me volledig vastbijten in een
@@ -103,9 +94,7 @@ function ProfileModal({ isModalOpen, closeModal }) {
             en gebruiksgemak vind ik heel belangrijk.
           </p>
           <p>
-            In de toekomst zou ik graag willen doorgroeien tot UX-designer. Ik
-            ben gemotiveerd om mijn vaardigheden in het ontwikkelen van een
-            visuele stijl te verbeteren en mezelf creatief uit te dagen.
+            Als Product Owner combineer ik mijn technische achtergrond met mijn kennis van UX en digitale producten. Ik wil me blijven ontwikkelen in het vertalen van gebruikersbehoeften naar producten die echt waarde leveren.
           </p>
           <p>
             Buiten design heb ik een grote fascinatie voor de ruimte. Als kind

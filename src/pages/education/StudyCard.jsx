@@ -59,6 +59,11 @@ export default function StudyCard({ study, openId, onToggle, onOpenPdf }) {
         <p className="card-body__description">{study.description}</p>
 
         <CardFocus title="Specialisatie">{study.focus}</CardFocus>
+        {study.relevance && (
+          <CardFocus title="Waarom dit relevant is voor een Product Owner">
+            {study.relevance}
+          </CardFocus>
+        )}
         <CardList icon={Award} title="Prestaties" items={study.list} />
 
         {study.accordionSections?.map((section) => (

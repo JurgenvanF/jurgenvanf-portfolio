@@ -11,26 +11,31 @@ import {
   Heart,
   User,
   MapPin,
+  Sparkles,
   Handshake,
   CalendarClock,
   Rocket,
-  Sparkles,
+  Users,
+  ListChecks,
+  ListOrdered,
+  Workflow,
 } from "lucide-react";
-import HeadViewer from "../../components/head-viewer/HeadViewer";
+import HeroPhoto from "../../components/hero-photo/HeroPhoto";
 import ProfileModal from "../../components/profile-modal/ProfileModal";
 import Button from "../../components/button/Button";
 import SectionHeading from "../../components/section-heading/SectionHeading";
+import ProcessSteps from "../../components/process-steps/ProcessSteps";
 import StatCard, { StatGrid } from "../../components/stat-card/StatCard";
 import CtaPanel from "../../components/cta-panel/CtaPanel";
 import RouteCard from "./RouteCard";
 import jobs from "../../data/jobs/jobs";
+import usePageTitle from "../../hooks/usePageTitle";
 import {
   projectCount,
   clientCount,
   workMonths,
   degreeCount,
 } from "../../data/stats";
-import usePageTitle from "../../hooks/usePageTitle";
 import {
   MAIL_LINK,
   GITHUB_URL,
@@ -40,7 +45,42 @@ import {
   OPEN_TO_WORK,
 } from "../../data/contact";
 
-const SKILLS = [
+// How I work as a Product Owner, taken from the responsibilities of the role
+// and from what I did during my internships
+const APPROACH = [
+  {
+    icon: Users,
+    title: "Luisteren",
+    text: "Ik haal wensen op bij gebruikers en stakeholders. Bij Nedbase en YourSurprise deed ik dat in interviews met de afdelingen.",
+  },
+  {
+    icon: ListChecks,
+    title: "Vertalen",
+    text: "Gebruikerswensen en bedrijfsdoelen worden concrete requirements, user stories en backlog items.",
+  },
+  {
+    icon: ListOrdered,
+    title: "Prioriteren",
+    text: "Samen met stakeholders en het ontwikkelteam bepaal ik wat er het eerst gebouwd wordt.",
+  },
+  {
+    icon: Workflow,
+    title: "Verbinden",
+    text: "Met mijn technische achtergrond en kennis van UX verbind ik business, gebruikers en development.",
+  },
+];
+
+const PRODUCT_SKILLS = [
+  "Product Management",
+  "Agile / Scrum",
+  "User stories & backlog",
+  "Stakeholdermanagement",
+  "UX Research",
+  "AI / Claude",
+];
+
+// The technical background that I build on as a Product Owner
+const TECH_SKILLS = [
   { key: "html", label: "HTML" },
   { key: "css", label: "CSS / SCSS" },
   { key: "js", label: "JavaScript / TypeScript" },
@@ -49,7 +89,6 @@ const SKILLS = [
   { key: "laravel", label: "PHP / Laravel" },
   { key: "sql", label: "SQL" },
   { key: "git", label: "Git" },
-  { key: "ai", label: "AI / Claude" },
   { key: "ux", label: "UI/UX Design" },
 ];
 
@@ -60,7 +99,7 @@ const STATS = [
     key: "projects",
     icon: Rocket,
     value: projectCount,
-    label: "Voltooide projecten",
+    label: "Opgeleverde projecten",
     color: "var(--color-data-projects)",
   },
   {
@@ -97,7 +136,7 @@ function Home() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const status = getStatusText();
 
-  usePageTitle("Home");
+  usePageTitle("Product Owner");
 
   return (
     <>
@@ -111,11 +150,12 @@ function Home() {
           )}
 
           <h1 className="hero__title">Jurgen van Fraeijenhove</h1>
-          <p className="hero__role">Front-end Designer & Developer</p>
+          <p className="hero__role">Product Owner</p>
           <p className="hero__pitch">
-            Ik ben een developer met een passie voor design en houd ervan om
-            websites te maken en te ontwerpen. Wanneer ik niet aan het coderen
-            ben, speel ik graag een spelletje.
+            Ik verbind gebruikers, business en development. Ik vertaal
+            gebruikersbehoeften naar duidelijke requirements, prioriteer samen
+            met stakeholders en het ontwikkelteam, en combineer mijn technische
+            achtergrond met mijn kennis van UX en digitale producten.
           </p>
 
           <ul className="hero__facts">
@@ -137,8 +177,8 @@ function Home() {
             <Button icon={Mail} href={MAIL_LINK}>
               Neem contact op
             </Button>
-            <Button as={Link} to="/projecten" variant="outline" icon={Folder}>
-              Bekijk projecten
+            <Button as={Link} to="/beroep" variant="outline" icon={Briefcase}>
+              Mijn ervaring
             </Button>
             <div className="hero__social">
               <Button
@@ -171,8 +211,20 @@ function Home() {
         </div>
 
         <div className="hero__visual">
-          <HeadViewer />
+          <HeroPhoto />
         </div>
+      </section>
+
+      <section
+        className="home-section home-section--band"
+        aria-labelledby="approach-title"
+      >
+        <SectionHeading
+          eyebrow="Werkwijze"
+          title="Hoe ik als Product Owner werk"
+          id="approach-title"
+        />
+        <ProcessSteps steps={APPROACH} />
       </section>
 
       <section className="home-section" aria-labelledby="routes-title">
@@ -183,49 +235,68 @@ function Home() {
         />
         <nav className="home__routes" aria-label="Pagina's">
           <RouteCard
-            to="/opleiding"
-            theme="education"
-            icon={GraduationCap}
-            title="Opleiding"
-            text="Mijn academische avonturen"
-          />
-          <RouteCard
             to="/beroep"
             theme="profession"
             icon={Briefcase}
             title="Beroep"
-            text="Waar ik heb gewerkt en wat ik heb gebouwd"
-            highlight={OPEN_TO_WORK}
+            text="Mijn rol als Product Owner en de ervaring die daaraan voorafging"
+          />
+          <RouteCard
+            to="/opleiding"
+            theme="education"
+            icon={GraduationCap}
+            title="Opleiding"
+            text="Onderzoek, UX en software: de basis onder mijn werk"
           />
           <RouteCard
             to="/projecten"
             theme="projects"
             icon={Folder}
             title="Projecten"
-            text="Coole dingen die ik heb gemaakt"
+            text="Producten die ik heb ontworpen en gebouwd"
           />
         </nav>
       </section>
 
       <section className="home-section" aria-labelledby="skills-title">
         <SectionHeading
-          eyebrow="Expertise"
-          title="Skills & Tech Stack"
-          subtitle="Technologieën waar ik mee gewerkt heb"
+          eyebrow="Vaardigheden"
+          title="Product en techniek"
+          subtitle="Wat ik als Product Owner meeneem uit mijn technische achtergrond"
           id="skills-title"
         />
-        <ul className="skills">
-          {SKILLS.map((skill) => (
-            <li
-              className="skills__item"
-              key={skill.key}
-              style={{ "--skill-gradient": `var(--grad-${skill.key})` }}
-            >
-              <span className="skills__dot" aria-hidden="true" />
-              {skill.label}
-            </li>
-          ))}
-        </ul>
+
+        <div className="skill-group">
+          <h3 className="skill-group__title">Product</h3>
+          <ul className="skills">
+            {PRODUCT_SKILLS.map((label) => (
+              <li
+                className="skills__item"
+                key={label}
+                style={{ "--skill-gradient": "var(--grad-product)" }}
+              >
+                <span className="skills__dot" aria-hidden="true" />
+                {label}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="skill-group">
+          <h3 className="skill-group__title">Technische achtergrond</h3>
+          <ul className="skills">
+            {TECH_SKILLS.map((skill) => (
+              <li
+                className="skills__item"
+                key={skill.key}
+                style={{ "--skill-gradient": `var(--grad-${skill.key})` }}
+              >
+                <span className="skills__dot" aria-hidden="true" />
+                {skill.label}
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section className="home-section">
@@ -246,7 +317,7 @@ function Home() {
         <CtaPanel
           icon={Heart}
           title="Ik vind het leuk dat je er bent!"
-          text="Heb je een interessant project in gedachten? Of wil je simpelweg contact met mij opnemen? Ik sta altijd open voor een praatje!"
+          text="Heb je een product in gedachten dat beter kan, of wil je simpelweg contact met mij opnemen? Ik sta altijd open voor een praatje!"
         >
           <Button variant="light" icon={Mail} href={MAIL_LINK}>
             Stuur e-mail

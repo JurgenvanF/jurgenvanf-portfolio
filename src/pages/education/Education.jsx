@@ -22,7 +22,7 @@ function Education() {
       <PageHeader
         icon={GraduationCap}
         title="Opleiding"
-        subtitle="Deze opleidingen heb ik gevolgd!"
+        subtitle="De opleidingen waarop mijn werk als Product Owner rust."
       />
 
       <section className="education__container">

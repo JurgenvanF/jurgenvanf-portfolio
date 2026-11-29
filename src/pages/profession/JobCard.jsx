@@ -48,7 +48,11 @@ export default function JobCard({ job, onOpenProfile }) {
             </Button>
           )}
 
-          {job.focus && <CardFocus title="Specialisatie">{job.focus}</CardFocus>}
+          {job.relevance && (
+            <CardFocus title="Product Owner-perspectief">
+              {job.relevance}
+            </CardFocus>
+          )}
 
           <CardList
             icon={Briefcase}

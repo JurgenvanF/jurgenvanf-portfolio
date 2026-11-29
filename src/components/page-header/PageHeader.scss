@@ -1,19 +1,14 @@
-@use "../../styles/float";
-
 .page-header {
-  @include float.stage;
-
   &__icon {
     display: inline-block;
     margin-top: 40px;
     padding: 15px;
     width: 70px;
     height: 70px;
-    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+    box-shadow: var(--shadow-sm);
     border-radius: 30%;
     color: var(--color-text-white);
     background: var(--accent-gradient);
-    @include float.element;
   }
 
   &__subtitle {
@@ -25,13 +20,7 @@
 
   &__title {
     margin: 10px 0 0;
-    // Room for descenders, which background-clip: text would otherwise cut off
-    padding-bottom: 0.1em;
     line-height: 1.25;
-    background: var(--accent-title);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
+    color: var(--accent-title);
   }
 }
