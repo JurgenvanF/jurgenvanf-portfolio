@@ -11,8 +11,8 @@ import {
   Heart,
   User,
   MapPin,
-  CalendarDays,
-  Users,
+  Handshake,
+  CalendarClock,
   Rocket,
   Sparkles,
 } from "lucide-react";
@@ -24,8 +24,12 @@ import StatCard, { StatGrid } from "../../components/stat-card/StatCard";
 import CtaPanel from "../../components/cta-panel/CtaPanel";
 import RouteCard from "./RouteCard";
 import jobs from "../../data/jobs/jobs";
-import projects from "../../data/projects/projects";
-import studies from "../../data/studies/studies";
+import {
+  projectCount,
+  clientCount,
+  workMonths,
+  degreeCount,
+} from "../../data/stats";
 import usePageTitle from "../../hooks/usePageTitle";
 import {
   MAIL_LINK,
@@ -49,50 +53,38 @@ const SKILLS = [
   { key: "ux", label: "UI/UX Design" },
 ];
 
-// Every number is a fact that can be defended, and is read from the data so it
-// cannot drift from the other pages.
-const startYear = studies
-  .find((study) => study.tag === "Bachelor")
-  ?.date.match(/\d{4}/)?.[0];
-
-// "...experimentele studie met 111 deelnemers..." in the master thesis
-const participants = studies
-  .flatMap((study) => study.accordionSections ?? [])
-  .flatMap((section) => section.items)
-  .flatMap((item) => item.paragraphs ?? [])
-  .join(" ")
-  .match(/(\d+) deelnemers/)?.[1];
-
+// Every number is counted from the data (see data/stats.js), so it can be
+// checked against the other pages.
 const STATS = [
-  {
-    key: "since",
-    icon: CalendarDays,
-    value: startYear,
-    label: "Bouwend aan software sinds",
-    color: "var(--color-data-years)",
-  },
-  {
-    key: "participants",
-    icon: Users,
-    value: participants,
-    label: "Deelnemers in mijn masteronderzoek",
-    color: "var(--color-data-ai)",
-  },
   {
     key: "projects",
     icon: Rocket,
-    value: projects.length,
+    value: projectCount,
     label: "Voltooide projecten",
     color: "var(--color-data-projects)",
   },
   {
+    key: "clients",
+    icon: Handshake,
+    value: clientCount,
+    label: "Opdrachtgevers waarvoor ik heb gebouwd",
+    color: "var(--color-data-years)",
+  },
+  {
+    key: "months",
+    icon: CalendarClock,
+    value: workMonths,
+    label: "Maanden werkervaring, stages en baan",
+    color: "var(--color-data-ai)",
+  },
+  {
     key: "degrees",
     icon: GraduationCap,
-    value: studies.length,
+    value: degreeCount,
     label: "Diploma's: master en bachelor",
     color: "var(--color-data-lines)",
   },
-].filter((stat) => stat.value);
+];
 
 // What the visitor sees first: am I available, or what do I do right now?
 function getStatusText() {

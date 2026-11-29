@@ -65,6 +65,7 @@ const projects = [
     image: logoMijnNedbase,
     alt: "MijnNedbase",
     title: "MijnNedbase",
+    client: "Nedbase",
     description:
       "Mijn afstudeerproject: een applicatie waarmee Nedbase klanten beter kan informeren over hun producten bij Nedbase. Via verschillende API’s wordt actuele informatie opgehaald en kunnen klanten hun domeinen bekijken en beheren, websites inzien (inclusief wireflows), financieën bijhouden, contactpersonen zien en meer. Tijdens mijn stage heb ik de mogelijkheden onderzocht, een groot deel van het ontwerp gemaakt en wireflows opgesteld. Het eindresultaat is exact volgens deze ontwerpen uitgevoerd in Angular, waarbij de BEM-methode en component-based structuur is toegepast voor overzichtelijkheid en herbruikbaarheid.",
     highlights: [
@@ -82,6 +83,7 @@ const projects = [
     image: logoIsoaAdvies,
     alt: "IsoAadvies",
     title: "IsoAadvies",
+    client: "Isolatiebedrijf van mijn oom",
     description:
       "Deze website heb ik als soloproject gemaakt voor het isolatiebedrijf van mijn oom. De website informeert over isolatie, de mogelijkheden en biedt een manier om afspraken in te plannen. Er is een verstopte adminomgeving waarmee afspraken beheerd kunnen worden, inclusief automatische e-mailnotificaties. Daarnaast is er veel aandacht besteed aan responsiveness, animaties en effecten om de site reactiever en gebruiksvriendelijk te maken. Het ontwerp is volledig door mijzelf ontworpen en uitgewerkt, met het logo als enige referentiepunt.",
     highlights: [
@@ -100,6 +102,7 @@ const projects = [
     image: logoEmergis,
     alt: "Emergis",
     title: "Emergis",
+    client: "Emergis",
     description:
       "Tijdens een groepsproject hebben we een website gemaakt voor Emergis. Ze zochten naar een nieuw systeem om projecten, financiën, documenten en andere gegevens te beheren, wat voorheen allemaal via Excel gebeurde. Wij hebben hiervoor een passende oplossing gerealiseerd. Ik heb bijgedragen aan het design, de layout en veel van de uitwerking van de website. Het project is gebouwd met het Laravel framework, waarmee ik ondertussen goed overweg kan.",
     highlights: [
@@ -116,6 +119,7 @@ const projects = [
     image: logoGardenConnect,
     alt: "Garden Connect Zeeland",
     title: "Garden Connect Zeeland",
+    client: "Garden Connect Zeeland",
     description:
       "De eerste website die ik maakte buiten de opleiding om tijdens het tweede jaar van mijn studie. Een student company vroeg om een platform waar tuineigenaren verschillende klussen konden aanbieden aan studenten. De website is gebouwd met het Laravel framework en biedt functies zoals het uploaden van foto's van tuinen, omschrijvingen van klussen, aantal verwachte uren en een chatfunctie tussen studenten en eigenaren.",
     highlights: [
@@ -132,6 +136,7 @@ const projects = [
     image: logoYourSurprise,
     alt: "YourSurprise TIM",
     title: "YourSurprise - Theme Image Manager (TIM)",
+    client: "YourSurprise",
     description:
       "Tijdens mijn stage bij YourSurprise heb ik gewerkt aan TIM, een systeem binnen hun Page Manager om thema-afbeeldingen voor producten te beheren. Het project omvatte het inventariseren van wensen van verschillende afdelingen, het ontwerpen van de interface, implementatie van upload- en koppelfunctionaliteiten met het digital asset platform, en het koppelen van combi-artikelen.",
     highlights: [
@@ -149,6 +154,7 @@ const projects = [
     image: logoSKC,
     alt: "Strategisch Kenniscentrum Prototype",
     title: "Strategisch Kenniscentrum",
+    client: "Strategisch Kenniscentrum",
     description:
       "Ontwikkeld als onderdeel van een multidisciplinair studententeam voor het Strategisch Kenniscentrum (SKC). Het doel was een eerste prototype van een applicatie voor verwerking van open bronnen, met een geografische component en geautomatiseerde analysemogelijkheden, gericht op internationale georganiseerde criminaliteit en de bedreigingen daarvan voor Nederland.",
     highlights: [
@@ -167,6 +173,7 @@ const projects = [
     image: logoYourSurprise,
     alt: "YourSurprise Data Science Project",
     title: "YourSurprise - Data Science",
+    client: "YourSurprise",
     description:
       "Voor YourSurprise heb ik met een team een voorspellend model ontwikkeld om te voorspellen of klanten terugkomen voor een tweede bestelling. Terugkerende klanten zijn kostenefficiënter dan nieuwe klanten, waardoor dit project waardevol is voor YourSurprise. Het project volgde het CRISP-DM proces voor data science, inclusief data verzameling, opschoning, modellering en evaluatie.",
     highlights: [
@@ -191,6 +198,7 @@ const projects = [
     image: logoKledingbank,
     alt: "Kledingbank Zeeland",
     title: "Kledingbank Zeeland",
+    client: "Kledingbank Zeeland",
     description:
       "Het bestaande proces van klantregistratie bij Kledingbank Zeeland gebeurde volledig telefonisch en werd bijgehouden in Excel. Voor dit project heb ik met een team een website ontwikkeld waarmee medewerkers klantengegevens kunnen toevoegen, opzoeken, wijzigen, inzien en verwijderen. Het Excel-systeem is hierdoor vervangen. Hoewel de mogelijkheden voor klanttoegang en zelfregistratie zijn onderzocht, zijn deze vanwege onze beperkte ervaring met inlogsysteem nog niet geïmplementeerd.",
     highlights: [

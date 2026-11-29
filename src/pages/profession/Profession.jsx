@@ -1,6 +1,6 @@
 import "./Profession.scss";
 import { useState } from "react";
-import { Briefcase, Clock, GraduationCap, Layers } from "lucide-react";
+import { Briefcase, Building2, CalendarClock, GraduationCap } from "lucide-react";
 
 import jobs from "../../data/jobs/jobs.js";
 import PageHeader from "../../components/page-header/PageHeader.jsx";
@@ -9,11 +9,12 @@ import StatCard, { StatGrid } from "../../components/stat-card/StatCard.jsx";
 import ProfileModal from "../../components/profile-modal/ProfileModal.jsx";
 import JobCard from "./JobCard.jsx";
 import usePageTitle from "../../hooks/usePageTitle.js";
+import { employerCount, internshipCount, workMonths } from "../../data/stats.js";
 
 const SUMMARY = [
-  { key: "years", icon: Clock, value: "5+", label: "Jaren codeer ervaring", color: "var(--color-data-years)" },
-  { key: "stages", icon: GraduationCap, value: "2", label: "Voltooide stages", color: "var(--color-data-lines)" },
-  { key: "tech", icon: Layers, value: "10", label: "Technologieën gebruikt", color: "var(--color-data-projects)" },
+  { key: "employers", icon: Building2, value: employerCount, label: "Organisaties waar ik heb gewerkt", color: "var(--color-data-years)" },
+  { key: "internships", icon: GraduationCap, value: internshipCount, label: "Afgeronde stages", color: "var(--color-data-lines)" },
+  { key: "months", icon: CalendarClock, value: workMonths, label: "Maanden werkervaring", color: "var(--color-data-projects)" },
 ];
 
 function Profession() {
