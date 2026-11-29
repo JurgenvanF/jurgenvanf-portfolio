@@ -10,5 +10,3 @@ createRoot(document.getElementById("root")).render(
     <App />
   </StrictMode>,
 );
-
-document.body.style.visibility = "visible";

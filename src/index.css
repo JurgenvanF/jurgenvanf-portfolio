@@ -18,7 +18,6 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  visibility: hidden;
 }
 
 #root {
@@ -131,4 +130,22 @@ body.home footer {
   top: 20%;
   left: 85%;
   animation-delay: 4s;
+}
+
+/* Keyboard focus indicator */
+:focus-visible {
+  outline: 2px solid var(--color-bullet--education, #2563eb);
+  outline-offset: 2px;
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

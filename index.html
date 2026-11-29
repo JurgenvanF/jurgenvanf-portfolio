@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="nl">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/logo.png" />
@@ -7,14 +7,49 @@
     <link rel="apple-touch-icon" sizes="512x512" href="/logo-512.png" />
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <style>
-      body {
-        visibility: hidden;
-      }
-    </style>
+    <title>Portfolio | Jurgen van Fraeijenhove</title>
+    <meta
+      name="description"
+      content="Portfolio van Jurgen van Fraeijenhove: front-end designer en developer met een passie voor UX. Bekijk mijn opleiding, werkervaring en projecten."
+    />
+    <meta name="theme-color" content="#000000" />
+    <link rel="canonical" href="https://www.jurgenvanfraeijenhove.nl/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:title" content="Portfolio | Jurgen van Fraeijenhove" />
+    <meta
+      property="og:description"
+      content="Front-end designer en developer met een passie voor UX. Bekijk mijn opleiding, werkervaring en projecten."
+    />
+    <meta property="og:url" content="https://www.jurgenvanfraeijenhove.nl/" />
+    <meta
+      property="og:image"
+      content="https://www.jurgenvanfraeijenhove.nl/logo-512.png"
+    />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=SN+Pro:ital,wght@0,200..900;1,200..900&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Young+Serif&display=swap"
+    />
+
+    <script>
+      // Apply the saved color scheme before first paint to avoid a light flash
+      try {
+        var saved = localStorage.getItem("darkMode");
+        var dark =
+          saved !== null
+            ? saved === "true"
+            : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (dark) document.documentElement.classList.add("dark");
+      } catch (e) {}
+    </script>
   </head>
   <body>
-    <div class="background">
+    <div class="background" aria-hidden="true">
       <div class="gradient-bg gradient-light"></div>
       <div class="gradient-bg gradient-dark"></div>
 
@@ -23,6 +58,7 @@
       <div class="blob yellow"></div>
     </div>
 
+    <noscript>Deze website heeft JavaScript nodig om te werken.</noscript>
     <div id="root"></div>
     <footer>Gemaakt door Jurgen van Fraeijenhove | 2026 Portfolio.</footer>
     <script type="module" src="/src/main.jsx"></script>
