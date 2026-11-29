@@ -3,6 +3,15 @@
   background: var(--accent-header-bg);
   border-radius: var(--radius-card) var(--radius-card) 0 0;
   transition: all 0.2s ease;
+  position: relative;
+  // The watermark is larger than the header: what sticks out stays hidden
+  overflow: hidden;
+
+  &__main,
+  &__meta {
+    position: relative;
+    z-index: 1;
+  }
 
   &__main {
     display: flex;
@@ -46,34 +55,23 @@
     }
   }
 
-  // Name and details on the left, the logo of the organisation on the right
-  &__meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem 2rem;
-  }
-
-  // Every logo sits on the same white tile, so different brand colors stay calm
-  &__logo {
-    display: grid;
-    flex-shrink: 0;
-    place-items: center;
-    height: 68px;
-    min-width: 96px;
-    padding: 0 18px;
-    border: 1px solid var(--color-border-card);
-    border-radius: 12px;
-    background: #ffffff;
-
-    img {
-      display: block;
-      width: auto;
-      max-width: 180px;
-      height: 40px;
-      object-fit: contain;
-    }
+  // A big, faint copy of the logo behind the text, running off the right edge
+  &__watermark {
+    position: absolute;
+    top: 50%;
+    right: -4%;
+    z-index: 0;
+    width: auto;
+    max-width: 60%;
+    height: 160%;
+    object-fit: contain;
+    object-position: right center;
+    transform: translateY(-50%);
+    opacity: 0.12;
+    filter: grayscale(1);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    user-select: none;
   }
 
   &__subtitle {
@@ -105,4 +103,11 @@
       }
     }
   }
+}
+
+// In dark mode the watermark is inverted: light shapes on the dark header
+.dark .card-header__watermark {
+  opacity: 0.1;
+  filter: grayscale(1) invert(1);
+  mix-blend-mode: screen;
 }
