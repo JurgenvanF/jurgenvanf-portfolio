@@ -254,6 +254,8 @@
   --accent-focus-border: var(--color-focus-border--education);
   --accent-card-bg: var(--gradient-card-education);
   --accent-border-hover: var(--border-color-education-hover);
+  --hero-bg: #0a1446;
+  --hero-accent: #bfdbfe;
 }
 
 [data-theme="profession"] {
@@ -265,6 +267,8 @@
   --accent-focus-border: var(--color-focus-border--profession);
   --accent-card-bg: var(--gradient-card-profession);
   --accent-border-hover: var(--border-color-profession-hover);
+  --hero-bg: #0b2e22;
+  --hero-accent: #bbf7d0;
 }
 
 [data-theme="projects"] {
@@ -272,4 +276,6 @@
   --accent-title: var(--title-projects);
   --accent-card-bg: var(--gradient-card-projects);
   --accent-border-hover: var(--border-color-projects-hover);
+  --hero-bg: #3b1d0a;
+  --hero-accent: #fed7aa;
 }

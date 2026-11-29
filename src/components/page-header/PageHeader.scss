@@ -28,14 +28,14 @@
     margin: 0;
     padding: clamp(3rem, 6vw, 5rem)
       max(4%, calc((100% - var(--page-width, var(--content-width))) / 2));
-    background: #0a1446;
+    background: var(--hero-bg, #0a1446);
 
     @media (max-width: 900px) {
       grid-template-columns: 1fr;
     }
 
     .page-header__eyebrow {
-      color: #bfdbfe;
+      color: var(--hero-accent, #bfdbfe);
     }
 
     .page-header__title {
@@ -44,6 +44,24 @@
 
     .page-header__subtitle {
       color: rgba(255, 255, 255, 0.92);
+    }
+
+    // The numbers panel turns into a translucent panel on the dark band
+    .stat-grid--stacked {
+      border-color: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.07);
+
+      .stat-card {
+        border-top-color: rgba(255, 255, 255, 0.18);
+      }
+
+      .stat-card__value {
+        color: var(--hero-accent, #bfdbfe);
+      }
+
+      .stat-card__label {
+        color: rgba(255, 255, 255, 0.88);
+      }
     }
 
     .page-header__figure {

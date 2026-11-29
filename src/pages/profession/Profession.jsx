@@ -25,6 +25,7 @@ function Profession() {
     <div data-theme="profession">
       <PageHeader
         icon={Briefcase}
+        hero
         label="Beroep"
         title="Van developer naar Product Owner"
         subtitle="Mijn werkervaring: eerst bouwde ik zelf, nu bepaal ik samen met gebruikers en het team waar we aan bouwen."

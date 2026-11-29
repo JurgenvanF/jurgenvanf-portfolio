@@ -60,9 +60,9 @@ export default function StudyCard({ study, openId, onToggle, onOpenPdf }) {
 
       <CardBody>
         <div className="study-intro">
-          <p className="card-body__description">{study.description}</p>
+          <div className="study-intro__main">
+            <p className="card-body__description">{study.description}</p>
 
-          <div className="study-intro__grid">
             {study.photo && (
               <figure className="study-intro__figure">
                 <img
@@ -74,11 +74,12 @@ export default function StudyCard({ study, openId, onToggle, onOpenPdf }) {
                 <figcaption>{study.photo.caption}</figcaption>
               </figure>
             )}
+          </div>
 
-            <div className="study-intro__side">
-              <CardFocus title="Specialisatie">{study.focus}</CardFocus>
-              <CardList icon={Award} title="Prestaties" items={study.list} />
-            </div>
+          <div className="study-intro__side">
+            <CardFocus title="Specialisatie">{study.focus}</CardFocus>
+            <CardList icon={Award} title="Prestaties" items={study.list} />
+            <CardTags title="Kernvakken" items={study.courses} />
           </div>
         </div>
 
@@ -123,7 +124,6 @@ export default function StudyCard({ study, openId, onToggle, onOpenPdf }) {
           </div>
         ))}
 
-        <CardTags title="Kernvakken" items={study.courses} />
       </CardBody>
     </Card>
   );

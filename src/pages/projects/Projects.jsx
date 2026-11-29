@@ -7,6 +7,8 @@ import ProjectCard from "../../components/card/project-card/ProjectCard";
 import CtaPanel from "../../components/cta-panel/CtaPanel";
 import Button from "../../components/button/Button";
 import usePageTitle from "../../hooks/usePageTitle";
+import StatCard, { StatGrid } from "../../components/stat-card/StatCard";
+import { projectCount, clientCount } from "../../data/stats";
 import { GITHUB_URL } from "../../data/contact";
 
 function Projects() {
@@ -16,9 +18,24 @@ function Projects() {
     <div data-theme="projects">
       <PageHeader
         icon={Folder}
+        hero
         label="Projecten"
         title="Producten die ik heb gebouwd"
         subtitle="Ze vormen de basis van hoe ik nu als Product Owner naar development kijk."
+        aside={
+          <StatGrid className="stat-grid--stacked">
+            <StatCard
+              value={projectCount}
+              label="Opgeleverde projecten"
+              color="var(--color-data-projects)"
+            />
+            <StatCard
+              value={clientCount}
+              label="Opdrachtgevers waarvoor ik heb gebouwd"
+              color="var(--color-data-projects)"
+            />
+          </StatGrid>
+        }
       />
 
       <section className="projects__container">

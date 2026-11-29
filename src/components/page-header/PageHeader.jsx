@@ -1,8 +1,8 @@
 import "./PageHeader.scss";
 
 // Label, large title and subtitle at the top of a section page, with an
-// optional photo or other content ("aside") on the right. With image.hero the
-// header becomes a dark band and the photo is shown in full, uncropped.
+// optional photo or other content ("aside") on the right. With "hero" the
+// header becomes a dark band in the color of the section.
 // The accent colors come from the surrounding data-theme.
 export default function PageHeader({
   icon,
@@ -11,13 +11,13 @@ export default function PageHeader({
   subtitle,
   image,
   aside,
+  hero = false,
 }) {
   const Icon = icon;
-  const hero = Boolean(image?.hero);
 
   return (
     <header
-      className={`page-header ${(image && !hero) || aside ? "page-header--with-image" : ""} ${hero ? "page-header--hero" : ""}`}
+      className={`page-header ${(image && !hero) || (aside && !hero) ? "page-header--with-image" : ""} ${hero ? "page-header--hero" : ""}`}
     >
       <div className="page-header__text">
         <p className="page-header__eyebrow">
