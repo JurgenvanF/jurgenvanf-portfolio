@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import "./Home.scss";
 import {
   GraduationCap,
@@ -7,19 +8,29 @@ import {
   Mail,
   Github,
   Linkedin,
-  Rocket,
   Heart,
   User,
+  MapPin,
+  Clock,
+  Rocket,
+  Cookie,
+  CodeXml,
 } from "lucide-react";
 import HeadViewer from "../../components/head-viewer/HeadViewer";
 import ProfileModal from "../../components/profile-modal/ProfileModal";
 import Button from "../../components/button/Button";
+import SectionHeading from "../../components/section-heading/SectionHeading";
+import StatCard, { StatGrid } from "../../components/stat-card/StatCard";
+import CtaPanel from "../../components/cta-panel/CtaPanel";
 import RouteCard from "./RouteCard";
+import jobs from "../../data/jobs/jobs";
 import usePageTitle from "../../hooks/usePageTitle";
 import {
   MAIL_LINK,
   GITHUB_URL,
   LINKEDIN_URL,
+  LOCATION,
+  DEGREE,
   OPEN_TO_WORK,
 } from "../../data/contact";
 
@@ -36,117 +47,172 @@ const SKILLS = [
 ];
 
 const STATS = [
-  { key: "years", icon: "⏰", value: "5+", label: "Jaren codeer ervaring" },
-  { key: "projects", icon: "🚀", value: "10+", label: "Voltooide projecten" },
-  { key: "snacks", icon: "🍔", value: "∞", label: "Snacks" },
-  { key: "lines", icon: "💻", value: "Te veel", label: "Regels code" },
+  { key: "years", icon: Clock, value: "5+", label: "Jaren codeer ervaring" },
+  { key: "projects", icon: Rocket, value: "10+", label: "Voltooide projecten" },
+  { key: "snacks", icon: Cookie, value: "∞", label: "Snacks" },
+  { key: "lines", icon: CodeXml, value: "Te veel", label: "Regels code" },
 ];
+
+// What the visitor sees first: am I available, or what do I do right now?
+function getStatusText() {
+  if (OPEN_TO_WORK) return "Open voor nieuwe kansen";
+  const current = jobs.find((job) => job.status === "active");
+  return current ? `${current.title} bij ${current.subtitle}` : null;
+}
 
 function Home() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const status = getStatusText();
 
   usePageTitle("Home");
 
   return (
     <>
-      <HeadViewer />
+      <section className="hero">
+        <div className="hero__content">
+          {status && (
+            <p className="hero__status">
+              <span className="hero__status-dot" aria-hidden="true" />
+              {status}
+            </p>
+          )}
 
-      <h1 className="home__title">Jurgen van Fraeijenhove</h1>
-      <p className="home__subtitle">Front-end Designer & Developer 🚀</p>
-      <p className="home__description">
-        Hallo! 👋 Ik ben een developer met een passie voor design en houd ervan
-        om websites te maken en ontwerpen. Wanneer ik niet aan het coderen ben
-        speel ik graag een spelletje 🎮
-      </p>
+          <h1 className="hero__title">Jurgen van Fraeijenhove</h1>
+          <p className="hero__role">Front-end Designer & Developer</p>
+          <p className="hero__pitch">
+            Ik ben een developer met een passie voor design en houd ervan om
+            websites te maken en te ontwerpen. Wanneer ik niet aan het coderen
+            ben, speel ik graag een spelletje.
+          </p>
 
-      <div className="home__buttons">
-        <Button icon={Mail} href={MAIL_LINK}>
-          Let's Chat
-        </Button>
-        <Button
-          variant="accent"
-          icon={User}
-          onClick={() => setIsModalOpen(true)}
-        >
-          Over Mij
-        </Button>
-        <Button variant="outline" icon={Github} href={GITHUB_URL} external>
-          GitHub
-        </Button>
-      </div>
+          <ul className="hero__facts">
+            <li>
+              <MapPin size={16} aria-hidden="true" />
+              {LOCATION}
+            </li>
+            <li>
+              <GraduationCap size={16} aria-hidden="true" />
+              {DEGREE}
+            </li>
+          </ul>
 
-      <nav className="home__routes" aria-label="Pagina's">
-        <RouteCard
-          to="/opleiding"
-          theme="education"
-          icon={GraduationCap}
-          title="Opleiding"
-          text="Mijn academische avonturen"
+          <div className="hero__actions">
+            <Button icon={Mail} href={MAIL_LINK}>
+              Neem contact op
+            </Button>
+            <Button as={Link} to="/projecten" variant="outline" icon={Folder}>
+              Bekijk projecten
+            </Button>
+            <div className="hero__social">
+              <Button
+                variant="accent"
+                icon={User}
+                onClick={() => setIsModalOpen(true)}
+              >
+                Over mij
+              </Button>
+              <Button
+                variant="outline"
+                iconOnly
+                icon={Linkedin}
+                href={LINKEDIN_URL}
+                external
+                aria-label="LinkedIn"
+                title="LinkedIn"
+              />
+              <Button
+                variant="outline"
+                iconOnly
+                icon={Github}
+                href={GITHUB_URL}
+                external
+                aria-label="GitHub"
+                title="GitHub"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="hero__visual">
+          <HeadViewer />
+        </div>
+      </section>
+
+      <section className="home-section" aria-labelledby="routes-title">
+        <SectionHeading
+          eyebrow="Portfolio"
+          title="Verken mijn werk"
+          id="routes-title"
         />
-        <RouteCard
-          to="/beroep"
-          theme="profession"
-          icon={Briefcase}
-          title="Beroep"
-          text="Waar ik heb gewerkt en wat ik heb gebouwd"
-          highlight={OPEN_TO_WORK}
-          highlightIcon="🔍"
-        />
-        <RouteCard
-          to="/projecten"
-          theme="projects"
-          icon={Folder}
-          title="Projecten"
-          text="Coole dingen die ik heb gemaakt"
-        />
-      </nav>
+        <nav className="home__routes" aria-label="Pagina's">
+          <RouteCard
+            to="/opleiding"
+            theme="education"
+            icon={GraduationCap}
+            title="Opleiding"
+            text="Mijn academische avonturen"
+          />
+          <RouteCard
+            to="/beroep"
+            theme="profession"
+            icon={Briefcase}
+            title="Beroep"
+            text="Waar ik heb gewerkt en wat ik heb gebouwd"
+            highlight={OPEN_TO_WORK}
+          />
+          <RouteCard
+            to="/projecten"
+            theme="projects"
+            icon={Folder}
+            title="Projecten"
+            text="Coole dingen die ik heb gemaakt"
+          />
+        </nav>
+      </section>
 
-      <h2 className="home__section-title">
-        <Rocket className="home__section-icon" aria-hidden="true" />
-        Skills & Tech Stack
-      </h2>
-      <p>Technologieën waar ik mee gewerkt heb</p>
-
-      <ul className="skills">
-        {SKILLS.map((skill) => (
-          <li className="skills__item" key={skill.key}>
-            <span
-              className="skills__text"
+      <section className="home-section" aria-labelledby="skills-title">
+        <SectionHeading
+          eyebrow="Expertise"
+          title="Skills & Tech Stack"
+          subtitle="Technologieën waar ik mee gewerkt heb"
+          id="skills-title"
+        />
+        <ul className="skills">
+          {SKILLS.map((skill) => (
+            <li
+              className="skills__item"
+              key={skill.key}
               style={{ "--skill-gradient": `var(--grad-${skill.key})` }}
             >
+              <span className="skills__dot" aria-hidden="true" />
               {skill.label}
-            </span>
-          </li>
-        ))}
-      </ul>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-      <ul className="stats">
-        {STATS.map((stat) => (
-          <li className="stats__item" key={stat.key}>
-            <span className="stats__icon" aria-hidden="true">
-              {stat.icon}
-            </span>
-            <span
-              className="stats__value"
-              style={{ "--stat-color": `var(--color-data-${stat.key})` }}
-            >
-              {stat.value}
-            </span>
-            <p className="stats__label">{stat.label}</p>
-          </li>
-        ))}
-      </ul>
+      <section className="home-section">
+        <StatGrid>
+          {STATS.map((stat) => (
+            <StatCard
+              key={stat.key}
+              icon={stat.icon}
+              value={stat.value}
+              label={stat.label}
+              color={`var(--color-data-${stat.key})`}
+            />
+          ))}
+        </StatGrid>
+      </section>
 
-      <section className="finish">
-        <Heart className="finish__icon" aria-hidden="true" />
-        <h2 className="finish__title">Ik vind het leuk dat je er bent!</h2>
-        <p className="finish__text">
-          Heb je een interessant project in gedachten? Of wil je simpelweg
-          contact met mij opnemen? Ik sta altijd open voor een praatje!!
-        </p>
-        <div className="finish__buttons">
+      <div className="home-section">
+        <CtaPanel
+          icon={Heart}
+          title="Ik vind het leuk dat je er bent!"
+          text="Heb je een interessant project in gedachten? Of wil je simpelweg contact met mij opnemen? Ik sta altijd open voor een praatje!"
+        >
           <Button variant="light" icon={Mail} href={MAIL_LINK}>
-            Stuur Email
+            Stuur e-mail
           </Button>
           <Button variant="light" icon={Linkedin} href={LINKEDIN_URL} external>
             LinkedIn
@@ -154,8 +220,8 @@ function Home() {
           <Button variant="light" icon={Github} href={GITHUB_URL} external>
             GitHub
           </Button>
-        </div>
-      </section>
+        </CtaPanel>
+      </div>
 
       <ProfileModal
         isModalOpen={isModalOpen}

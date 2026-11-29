@@ -1,5 +1,3 @@
-$picture-size: 250px;
-
 @keyframes head-viewer-wiggle {
   0%,
   100% {
@@ -17,17 +15,35 @@ $picture-size: 250px;
 }
 
 .head-viewer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+
   // Photo and 3D model share the same stage; the button sits below it
   &__stage {
     position: relative;
     // A 3D context makes Firefox render the slow float with subpixel precision;
     // without it the movement visibly steps. Removing this brings the stutter back.
     perspective: 1000px;
-    width: 95vw;
-    max-width: 800px;
-    height: 300px;
-    margin: 45px auto 20px;
+    width: min(100%, 440px);
+    aspect-ratio: 1;
+    margin: 0 auto 1rem;
     cursor: pointer;
+
+    // A soft glow behind the photo and the 3D model
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 4%;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--color-brand) 30%, transparent) 0%,
+        transparent 68%
+      );
+      pointer-events: none;
+    }
 
     &:focus-visible {
       outline-offset: 6px;
@@ -67,22 +83,14 @@ $picture-size: 250px;
         transparent 91%
       );
     }
-
-    // Without hover, show where the interactive area is
-    @media (max-width: 1100px) {
-      &--visible {
-        border: 1px solid var(--color-border-card);
-        background: var(--color-bg-model);
-      }
-    }
   }
 
   &__picture-wrap {
     position: absolute;
     inset: 0;
     margin: auto;
-    width: $picture-size;
-    height: $picture-size;
+    width: 68%;
+    height: 68%;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.8s ease;
@@ -119,26 +127,36 @@ $picture-size: 250px;
     will-change: transform;
   }
 
-  // Only needed on devices where the photo cannot be hovered/clicked comfortably
+  // Makes the 3D model discoverable, also where the photo cannot be hovered
   &__toggle {
-    display: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     margin: 0 auto;
-    padding: 0.6rem 1rem;
-    border: none;
-    border-radius: 8px;
-    background-color: var(--color-bg-toggle);
-    color: var(--color-text-white);
-    font-size: 0.9rem;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid var(--color-border-card);
+    border-radius: 999px;
+    background: var(--color-card-bg);
+    color: var(--color-text-primary);
+    font-family: inherit;
+    font-size: var(--text-xs);
+    font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow-sm);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-card);
+      }
+    }
 
     &:disabled {
       opacity: 0.6;
       cursor: not-allowed;
-    }
-
-    @media (max-width: 1100px) {
-      display: block;
     }
   }
 }

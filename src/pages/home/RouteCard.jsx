@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 
 // A tile on the home page that links to a section. Colors come from the
 // data-theme ("education", "profession" or "projects").
@@ -9,7 +10,6 @@ export default function RouteCard({
   title,
   text,
   highlight = false,
-  highlightIcon,
 }) {
   const Icon = icon;
 
@@ -19,14 +19,13 @@ export default function RouteCard({
       data-theme={theme}
       className={`route-card ${highlight ? "route-card--highlight" : ""}`}
     >
-      {highlight && highlightIcon && (
-        <span className="route-card__highlight-icon" aria-hidden="true">
-          {highlightIcon}
-        </span>
-      )}
       <Icon className="route-card__icon" aria-hidden="true" />
-      <h2 className="route-card__title">{title}</h2>
+      <h3 className="route-card__title">{title}</h3>
       <p className="route-card__text">{text}</p>
+      <span className="route-card__more">
+        Bekijk
+        <ArrowRight size={18} aria-hidden="true" />
+      </span>
     </Link>
   );
 }
