@@ -1,7 +1,6 @@
-import { useState, lazy, Suspense } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import "./Home.css";
-import profile from "../../assets/profilepicture4.jpeg";
 import {
   GraduationCap,
   Briefcase,
@@ -14,6 +13,7 @@ import {
   User,
 } from "lucide-react";
 import ProfileModal from "../../components/profile-modal/ProfileModal";
+import HeadViewer from "../../components/head-viewer/HeadViewer";
 import usePageTitle from "../../hooks/usePageTitle";
 import {
   MAIL_LINK,
@@ -21,9 +21,6 @@ import {
   LINKEDIN_URL,
   OPEN_TO_WORK,
 } from "../../data/contact";
-
-// three.js is large, so only load the 3D scene when it is needed
-const HeadScene = lazy(() => import("../../HeadScene"));
 
 const SKILLS = [
   { key: "html", label: "HTML" },
@@ -45,15 +42,7 @@ const STATS = [
 ];
 
 function Home() {
-  const [showCanvas, setShowCanvas] = useState(false);
-  const [hasCanvasLoaded, setHasCanvasLoaded] = useState(false);
-
   const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const toggleCanvas = () => {
-    if (!showCanvas) setHasCanvasLoaded(true);
-    setShowCanvas(!showCanvas);
-  };
 
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -62,34 +51,7 @@ function Home() {
 
   return (
     <>
-      <div
-        className={`head-fade ${showCanvas ? "model-active" : ""}`}
-        onClick={toggleCanvas}
-      >
-        {hasCanvasLoaded && (
-          <Suspense fallback={null}>
-            <HeadScene visible={showCanvas} />
-          </Suspense>
-        )}
-        <div className="model-cover"></div>
-
-        <div className={`title__pictureFloat ${!showCanvas ? "visible" : ""}`}>
-          <img
-            className="title__picture"
-            src={profile}
-            alt="Portret van Jurgen van Fraeijenhove"
-            fetchPriority="high"
-            decoding="async"
-          />
-        </div>
-      </div>
-
-      {/* Mobile toggle button */}
-      <div className="mobile-toggle">
-        <button onClick={toggleCanvas}>
-          {showCanvas ? "Maak me 2D" : "Maak me 3D"}
-        </button>
-      </div>
+      <HeadViewer />
 
       <h1 className="title__home">Jurgen van Fraeijenhove</h1>
       <p className="title__semititle">Front-end Designer & Developer 🚀</p>

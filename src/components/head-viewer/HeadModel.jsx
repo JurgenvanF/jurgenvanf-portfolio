@@ -1,7 +1,7 @@
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect } from "react";
 import { useGLTF, useAnimations } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
-import * as THREE from "three";
+import { LoopOnce, MathUtils } from "three";
 
 // -----------------------
 // SETTINGS
@@ -11,229 +11,207 @@ const HEAD_START_DISTANCE = 0.1; // head moves only if farther than this
 const HEAD_RADIUS_Y_OFFSET = 0.2; // vertical offset for head follow radius
 const VERTICAL_OFFSET = -0.2; // eyes look slightly down at center
 const CROSS_EYE_AMOUNT = 0.08; // subtle cross-eyed neutral
-const EYE_LERP_SPEED = 0.1;
-const HEAD_LERP_SPEED = 0.05;
-const MOUSE_RETURN_LERP = 0.05; // how fast target moves back when leaving canvas
 
-export default function HeadModel({ url }) {
+// Smoothing speeds. They are defined as the per-frame blend factor at 60 fps
+// and converted to a rate, so the motion feels the same on every refresh rate.
+const toRate = (perFrameFactor) => -Math.log(1 - perFrameFactor) * 60;
+const EYE_RATE = toRate(0.1);
+const HEAD_RATE = toRate(0.05);
+const MOUSE_RETURN_RATE = toRate(0.05); // how fast the target moves back when leaving
+
+const BLINK_MIN_DELAY = 3000;
+const BLINK_EXTRA_DELAY = 7000;
+const IDLE_MIN_DELAY = 2000;
+const IDLE_EXTRA_DELAY = 3000;
+
+// Frame-rate independent exponential smoothing
+const damp = (current, target, rate, dt) =>
+  MathUtils.lerp(current, target, 1 - Math.exp(-rate * dt));
+
+export default function HeadModel({ url, onReady }) {
   const modelRef = useRef();
   const { scene, animations } = useGLTF(url);
-  const { gl } = useThree();
-  const { actions: animActions } = useAnimations(animations, modelRef);
+  const gl = useThree((state) => state.gl);
+  const { actions } = useAnimations(animations, modelRef);
 
-  const neckRef = useRef();
-  const eyeLRef = useRef();
-  const eyeRRef = useRef();
+  const neckRef = useRef(null);
+  const eyeLRef = useRef(null);
+  const eyeRRef = useRef(null);
 
-  // Track actual mouse position
-  const targetMouse = useRef({ x: 0, y: 0 });
-  const smoothMouse = useRef({ x: 0, y: 0 });
-  const [mouseInside, setMouseInside] = useState(false);
-
-  // -----------------------
-  // BLINKING
-  // -----------------------
-  useEffect(() => {
-    let timeout;
-    const blink = () => {
-      if (animActions.Blink) {
-        animActions.Blink.reset().fadeIn(0.2).play();
-        animActions.Blink.clampWhenFinished = true;
-        animActions.Blink.setLoop(THREE.LoopOnce, 1);
-        timeout = setTimeout(blink, 3000 + Math.random() * 7000);
-      }
-    };
-    blink();
-    return () => clearTimeout(timeout);
-  }, [animActions]);
-
-  // -----------------------
-  // FIND BONES
-  // -----------------------
-  useEffect(() => {
-    if (modelRef.current) {
-      neckRef.current = modelRef.current.getObjectByName("Neck_03");
-      eyeLRef.current = modelRef.current.getObjectByName("Eye_l");
-      eyeRRef.current = modelRef.current.getObjectByName("Eye_r");
-    }
-  }, [scene]);
-
-  // -----------------------
-  // IDLE EYE TARGETS
-  // -----------------------
+  // Pointer state lives in refs: it changes constantly and must not re-render
+  const pointer = useRef({ x: 0, y: 0, inside: false });
+  const smoothPointer = useRef({ x: 0, y: 0 });
   const eyeTarget = useRef({ x: 1.5, z: 0 });
-  useEffect(() => {
-    let timeout;
-    const setRandomTarget = () => {
-      eyeTarget.current = {
-        x: 1.3 + Math.random() * (1.7 - 1.3),
-        z: -0.4 + Math.random() * 0.8,
-      };
-      timeout = setTimeout(setRandomTarget, 2000 + Math.random() * 3000);
-    };
-    setRandomTarget();
-    return () => clearTimeout(timeout);
-  }, []);
-
-  // -----------------------
-  // FOLLOW STRENGTHS
-  // -----------------------
   const eyeFollowStrength = useRef(0);
   const headFollowStrength = useRef(0);
 
-  // -----------------------
-  // MOUSE LISTENERS
-  // -----------------------
+  // Tell the parent the model is in the scene
+  useEffect(() => {
+    onReady?.();
+  }, [onReady]);
+
+  // Find the bones we animate by hand
+  useEffect(() => {
+    const root = modelRef.current;
+    if (!root) return;
+    neckRef.current = root.getObjectByName("Neck_03") ?? null;
+    eyeLRef.current = root.getObjectByName("Eye_l") ?? null;
+    eyeRRef.current = root.getObjectByName("Eye_r") ?? null;
+  }, [scene]);
+
+  // Blinking at random intervals
+  useEffect(() => {
+    const blink = actions.Blink;
+    if (!blink) return undefined;
+
+    let timeout;
+    const scheduleBlink = () => {
+      blink.setLoop(LoopOnce, 1);
+      blink.clampWhenFinished = true;
+      blink.reset().fadeIn(0.2).play();
+      timeout = setTimeout(
+        scheduleBlink,
+        BLINK_MIN_DELAY + Math.random() * BLINK_EXTRA_DELAY,
+      );
+    };
+    scheduleBlink();
+
+    return () => clearTimeout(timeout);
+  }, [actions]);
+
+  // Idle: look around at random
+  useEffect(() => {
+    let timeout;
+    const pickTarget = () => {
+      eyeTarget.current = {
+        x: 1.3 + Math.random() * 0.4,
+        z: -0.4 + Math.random() * 0.8,
+      };
+      timeout = setTimeout(
+        pickTarget,
+        IDLE_MIN_DELAY + Math.random() * IDLE_EXTRA_DELAY,
+      );
+    };
+    pickTarget();
+    return () => clearTimeout(timeout);
+  }, []);
+
+  // Pointer tracking (mouse, touch and pen). Touch never calls preventDefault,
+  // so the page stays scrollable when a finger rests on the canvas.
   useEffect(() => {
     const canvas = gl.domElement;
 
-    // ---------- Desktop ----------
-    const onMouseMove = (e) => {
+    const update = (e) => {
       const rect = canvas.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      const y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
-      targetMouse.current = { x, y };
+      pointer.current.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.current.y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+      pointer.current.inside = true;
     };
-    const onMouseEnter = () => setMouseInside(true);
-    const onMouseLeave = () => setMouseInside(false);
-
-    canvas.addEventListener("mousemove", onMouseMove);
-    canvas.addEventListener("mouseenter", onMouseEnter);
-    canvas.addEventListener("mouseleave", onMouseLeave);
-
-    // ---------- Mobile ----------
-    const onTouchMove = (e) => {
-      e.preventDefault(); // prevents scrolling
-      const rect = canvas.getBoundingClientRect();
-      const touch = e.touches[0];
-      const x = ((touch.clientX - rect.left) / rect.width) * 2 - 1;
-      const y = -(((touch.clientY - rect.top) / rect.height) * 2 - 1);
-      targetMouse.current = { x, y };
-      setMouseInside(true);
+    const leave = () => {
+      pointer.current.inside = false;
     };
 
-    const onTouchEnd = () => setMouseInside(false);
-
-    canvas.addEventListener("touchmove", onTouchMove, { passive: false });
-    canvas.addEventListener("touchstart", onTouchMove, { passive: false });
-    canvas.addEventListener("touchend", onTouchEnd);
+    canvas.addEventListener("pointermove", update);
+    canvas.addEventListener("pointerdown", update);
+    canvas.addEventListener("pointerleave", leave);
+    canvas.addEventListener("pointerup", leave);
+    canvas.addEventListener("pointercancel", leave);
 
     return () => {
-      canvas.removeEventListener("mousemove", onMouseMove);
-      canvas.removeEventListener("mouseenter", onMouseEnter);
-      canvas.removeEventListener("mouseleave", onMouseLeave);
-
-      canvas.removeEventListener("touchmove", onTouchMove);
-      canvas.removeEventListener("touchstart", onTouchMove);
-      canvas.removeEventListener("touchend", onTouchEnd);
+      canvas.removeEventListener("pointermove", update);
+      canvas.removeEventListener("pointerdown", update);
+      canvas.removeEventListener("pointerleave", leave);
+      canvas.removeEventListener("pointerup", leave);
+      canvas.removeEventListener("pointercancel", leave);
     };
   }, [gl]);
 
-  // -----------------------
-  // ANIMATION LOOP
-  // -----------------------
-  useFrame(({ clock }) => {
+  useFrame(({ clock }, delta) => {
     const t = clock.getElapsedTime();
+    const { inside } = pointer.current;
 
-    // Smooth mouse position
-    const desiredX = mouseInside ? targetMouse.current.x : 0;
-    const desiredY = mouseInside ? targetMouse.current.y : 0;
-    smoothMouse.current.x +=
-      (desiredX - smoothMouse.current.x) * MOUSE_RETURN_LERP;
-    smoothMouse.current.y +=
-      (desiredY - smoothMouse.current.y) * MOUSE_RETURN_LERP;
+    // Smooth pointer position (returns to center when the pointer leaves)
+    smoothPointer.current.x = damp(
+      smoothPointer.current.x,
+      inside ? pointer.current.x : 0,
+      MOUSE_RETURN_RATE,
+      delta,
+    );
+    smoothPointer.current.y = damp(
+      smoothPointer.current.y,
+      inside ? pointer.current.y : 0,
+      MOUSE_RETURN_RATE,
+      delta,
+    );
+    const mouseX = smoothPointer.current.x;
+    const mouseY = smoothPointer.current.y;
 
-    const mouseX = smoothMouse.current.x;
-    const mouseY = smoothMouse.current.y;
+    // Eyes follow within the radius
+    const eyesHovering = inside && Math.hypot(mouseX, mouseY) < FOLLOW_RADIUS;
+    eyeFollowStrength.current = damp(
+      eyeFollowStrength.current,
+      eyesHovering ? 1 : 0,
+      EYE_RATE,
+      delta,
+    );
 
-    // -----------------------
-    // EYE FOLLOW
-    // -----------------------
-    const distEye = Math.sqrt(mouseX * mouseX + mouseY * mouseY);
-    const eyesHovering = mouseInside && distEye < FOLLOW_RADIUS;
-    eyeFollowStrength.current +=
-      ((eyesHovering ? 1 : 0) - eyeFollowStrength.current) * EYE_LERP_SPEED;
-
-    // -----------------------
-    // HEAD FOLLOW WITH Y OFFSET
-    // -----------------------
-    const offsetMouseY = mouseY - HEAD_RADIUS_Y_OFFSET; // shift center upwards
-    const distHead = Math.sqrt(mouseX * mouseX + offsetMouseY * offsetMouseY);
+    // The head follows once the pointer is far enough from its (offset) center
+    const distHead = Math.hypot(mouseX, mouseY - HEAD_RADIUS_Y_OFFSET);
     const headHovering =
-      mouseInside && distHead > HEAD_START_DISTANCE && distHead < FOLLOW_RADIUS;
-    headFollowStrength.current +=
-      ((headHovering ? 1 : 0) - headFollowStrength.current) * HEAD_LERP_SPEED;
-
-    // -----------------------
-    // NECK ROTATION
-    // -----------------------
-    const idleNeckY = 0;
-    const idleNeckX = 0;
-    const targetNeckY = mouseX * 0.5;
-    const targetNeckX = -mouseY * 0.3;
-
-    const neckY = THREE.MathUtils.lerp(
-      idleNeckY,
-      targetNeckY,
+      inside && distHead > HEAD_START_DISTANCE && distHead < FOLLOW_RADIUS;
+    headFollowStrength.current = damp(
       headFollowStrength.current,
-    );
-    const neckX = THREE.MathUtils.lerp(
-      idleNeckX,
-      targetNeckX,
-      headFollowStrength.current,
+      headHovering ? 1 : 0,
+      HEAD_RATE,
+      delta,
     );
 
-    if (neckRef.current) {
-      neckRef.current.rotation.y = neckY;
-      neckRef.current.rotation.x = neckX;
-      neckRef.current.rotation.z = Math.sin(t * 0.5) * 0.05;
+    // Neck rotation
+    const neck = neckRef.current;
+    if (neck) {
+      neck.rotation.y = MathUtils.lerp(
+        0,
+        mouseX * 0.5,
+        headFollowStrength.current,
+      );
+      neck.rotation.x = MathUtils.lerp(
+        0,
+        -mouseY * 0.3,
+        headFollowStrength.current,
+      );
+      neck.rotation.z = Math.sin(t * 0.5) * 0.05;
     }
 
-    // -----------------------
-    // EYE ROTATION
-    // -----------------------
-    const idleEyeX = eyeTarget.current.x;
-    const idleEyeZ = eyeTarget.current.z;
+    // Eye rotation
+    const eyeL = eyeLRef.current;
+    const eyeR = eyeRRef.current;
+    if (!eyeL || !eyeR) return;
 
-    const v = THREE.MathUtils.clamp((mouseY + 1) / 2 + VERTICAL_OFFSET, 0, 1);
-    const followEyeX = THREE.MathUtils.lerp(1.7, 1.3, v);
+    const v = MathUtils.clamp((mouseY + 1) / 2 + VERTICAL_OFFSET, 0, 1);
+    const followEyeX = MathUtils.lerp(1.7, 1.3, v);
+    const baseEyeZ = MathUtils.lerp(0.4, -0.4, (mouseX + 1) / 2);
 
-    const h = (mouseX + 1) / 2;
-    const baseEyeZ = THREE.MathUtils.lerp(0.4, -0.4, h);
-    const leftFollowZ = baseEyeZ - CROSS_EYE_AMOUNT;
-    const rightFollowZ = baseEyeZ + CROSS_EYE_AMOUNT;
-
-    const finalEyeX = THREE.MathUtils.lerp(
-      idleEyeX,
-      followEyeX,
-      eyeFollowStrength.current,
+    const strength = eyeFollowStrength.current;
+    const { x: idleX, z: idleZ } = eyeTarget.current;
+    const finalX = MathUtils.lerp(idleX, followEyeX, strength);
+    const finalLeftZ = MathUtils.lerp(
+      idleZ,
+      baseEyeZ - CROSS_EYE_AMOUNT,
+      strength,
     );
-    const finalLeftZ = THREE.MathUtils.lerp(
-      idleEyeZ,
-      leftFollowZ,
-      eyeFollowStrength.current,
-    );
-    const finalRightZ = THREE.MathUtils.lerp(
-      idleEyeZ,
-      rightFollowZ,
-      eyeFollowStrength.current,
+    const finalRightZ = MathUtils.lerp(
+      idleZ,
+      baseEyeZ + CROSS_EYE_AMOUNT,
+      strength,
     );
 
-    if (eyeLRef.current && eyeRRef.current) {
-      eyeLRef.current.rotation.x +=
-        (finalEyeX - eyeLRef.current.rotation.x) * EYE_LERP_SPEED;
-      eyeRRef.current.rotation.x +=
-        (finalEyeX - eyeRRef.current.rotation.x) * EYE_LERP_SPEED;
-      eyeLRef.current.rotation.z +=
-        (finalLeftZ - eyeLRef.current.rotation.z) * EYE_LERP_SPEED;
-      eyeRRef.current.rotation.z +=
-        (finalRightZ - eyeRRef.current.rotation.z) * EYE_LERP_SPEED;
-    }
+    eyeL.rotation.x = damp(eyeL.rotation.x, finalX, EYE_RATE, delta);
+    eyeR.rotation.x = damp(eyeR.rotation.x, finalX, EYE_RATE, delta);
+    eyeL.rotation.z = damp(eyeL.rotation.z, finalLeftZ, EYE_RATE, delta);
+    eyeR.rotation.z = damp(eyeR.rotation.z, finalRightZ, EYE_RATE, delta);
   });
 
   return (
     <primitive ref={modelRef} object={scene} scale={8} position={[0, -2, 0]} />
   );
 }
-
-useGLTF.preload("/HeadModel.glb");
