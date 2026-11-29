@@ -10,12 +10,6 @@ const Profession = lazy(() => import("./pages/profession/Profession.jsx"));
 const Projects = lazy(() => import("./pages/projects/Projects.jsx"));
 const NotFound = lazy(() => import("./pages/error/NotFound.jsx"));
 
-// TEMPORARY: a page that crashes on purpose, to test the 500 page. Remove this
-// component and its route when done.
-function CrashTest() {
-  throw new Error("Test crash for the 500 page");
-}
-
 function AppContent() {
   const location = useLocation();
 
@@ -55,8 +49,6 @@ function AppContent() {
               <Route path="/opleiding" element={<Education />} />
               <Route path="/beroep" element={<Profession />} />
               <Route path="/projecten" element={<Projects />} />
-              {/* TEMPORARY: remove together with CrashTest */}
-              <Route path="/500-test" element={<CrashTest />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
