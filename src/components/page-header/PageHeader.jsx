@@ -13,11 +13,22 @@ export default function PageHeader({
 }) {
   const Icon = icon;
   const wide = Boolean(image?.wide);
+  const hero = Boolean(image?.hero);
 
   return (
     <header
-      className={`page-header ${(image && !wide) || aside ? "page-header--with-image" : ""}`}
+      className={`page-header ${(image && !wide && !hero) || aside ? "page-header--with-image" : ""} ${hero ? "page-header--hero" : ""}`}
     >
+      {hero && (
+        <img
+          className="page-header__bg"
+          src={image.src}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+        />
+      )}
+
       <div className="page-header__text">
         <p className="page-header__eyebrow">
           <Icon size={18} aria-hidden="true" />
@@ -29,7 +40,7 @@ export default function PageHeader({
 
       {aside && <div className="page-header__aside">{aside}</div>}
 
-      {image && (
+      {image && !hero && (
         <figure
           className={`page-header__figure ${wide ? "page-header__figure--wide" : ""}`}
         >

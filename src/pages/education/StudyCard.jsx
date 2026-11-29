@@ -60,12 +60,6 @@ export default function StudyCard({ study, openId, onToggle, onOpenPdf }) {
 
       <CardBody>
         <div className="study-intro">
-          <div className="study-intro__text">
-            <p className="card-body__description">{study.description}</p>
-            <CardFocus title="Specialisatie">{study.focus}</CardFocus>
-            <CardList icon={Award} title="Prestaties" items={study.list} />
-          </div>
-
           {study.photo && (
             <figure className="study-intro__figure">
               <img
@@ -77,6 +71,12 @@ export default function StudyCard({ study, openId, onToggle, onOpenPdf }) {
               <figcaption>{study.photo.caption}</figcaption>
             </figure>
           )}
+
+          <div className="study-intro__text">
+            <p className="card-body__description">{study.description}</p>
+            <CardFocus title="Specialisatie">{study.focus}</CardFocus>
+            <CardList icon={Award} title="Prestaties" items={study.list} />
+          </div>
         </div>
         {study.accordionSections?.map((section) => (
           <div key={section.sectionTitle}>

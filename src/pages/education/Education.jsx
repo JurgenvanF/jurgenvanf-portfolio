@@ -26,7 +26,7 @@ function Education() {
         image={{
           src: diplomaPhoto,
           alt: "Jurgen van Fraeijenhove bij het ondertekenen van zijn diploma",
-          wide: true,
+          hero: true,
         }}
         title="De basis onder mijn werk"
         subtitle="Onderzoek, UX en software: de opleidingen waarop mijn werk als Product Owner rust."

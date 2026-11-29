@@ -10,15 +10,23 @@
   }
 }
 
-// The text on the left, the photo of the class on the right
+// The photo runs up to the left edge of the card, the text sits beside it.
+// The negative margins cancel the padding of the card body.
 .study-intro {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 1rem 3rem;
-  align-items: start;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  margin: -20px -30px 0;
 
   @media (max-width: 900px) {
     grid-template-columns: 1fr;
+  }
+
+  &__text {
+    padding: 20px 30px 0 2.5rem;
+
+    @media (max-width: 900px) {
+      padding: 20px 30px 0;
+    }
   }
 
   .card-body__description {
@@ -26,19 +34,27 @@
   }
 
   &__figure {
-    margin: 25px 0 15px;
+    position: relative;
+    margin: 0;
+    min-height: 260px;
+    overflow: hidden;
 
     img {
-      display: block;
+      position: absolute;
+      inset: 0;
       width: 100%;
-      aspect-ratio: 4 / 3;
+      height: 100%;
       object-fit: cover;
-      border-radius: 14px;
     }
 
     figcaption {
-      margin-top: 0.5rem;
-      color: var(--color-text-secondary);
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: rgba(10, 20, 70, 0.78);
+      color: #ffffff;
       font-size: var(--text-xs);
     }
   }

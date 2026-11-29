@@ -1,6 +1,7 @@
 import "./ProfileModal.scss";
 import { useCallback, useEffect, useRef, useState } from "react";
 import profile2 from "../../assets/profilepicture2.jpg";
+import madridStreet from "../../assets/madrid-street.jpg";
 import { Cake, MapPin, Mail, X } from "lucide-react";
 import useScrollLock from "../../hooks/useScrollLock";
 import useEscapeKey from "../../hooks/useEscapeKey";
@@ -108,6 +109,15 @@ function ProfileModal({ isModalOpen, closeModal }) {
           </p>
 
           <h3 className="profile-modal__heading">Buiten werk</h3>
+          <figure className="profile-modal__figure">
+            <img
+              src={madridStreet}
+              alt="Jurgen van Fraeijenhove loopt door een straat in Madrid"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Madrid, tijdens mijn Minor</figcaption>
+          </figure>
           <p>
             Buiten design heb ik een grote fascinatie voor de ruimte. Als kind
             wilde ik astronaut worden (stiekem nog steeds) en ik zou later dan

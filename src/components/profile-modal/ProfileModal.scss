@@ -116,11 +116,47 @@
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
 
+    // Keeps the floated photo inside the text column
+    &::after {
+      content: "";
+      display: block;
+      clear: both;
+    }
+
     p {
       margin: 0 0 1rem;
       color: var(--modal-content-color);
       font-size: var(--text-base);
       line-height: 1.7;
+    }
+  }
+
+  // A small photo beside the text, which wraps around it
+  &__figure {
+    float: right;
+    width: 36%;
+    margin: 0.25rem 0.75rem 1rem 1.75rem;
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: 50% 62%;
+      border-radius: 16px;
+      box-shadow: 10px 10px 0 color-mix(in srgb, var(--color-brand) 22%, transparent);
+    }
+
+    figcaption {
+      margin-top: 0.75rem;
+      color: var(--color-text-secondary);
+      font-size: var(--text-xs);
+    }
+
+    @media (max-width: 520px) {
+      float: none;
+      width: 70%;
+      margin: 0 0 1.25rem;
     }
   }
 
