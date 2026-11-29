@@ -107,21 +107,21 @@ const STATS = [
     icon: Handshake,
     value: clientCount,
     label: "Opdrachtgevers waarvoor ik heb gebouwd",
-    color: "var(--color-data-years)",
+    color: "var(--color-data-projects)",
   },
   {
     key: "months",
     icon: CalendarClock,
     value: workMonths,
     label: "Maanden werkervaring, stages en baan",
-    color: "var(--color-data-ai)",
+    color: "var(--color-data-work)",
   },
   {
     key: "degrees",
     icon: GraduationCap,
     value: degreeCount,
     label: "Diploma's: master en bachelor",
-    color: "var(--color-data-lines)",
+    color: "var(--color-data-study)",
   },
 ];
 
@@ -273,7 +273,6 @@ function Home() {
               <li
                 className="skills__item"
                 key={label}
-                style={{ "--skill-gradient": "var(--grad-product)" }}
               >
                 <span className="skills__dot" aria-hidden="true" />
                 {label}
@@ -284,12 +283,11 @@ function Home() {
 
         <div className="skill-group">
           <h3 className="skill-group__title">Technische achtergrond</h3>
-          <ul className="skills">
+          <ul className="skills skills--neutral">
             {TECH_SKILLS.map((skill) => (
               <li
                 className="skills__item"
                 key={skill.key}
-                style={{ "--skill-gradient": `var(--grad-${skill.key})` }}
               >
                 <span className="skills__dot" aria-hidden="true" />
                 {skill.label}

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Award } from "lucide-react";
+import { Award, FileText, ArrowRight } from "lucide-react";
 
 import Card from "../../components/card/Card.jsx";
 import CardHeader from "../../components/card/card-header/CardHeader.jsx";
@@ -32,6 +32,7 @@ function AccordionLink({ link, onOpenPdf }) {
         className="accordion__link"
         onClick={() => onOpenPdf(link)}
       >
+        <FileText size={16} aria-hidden="true" />
         Bekijk de volledige scriptie
       </button>
     );
@@ -40,6 +41,7 @@ function AccordionLink({ link, onOpenPdf }) {
   return (
     <Link to={link} className="accordion__link">
       Bekijk de beroep-pagina voor meer informatie
+      <ArrowRight size={16} aria-hidden="true" />
     </Link>
   );
 }

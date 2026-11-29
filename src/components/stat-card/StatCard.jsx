@@ -5,7 +5,7 @@ export function StatGrid({ children, className = "" }) {
   return <ul className={`stat-grid ${className}`.trim()}>{children}</ul>;
 }
 
-// "color" is any CSS color, for example a variable: "var(--color-data-years)"
+// "color" is any CSS color, for example a variable: "var(--color-data-work)"
 export default function StatCard({ icon, value, label, color }) {
   const Icon = icon;
 

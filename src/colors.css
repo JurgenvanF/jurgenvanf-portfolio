@@ -219,23 +219,8 @@
 
 /* ---- Home: skills, statistics, finish and modal ---- */
 :root {
-  --color-data-years: #1d4ed8;
-  --color-data-lines: #be185d;
-  --color-data-ai: #6d28d9;
-  --grad-html: #ea580c;
-  --grad-css: #2563eb;
-  --grad-js: #ca8a04;
-  --grad-react: #0891b2;
-  --grad-angular: #e11d48;
-  --grad-laravel: #dc2626;
-  --grad-sql: #0d9488;
-  --grad-git: #7c3aed;
-  --grad-ux: #db2777;
-  --grad-product: #4338ca;
-  --step-1: #4338ca;
-  --step-2: #0369a1;
-  --step-3: #b45309;
-  --step-4: #be185d;
+  --color-data-work: #15803d;
+  --color-data-study: #1d4ed8;
   --color-finish-background: #3730a3;
   --modal-border: #d9d6f5;
   --modal-border-hover: #a5b4fc;
@@ -245,16 +230,8 @@
 }
 
 .dark {
-  --color-data-years: #60a5fa;
-  --color-data-lines: #f472b6;
-  --color-data-ai: #a78bfa;
-  --grad-ux: #f472b6;
-  --grad-product: #818cf8;
-  --grad-git: #a78bfa;
-  --step-1: #a5b4fc;
-  --step-2: #7dd3fc;
-  --step-3: #fbbf24;
-  --step-4: #f9a8d4;
+  --color-data-work: #4ade80;
+  --color-data-study: #60a5fa;
   --color-finish-background: #2b2780;
   --modal-border: #3b3f7a;
   --modal-border-hover: #6366f1;

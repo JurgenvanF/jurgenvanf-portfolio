@@ -11,7 +11,6 @@ export default function ProcessSteps({ steps }) {
           <li
             className="process-steps__item"
             key={step.title}
-            style={{ "--step-color": `var(--step-${index + 1})` }}
           >
             <span className="process-steps__number" aria-hidden="true">
               {index + 1}

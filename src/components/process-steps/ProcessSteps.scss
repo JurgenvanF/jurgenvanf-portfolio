@@ -20,7 +20,7 @@
     position: relative;
     padding: 1.75rem 1.5rem 1.5rem;
     border: 1px solid var(--color-border-card);
-    border-top: 4px solid var(--step-color);
+    border-top: 4px solid var(--color-brand);
     border-radius: 20px;
     background: var(--color-card-bg);
     text-align: left;
@@ -55,8 +55,8 @@
     width: 48px;
     height: 48px;
     border-radius: 14px;
-    background: color-mix(in srgb, var(--step-color) 14%, transparent);
-    color: var(--step-color);
+    background: color-mix(in srgb, var(--color-brand) 14%, transparent);
+    color: var(--color-brand);
   }
 
   &__title {

@@ -12,9 +12,9 @@ import usePageTitle from "../../hooks/usePageTitle.js";
 import { employerCount, internshipCount, workMonths } from "../../data/stats.js";
 
 const SUMMARY = [
-  { key: "employers", icon: Building2, value: employerCount, label: "Organisaties waar ik heb gewerkt", color: "var(--color-data-years)" },
-  { key: "internships", icon: GraduationCap, value: internshipCount, label: "Afgeronde stages", color: "var(--color-data-lines)" },
-  { key: "months", icon: CalendarClock, value: workMonths, label: "Maanden werkervaring", color: "var(--color-data-projects)" },
+  { key: "employers", icon: Building2, value: employerCount, label: "Organisaties waar ik heb gewerkt", color: "var(--color-data-work)" },
+  { key: "internships", icon: GraduationCap, value: internshipCount, label: "Afgeronde stages", color: "var(--color-data-study)" },
+  { key: "months", icon: CalendarClock, value: workMonths, label: "Maanden werkervaring", color: "var(--color-data-work)" },
 ];
 
 function Profession() {

@@ -275,11 +275,17 @@ $stack: 960px; // below this width the hero becomes a single column
     }
   }
 
+  // A dot in front of each skill; the technical group uses a calmer color
+  &--neutral &__dot {
+    background: var(--color-text-secondary);
+    opacity: 0.55;
+  }
+
   // The brand color of each skill: a dot, so the text stays easy to read
   &__dot {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: var(--skill-gradient);
+    background: var(--color-brand);
   }
 }

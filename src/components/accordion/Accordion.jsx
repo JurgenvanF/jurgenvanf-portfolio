@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { ChevronDown } from "lucide-react";
 import "./Accordion.scss";
 
 export default function Accordion({ sectionTitle, isOpen, onToggle, children }) {
@@ -14,16 +15,9 @@ export default function Accordion({ sectionTitle, isOpen, onToggle, children }) 
         aria-controls={contentId}
       >
         <span className="accordion__header-title">{sectionTitle}</span>
-        <svg
-          className={`accordion__header-triangle ${isOpen ? "accordion__header-triangle--rotated" : ""}`}
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          <path d="M8 5l8 7-8 7z" />
-        </svg>
+        <span className="accordion__header-icon" aria-hidden="true">
+          <ChevronDown size={20} />
+        </span>
       </button>
 
       {/* "inert" keeps links in a collapsed panel out of the tab order */}
