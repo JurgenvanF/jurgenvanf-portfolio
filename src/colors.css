@@ -94,37 +94,37 @@
 /* ---- Section accents (shared by navigation, home and pages) ---- */
 :root {
   --gradient-education: #1d4ed8;
-  --gradient-profession: #0f766e;
+  --gradient-profession: #7e22ce;
   --gradient-projects: #c2410c;
   --title-home: #111827;
   --footer-home: #1e1b4b;
   --gradient-card-education: #eef3ff;
-  --gradient-card-profession: #e9f6f4;
+  --gradient-card-profession: #f5edfd;
   --gradient-card-projects: #fff3e8;
   --border-color-education-hover: #1d4ed8;
-  --border-color-profession-hover: #0f766e;
+  --border-color-profession-hover: #7e22ce;
   --border-color-projects-hover: #c2410c;
   --title-education: #1d4ed8;
   --footer-education: #1e3a8a;
-  --title-profession: #0f766e;
-  --footer-profession: #115e59;
+  --title-profession: #7e22ce;
+  --footer-profession: #581c87;
   --title-projects: #c2410c;
   --footer-projects: #9a3412;
 }
 
 .dark {
   --gradient-education: #1d4ed8;
-  --gradient-profession: #0f766e;
+  --gradient-profession: #7e22ce;
   --gradient-projects: #c2410c;
   --title-home: #f9fafb;
   --title-education: #93b4ff;
-  --title-profession: #5eead4;
+  --title-profession: #d8b4fe;
   --title-projects: #fdba74;
   --gradient-card-education: #16203b;
-  --gradient-card-profession: #112a2d;
+  --gradient-card-profession: #231a35;
   --gradient-card-projects: #2a2019;
   --border-color-education-hover: #60a5fa;
-  --border-color-profession-hover: #2dd4bf;
+  --border-color-profession-hover: #c084fc;
   --border-color-projects-hover: #fb923c;
 }
 
@@ -149,31 +149,31 @@
 
 /* ---- Profession and timeline ---- */
 :root {
-  --color-bg-header--profession: #e9f6f4;
-  --color-bg-level--profession: #0f766e;
-  --color-bullet--profession: #14b8a6;
-  --color-focus-border--profession: #14b8a6;
+  --color-bg-header--profession: #f5edfd;
+  --color-bg-level--profession: #7e22ce;
+  --color-bullet--profession: #9333ea;
+  --color-focus-border--profession: #9333ea;
   --timeline-line: #d6d3cc;
   --timeline-circle: #64748b;
-  --timeline-circle-active: #0f766e;
-  --timeline-ring: #2dd4bf;
-  --profession-modal-border: #b7e4de;
-  --profession-modal-border-hover: #5eead4;
-  --profession-modal-background-hover: #e9f6f4;
+  --timeline-circle-active: #7e22ce;
+  --timeline-ring: #c084fc;
+  --profession-modal-border: #e4cdfa;
+  --profession-modal-border-hover: #c084fc;
+  --profession-modal-background-hover: #f5edfd;
 }
 
 .dark {
-  --color-bg-header--profession: #112a2d;
-  --color-bg-level--profession: #0f766e;
-  --color-bullet--profession: #14b8a6;
-  --color-focus-border--profession: #14b8a6;
+  --color-bg-header--profession: #231a35;
+  --color-bg-level--profession: #7e22ce;
+  --color-bullet--profession: #c084fc;
+  --color-focus-border--profession: #c084fc;
   --timeline-line: #2c3550;
   --timeline-circle: #718096;
-  --timeline-circle-active: #14b8a6;
-  --timeline-ring: #2dd4bf;
-  --profession-modal-border: #115e59;
-  --profession-modal-border-hover: #2dd4bf;
-  --profession-modal-background-hover: #14302f;
+  --timeline-circle-active: #a855f7;
+  --timeline-ring: #c084fc;
+  --profession-modal-border: #581c87;
+  --profession-modal-border-hover: #c084fc;
+  --profession-modal-background-hover: #2a2040;
 }
 
 /* ---- Projects ---- */
@@ -222,7 +222,7 @@
 /* ---- Home: skills, statistics, finish and modal ---- */
 :root {
   --color-data-years: #1d4ed8;
-  --color-data-lines: #0f766e;
+  --color-data-lines: #be185d;
   --color-data-ai: #6d28d9;
   --grad-html: #ea580c;
   --grad-css: #2563eb;
@@ -235,7 +235,7 @@
   --grad-ux: #db2777;
   --grad-product: #4338ca;
   --step-1: #4338ca;
-  --step-2: #0f766e;
+  --step-2: #0369a1;
   --step-3: #b45309;
   --step-4: #be185d;
   --color-finish-background: #3730a3;
@@ -248,13 +248,13 @@
 
 .dark {
   --color-data-years: #60a5fa;
-  --color-data-lines: #2dd4bf;
+  --color-data-lines: #f472b6;
   --color-data-ai: #a78bfa;
   --grad-ux: #f472b6;
   --grad-product: #818cf8;
   --grad-git: #a78bfa;
   --step-1: #a5b4fc;
-  --step-2: #5eead4;
+  --step-2: #7dd3fc;
   --step-3: #fbbf24;
   --step-4: #f9a8d4;
   --color-finish-background: #2b2780;

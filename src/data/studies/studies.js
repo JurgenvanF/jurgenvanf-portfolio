@@ -7,15 +7,13 @@ const studies = [
     location: "Tilburg, Nederland",
     date: "Augustus 2024 - Februari 2026",
     description:
-      "Tijdens mijn master heb ik me verdiept in het ontwerpen en onderzoeken van digitale media, waarbij gebruikerservaring, interactieontwerp en menselijke cognitieve processen centraal stonden. Ik leerde digitale producten te maken die aansluiten bij echte gebruiksbehoeften en te analyseren hoe mensen technologie ervaren en gebruiken. Door praktische ervaring met prototyping, evaluatiemethoden en nieuwe technologieën zoals virtual reality, heb ik vaardigheden ontwikkeld om digitale concepten niet alleen te ontwerpen, maar ook wetenschappelijk te testen en te optimaliseren, waardoor ik een solide basis heb in het begrijpen en beïnvloeden van menselijke interacties met technologie.",
+      "In mijn master leerde ik hoe je digitale producten maakt die aansluiten bij echte gebruiksbehoeften, en hoe je dat onderbouwt met onderzoek in plaats van aannames. Gebruikerservaring, interactieontwerp en menselijke cognitie stonden centraal. Door prototyping, evaluatiemethoden en nieuwe technologie zoals virtual reality kan ik concepten niet alleen bedenken, maar ook testen en verbeteren. Mijn scriptie met 111 deelnemers is daar het voorbeeld van.",
     focus: "New Media Design",
-    relevance:
-      "Ik leerde onderzoek opzetten en uitvoeren om ontwerpkeuzes te onderbouwen. In mijn scriptie testte ik met 111 deelnemers welke visuele keuzes gebruikers het duidelijkst vinden: beslissingen nemen op basis van onderzoek in plaats van aannames.",
     list: [
-      "Universitair niveau onderzoeken uitvoeren en rapporteren",
-      "Kritisch analyseren van effecten van digitale media op gebruikers",
-      "Toepassen van psychologische inzichten in interactieontwerp en storytelling",
-      "Experimenteren met innovatieve technologieën zoals VR",
+      "Onderzoek uitvoeren en rapporteren op universitair niveau, om keuzes te onderbouwen",
+      "Effecten van digitale media op gebruikers kritisch analyseren",
+      "Psychologische inzichten toepassen in interactieontwerp en storytelling",
+      "Experimenteren met innovatieve technologie zoals VR",
     ],
     accordionSections: [
       {
@@ -55,14 +53,12 @@ const studies = [
     location: "Middelburg, Nederland",
     date: "Augustus 2019 - Juni 2024",
     description:
-      "Tijdens deze studie heb ik een praktijkgerichte basis in softwareontwikkeling opgebouwd, met een sterke focus op het ontwerpen, bouwen en testen van moderne applicaties. In de opleiding werkte ik veel in teams aan echte projecten voor opdrachtgevers, waarbij ik niet alleen technische vaardigheden zoals programmeren, debugging en softwarearchitectuur ontwikkelde, maar ook leerde communiceren met klanten, samenwerken in multidisciplinaire groepen en iteratief werken volgens agile methodes. Door deze combinatie van theorie en praktijk heb ik ervaring met de volledige levenscyclus van softwareontwikkeling, van concept en prototype tot implementatie en evaluatie, wat me een solide fundament geeft voor het oplossen van echte IT-vraagstukken.",
+      "Tijdens HBO-ICT werkte ik in teams aan echte projecten voor opdrachtgevers. Ik leerde niet alleen bouwen, maar ook luisteren naar de klant, samenwerken in multidisciplinaire groepen en iteratief werken volgens agile methodes. Zo heb ik de hele levenscyclus van een product meegemaakt, van concept en prototype tot implementatie en evaluatie, en weet ik wat een opdrachtgever wil én wat een ontwikkelteam nodig heeft.",
     focus: "Software development",
-    relevance:
-      "Ik werkte in multidisciplinaire teams aan echte projecten voor opdrachtgevers en leerde communiceren met klanten en iteratief werken volgens agile methodes. Daardoor ken ik beide kanten: wat een opdrachtgever wil en wat een ontwikkelteam nodig heeft.",
     list: [
-      "Meerdere softwareprojecten opgeleverd voor echte opdrachtgevers",
-      "Intensieve ervaring opgedaan met Agile en Scrum werken",
-      "Gegroeid van programmeer beginner naar ervaren ontwikkelaar",
+      "Meerdere projecten opgeleverd voor echte opdrachtgevers",
+      "Intensieve ervaring opgedaan met Agile en Scrum",
+      "Gegroeid van beginnend programmeur naar ontwikkelaar die ook de klantkant begrijpt",
     ],
     accordionSections: [
       {

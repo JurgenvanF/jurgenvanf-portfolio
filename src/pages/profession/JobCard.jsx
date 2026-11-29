@@ -4,7 +4,6 @@ import { Briefcase, TrendingUp, User } from "lucide-react";
 import Card from "../../components/card/Card.jsx";
 import CardHeader from "../../components/card/card-header/CardHeader.jsx";
 import CardBody from "../../components/card/card-body/CardBody.jsx";
-import CardFocus from "../../components/card/card-focus/CardFocus.jsx";
 import CardList from "../../components/card/card-list/CardList.jsx";
 import CardTags from "../../components/card/card-tags/CardTags.jsx";
 import Button from "../../components/button/Button.jsx";
@@ -46,12 +45,6 @@ export default function JobCard({ job, onOpenProfile }) {
             >
               Over Mij
             </Button>
-          )}
-
-          {job.relevance && (
-            <CardFocus title="Product Owner-perspectief">
-              {job.relevance}
-            </CardFocus>
           )}
 
           <CardList
