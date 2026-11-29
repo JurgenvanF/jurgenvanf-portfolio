@@ -4,7 +4,6 @@ import { Briefcase } from "lucide-react";
 
 import jobs from "../../data/jobs/jobs.js";
 import PageHeader from "../../components/page-header/PageHeader.jsx";
-import SectionHeading from "../../components/section-heading/SectionHeading.jsx";
 import StatCard, { StatGrid } from "../../components/stat-card/StatCard.jsx";
 import ProfileModal from "../../components/profile-modal/ProfileModal.jsx";
 import JobCard from "./JobCard.jsx";
@@ -29,6 +28,18 @@ function Profession() {
         label="Beroep"
         title="Van developer naar Product Owner"
         subtitle="Mijn werkervaring: eerst bouwde ik zelf, nu bepaal ik samen met gebruikers en het team waar we aan bouwen."
+        aside={
+          <StatGrid className="stat-grid--stacked">
+            {SUMMARY.map((item) => (
+              <StatCard
+                key={item.key}
+                value={item.value}
+                label={item.label}
+                color={item.color}
+              />
+            ))}
+          </StatGrid>
+        }
       />
 
       <section className="profession__container">
@@ -39,24 +50,6 @@ function Profession() {
             onOpenProfile={() => setIsModalOpen(true)}
           />
         ))}
-      </section>
-
-      <section className="profession__summary" aria-labelledby="summary-title">
-        <SectionHeading
-          eyebrow="In het kort"
-          title="Samenvatting professionele skills"
-          id="summary-title"
-        />
-        <StatGrid>
-          {SUMMARY.map((item) => (
-            <StatCard
-              key={item.key}
-              value={item.value}
-              label={item.label}
-              color={item.color}
-            />
-          ))}
-        </StatGrid>
       </section>
 
       <ProfileModal

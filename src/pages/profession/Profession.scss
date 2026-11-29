@@ -4,9 +4,5 @@
   width: 92%;
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: 2.5rem 0 0;
-}
-
-.profession__summary {
-  margin: var(--space-section) 0;
+  padding: 2.5rem 0 var(--space-section);
 }
