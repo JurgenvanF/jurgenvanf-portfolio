@@ -1,0 +1,109 @@
+import { Link } from "react-router-dom";
+import { Award } from "lucide-react";
+
+import Card from "../../components/card/Card.jsx";
+import CardHeader from "../../components/card/card-header/CardHeader.jsx";
+import CardBody from "../../components/card/card-body/CardBody.jsx";
+import CardFocus from "../../components/card/card-focus/CardFocus.jsx";
+import CardList from "../../components/card/card-list/CardList.jsx";
+import CardTags from "../../components/card/card-tags/CardTags.jsx";
+import Accordion from "../../components/accordion/Accordion.jsx";
+
+// "Label: text" renders the label in bold on its own line
+function ListItemText({ text }) {
+  const colon = text.indexOf(":");
+  if (colon === -1) return text;
+
+  return (
+    <>
+      <strong>
+        {text.slice(0, colon)}: <br />
+      </strong>
+      {text.slice(colon + 1)}
+    </>
+  );
+}
+
+function AccordionLink({ link, onOpenPdf }) {
+  if (link.startsWith("http")) {
+    return (
+      <button
+        type="button"
+        className="accordion__link"
+        onClick={() => onOpenPdf(link)}
+      >
+        Bekijk de volledige scriptie
+      </button>
+    );
+  }
+
+  return (
+    <Link to={link} className="accordion__link">
+      Bekijk de beroep-pagina voor meer informatie
+    </Link>
+  );
+}
+
+export default function StudyCard({ study, openId, onToggle, onOpenPdf }) {
+  return (
+    <Card>
+      <CardHeader
+        title={study.title}
+        subtitle={study.subtitle}
+        tag={study.tag}
+        location={study.location}
+        date={study.date}
+      />
+
+      <CardBody>
+        <p className="card-body__description">{study.description}</p>
+
+        <CardFocus title="Specialisatie">{study.focus}</CardFocus>
+        <CardList icon={Award} title="Prestaties" items={study.list} />
+
+        {study.accordionSections?.map((section) => (
+          <div key={section.sectionTitle}>
+            <div className="accordion__section-title">
+              {section.sectionTitle}
+            </div>
+
+            {section.items.map((item) => {
+              const itemId = `${study.id}-${item.title}`;
+
+              return (
+                <Accordion
+                  key={itemId}
+                  sectionTitle={item.title}
+                  isOpen={openId === itemId}
+                  onToggle={() => onToggle(itemId)}
+                >
+                  {item.paragraphs?.map((paragraph) => (
+                    <p key={paragraph} className="accordion__content-text">
+                      {paragraph}
+                    </p>
+                  ))}
+
+                  {item.list && (
+                    <ul className="accordion__content-list">
+                      {item.list.map((entry) => (
+                        <li key={entry} className="accordion__content-list-item">
+                          <ListItemText text={entry} />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {item.link && (
+                    <AccordionLink link={item.link} onOpenPdf={onOpenPdf} />
+                  )}
+                </Accordion>
+              );
+            })}
+          </div>
+        ))}
+
+        <CardTags title="Kernvakken" items={study.courses} />
+      </CardBody>
+    </Card>
+  );
+}

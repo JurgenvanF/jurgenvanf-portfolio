@@ -1,0 +1,103 @@
+@use "sass:math";
+
+$marker-size: 16px;
+$ring-size: 22px;
+$ring-border: 3px;
+$line-width: 2px;
+
+.job {
+  // The timeline geometry. The marker is centered on the first line of the
+  // card title: card border + header padding + title top margin (0.83em of
+  // 1.5rem) + half of the title line (1.5rem * 1.5 / 2), minus half of the dot.
+  --timeline-gap: 30px;
+  // Letters sit lower in their line box than the box center, so nudge the dot
+  // down to the optical center of the text (about the cap height center).
+  --timeline-optical-offset: 0.1rem;
+  --timeline-marker-top: calc(
+    var(--card-border-width) + var(--card-header-padding-top) + 2.37rem +
+      var(--timeline-optical-offset) - #{math.div($marker-size, 2)}
+  );
+
+  position: relative;
+  display: flex;
+  gap: var(--timeline-gap);
+  // Anchor links (#nedbase) should not end up under the fixed navbar
+  scroll-margin-top: 100px;
+
+  // Small screens show the tag above the title: center on the tag instead
+  // (card border + header padding + tag top margin + half of the tag).
+  @media (max-width: 500px) {
+    --timeline-marker-top: calc(
+      var(--card-border-width) + var(--card-header-padding-top) + 20px +
+        var(--card-tag-height) / 2 - #{math.div($marker-size, 2)}
+    );
+  }
+
+  // The vertical line runs from this marker to the center of the next one
+  &::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--timeline-marker-top) + #{math.div($marker-size, 2)});
+    bottom: calc(
+      -1 *
+        (
+          var(--timeline-gap) + var(--timeline-marker-top) +
+            #{math.div($marker-size, 2)}
+        )
+    );
+    left: math.div($marker-size - $line-width, 2);
+    width: $line-width;
+    background: var(--timeline-line);
+    z-index: 1;
+  }
+
+  &:last-child::after {
+    display: none;
+  }
+
+  &__marker {
+    position: relative;
+    z-index: 2;
+    flex: none;
+    width: $marker-size;
+    height: $marker-size;
+    margin-top: var(--timeline-marker-top);
+  }
+
+  &__marker-dot {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--timeline-circle-active);
+    transition: background 0.3s ease;
+
+    &--inactive {
+      background: var(--timeline-circle);
+    }
+  }
+
+  // Same center as the dot: offset by half of the extra size on each side
+  &__marker-ring {
+    position: absolute;
+    top: math.div($marker-size - $ring-size, 2);
+    left: math.div($marker-size - $ring-size, 2);
+    z-index: -1;
+    box-sizing: border-box;
+    width: $ring-size;
+    height: $ring-size;
+    border: $ring-border solid var(--timeline-ring);
+    border-radius: 50%;
+    animation: pulse 2s ease-out infinite;
+  }
+
+  &__profile-button {
+    margin: 30px 0;
+    border-color: var(--profession-modal-border);
+
+    &:hover {
+      border-color: var(--profession-modal-border-hover);
+      background: var(--profession-modal-background-hover);
+    }
+  }
+}
