@@ -224,8 +224,9 @@
 /* ---- Home: skills, statistics, finish and modal ---- */
 :root {
   --color-data-years: #009af3;
-  --color-data-snacks: #ff4f17;
   --color-data-lines: #059669;
+  --color-data-ai: #8b5cf6;
+  --color-data-internships: #059669;
   --gradient-skills: linear-gradient(to right, #7c3aed, #ec4899);
   --grad-html: linear-gradient(to right, #facc15, #f97316);
   --grad-css: linear-gradient(to right, #60a5fa, #06b6d4);
@@ -236,6 +237,7 @@
   --grad-sql: linear-gradient(to right, #22d3ee, #3b82f6);
   --grad-git: linear-gradient(to right, #a78bfa, #ec4899);
   --grad-ux: linear-gradient(to right, #fda4af, #fb923c);
+  --grad-ai: linear-gradient(to right, #8b5cf6, #d946ef);
   --color-finish-background: linear-gradient(to right, #6d28d9, #be185d, #c2410c);
   --modal-border: #e9d5ff;
   --modal-border-hover: #d8b4fe;
@@ -254,6 +256,7 @@
   --grad-sql: linear-gradient(to right, #f472b6, #f43f5e);
   --grad-git: linear-gradient(to right, #a78bfa, #ec4899);
   --grad-ux: linear-gradient(to right, #fda4af, #fb923c);
+  --grad-ai: linear-gradient(to right, #8b5cf6, #d946ef);
   --modal-border: #5b21b6;
   --modal-border-hover: #7c3aed;
   --modal-background: #1e1b2e;

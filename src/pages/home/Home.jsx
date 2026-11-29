@@ -13,8 +13,7 @@ import {
   MapPin,
   Clock,
   Rocket,
-  Cookie,
-  CodeXml,
+  Sparkles,
 } from "lucide-react";
 import HeadViewer from "../../components/head-viewer/HeadViewer";
 import ProfileModal from "../../components/profile-modal/ProfileModal";
@@ -24,6 +23,7 @@ import StatCard, { StatGrid } from "../../components/stat-card/StatCard";
 import CtaPanel from "../../components/cta-panel/CtaPanel";
 import RouteCard from "./RouteCard";
 import jobs from "../../data/jobs/jobs";
+import projects from "../../data/projects/projects";
 import usePageTitle from "../../hooks/usePageTitle";
 import {
   MAIL_LINK,
@@ -43,14 +43,21 @@ const SKILLS = [
   { key: "laravel", label: "PHP / Laravel" },
   { key: "sql", label: "SQL" },
   { key: "git", label: "Git" },
+  { key: "ai", label: "AI / Claude" },
   { key: "ux", label: "UI/UX Design" },
 ];
 
+// Facts that can be checked, taken from the data where possible
 const STATS = [
   { key: "years", icon: Clock, value: "5+", label: "Jaren codeer ervaring" },
-  { key: "projects", icon: Rocket, value: "10+", label: "Voltooide projecten" },
-  { key: "snacks", icon: Cookie, value: "∞", label: "Snacks" },
-  { key: "lines", icon: CodeXml, value: "Te veel", label: "Regels code" },
+  { key: "ai", icon: Sparkles, value: "AI", label: "Veel ervaring met werken met AI" },
+  { key: "projects", icon: Rocket, value: projects.length, label: "Voltooide projecten" },
+  {
+    key: "internships",
+    icon: Briefcase,
+    value: jobs.filter((job) => job.tag === "Stage").length,
+    label: "Afgeronde stages",
+  },
 ];
 
 // What the visitor sees first: am I available, or what do I do right now?
