@@ -54,11 +54,18 @@ body {
 }
 
 #root {
+  display: flex;
   flex: 1;
+  flex-direction: column;
   overflow-x: hidden;
   margin-top: 72px;
   text-align: center;
   color: var(--color-text-primary);
+}
+
+/* The page content takes the free room, which pushes the footer down */
+#root > main {
+  flex: 1;
 }
 
 p {

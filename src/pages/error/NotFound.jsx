@@ -20,10 +20,18 @@ export default function NotFound() {
         <Button as={Link} to="/" size="lg" icon={House}>
           Terug naar de homepagina
         </Button>
-        <p className="not-found__quote">
-          &ldquo;Not all those who wander are lost&rdquo;
-          <span> J.R.R. Tolkien</span>
-        </p>
+        <aside className="not-found__story">
+          <p className="not-found__story-label">User story #404</p>
+          <p className="not-found__story-text">
+            Als bezoeker wil ik deze pagina zien, zodat ik meer te weten kom.
+          </p>
+          <p className="not-found__story-criterion">
+            Acceptatiecriterium: de pagina bestaat.
+          </p>
+          <p className="not-found__story-status">
+            <span>Status</span> Niet gevonden
+          </p>
+        </aside>
       </div>
 
       <figure className="not-found__figure">
