@@ -16,6 +16,12 @@
   .card-body__description {
     max-width: none;
     margin-bottom: 2.25rem;
+    // A test: a regular weight serif, lighter than the one of the headings
+    color: var(--color-text-primary);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: var(--text-lg);
+    font-weight: 400;
+    line-height: 1.65;
   }
 
   &__grid {
