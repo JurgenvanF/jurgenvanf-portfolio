@@ -1,11 +1,13 @@
 import "./Button.scss";
 
-// A pill button that renders as a link (when "href" is given) or a <button>.
+// A pill button that renders as a link (when "href" is given), as any other
+// component such as a router Link ("as"), or as a <button>.
 // Variants: primary (gradient), outline (neutral), accent (purple), light (white).
 export default function Button({
   variant = "primary",
   size = "md",
   icon: Icon,
+  as: Component,
   href,
   external = false,
   className = "",
@@ -19,6 +21,14 @@ export default function Button({
       {children}
     </>
   );
+
+  if (Component) {
+    return (
+      <Component className={classes} {...props}>
+        {content}
+      </Component>
+    );
+  }
 
   if (href) {
     const externalProps = external

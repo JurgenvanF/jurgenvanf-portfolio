@@ -1,0 +1,57 @@
+.not-found {
+  padding: 100px 20px;
+  text-align: center;
+
+  // The number with the ghost behind it
+  &__code {
+    position: relative;
+    display: inline-block;
+  }
+
+  &__digits {
+    position: relative;
+    z-index: 10;
+    margin: 0;
+    font-size: 6rem;
+    background: var(--not-found-title);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  &__cutout {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    color: var(--color-bg);
+    font-size: 50px;
+    transition: color 0.3s ease;
+  }
+
+  &__ghost {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    z-index: -1;
+    transform: translateX(-50%);
+    font-size: 8rem;
+    animation: floatGhost 9s ease-in-out infinite;
+  }
+
+  &__title {
+    margin-bottom: 10px;
+    font-size: 2rem;
+  }
+
+  &__text {
+    margin-bottom: 30px;
+    font-size: 1.2rem;
+  }
+
+  &__quote {
+    margin-top: 100px;
+    font-size: 15px;
+  }
+}
