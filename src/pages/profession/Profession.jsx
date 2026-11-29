@@ -2,6 +2,7 @@ import "./Profession.scss";
 import { useState } from "react";
 import { Briefcase } from "lucide-react";
 
+import workplacePhoto from "../../assets/workplace.jpg";
 import jobs from "../../data/jobs/jobs.js";
 import PageHeader from "../../components/page-header/PageHeader.jsx";
 import StatCard, { StatGrid } from "../../components/stat-card/StatCard.jsx";
@@ -26,6 +27,7 @@ function Profession() {
       <PageHeader
         icon={Briefcase}
         hero
+        backdrop={workplacePhoto}
         label="Beroep"
         title="Van developer naar Product Owner"
         subtitle="Mijn werkervaring: eerst bouwde ik zelf, nu bepaal ik samen met gebruikers en het team waar we aan bouwen."
