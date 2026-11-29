@@ -224,8 +224,9 @@ $mobile: 1100px;
       padding: 14px 14px;
       border-left: 3px solid transparent;
       border-radius: 10px;
-      font-size: var(--text-lg);
-      font-weight: 600;
+      font-family: var(--font-family-serif);
+      font-size: var(--text-xl);
+      font-weight: 400;
 
       svg {
         flex-shrink: 0;
