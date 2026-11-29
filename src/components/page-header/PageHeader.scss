@@ -79,32 +79,6 @@
     }
   }
 
-  // A photo behind the band, blurred so it is only an atmosphere: nobody on it
-  // can be recognised. A tint in the color of the band lies on top.
-  &--backdrop {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-
-    &::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: color-mix(in srgb, var(--hero-bg) 84%, transparent);
-    }
-  }
-
-  &__backdrop {
-    position: absolute;
-    inset: -40px;
-    z-index: -2;
-    // Pulled up so the person at the back of the photo is in the frame
-    background-position: 70% 22%;
-    background-size: cover;
-    filter: blur(16px) saturate(0.85);
-  }
-
   &__eyebrow {
     display: flex;
     align-items: center;

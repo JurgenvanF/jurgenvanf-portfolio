@@ -12,22 +12,13 @@ export default function PageHeader({
   image,
   aside,
   hero = false,
-  backdrop,
 }) {
   const Icon = icon;
 
   return (
     <header
-      className={`page-header ${(image && !hero) || (aside && !hero) ? "page-header--with-image" : ""} ${hero ? "page-header--hero" : ""} ${hero && backdrop ? "page-header--backdrop" : ""}`}
+      className={`page-header ${(image && !hero) || (aside && !hero) ? "page-header--with-image" : ""} ${hero ? "page-header--hero" : ""}`}
     >
-      {hero && backdrop && (
-        <div
-          className="page-header__backdrop"
-          style={{ backgroundImage: `url(${backdrop})` }}
-          aria-hidden="true"
-        />
-      )}
-
       <div className="page-header__text">
         <p className="page-header__eyebrow">
           <Icon size={18} aria-hidden="true" />
