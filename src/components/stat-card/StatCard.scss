@@ -6,6 +6,15 @@
   margin: 0 auto;
   padding: 0;
   list-style: none;
+
+  // An odd last card would sit alone on the left on a two column grid: center it
+  @media (max-width: 480px) {
+    > .stat-card:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: calc(50% - 8px);
+    }
+  }
 }
 
 .stat-card {

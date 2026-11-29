@@ -26,11 +26,6 @@ function Education() {
       />
 
       <section className="education__container">
-        <h2 className="education__container__title">
-          <GraduationCap className="education__container__icon" aria-hidden="true" />
-          <span>Academische Diplomas</span>
-        </h2>
-
         <div className="education__container__items">
           {studies.map((study) => (
             <StudyCard

@@ -1,17 +1,19 @@
 import "./Profession.scss";
 import { useState } from "react";
-import { Briefcase } from "lucide-react";
+import { Briefcase, Clock, GraduationCap, Layers } from "lucide-react";
 
 import jobs from "../../data/jobs/jobs.js";
 import PageHeader from "../../components/page-header/PageHeader.jsx";
+import SectionHeading from "../../components/section-heading/SectionHeading.jsx";
+import StatCard, { StatGrid } from "../../components/stat-card/StatCard.jsx";
 import ProfileModal from "../../components/profile-modal/ProfileModal.jsx";
 import JobCard from "./JobCard.jsx";
 import usePageTitle from "../../hooks/usePageTitle.js";
 
 const SUMMARY = [
-  { key: "years", value: "5+", label: "Jaren codeer ervaring" },
-  { key: "projects", value: "2", label: "Voltooide stages" },
-  { key: "tech", value: "10", label: "Technologieën gebruikt" },
+  { key: "years", icon: Clock, value: "5+", label: "Jaren codeer ervaring", color: "var(--color-data-years)" },
+  { key: "stages", icon: GraduationCap, value: "2", label: "Voltooide stages", color: "var(--color-data-lines)" },
+  { key: "tech", icon: Layers, value: "10", label: "Technologieën gebruikt", color: "var(--color-data-projects)" },
 ];
 
 function Profession() {
@@ -37,18 +39,23 @@ function Profession() {
         ))}
       </section>
 
-      <section className="summary">
-        <h2 className="summary__title">Samenvatting professionele skills</h2>
-        <div className="summary__container">
+      <section className="profession__summary" aria-labelledby="summary-title">
+        <SectionHeading
+          eyebrow="In het kort"
+          title="Samenvatting professionele skills"
+          id="summary-title"
+        />
+        <StatGrid>
           {SUMMARY.map((item) => (
-            <div className="summary__item" key={item.key}>
-              <span className={`summary__value summary__value--${item.key}`}>
-                {item.value}
-              </span>
-              <div className="summary__label">{item.label}</div>
-            </div>
+            <StatCard
+              key={item.key}
+              icon={item.icon}
+              value={item.value}
+              label={item.label}
+              color={item.color}
+            />
           ))}
-        </div>
+        </StatGrid>
       </section>
 
       <ProfileModal
