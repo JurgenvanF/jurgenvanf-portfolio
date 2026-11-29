@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, lazy, Suspense } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Home from "./pages/home/Home.jsx";
 import Navbar from "./components/navbar/Navbar.jsx";
@@ -7,13 +7,6 @@ const Education = lazy(() => import("./pages/education/Education.jsx"));
 const Profession = lazy(() => import("./pages/profession/Profession.jsx"));
 const Projects = lazy(() => import("./pages/projects/Projects.jsx"));
 const NotFound = lazy(() => import("./pages/error/NotFound.jsx"));
-
-// The body class selects the footer gradient (see index.css)
-const PAGE_CLASSES = {
-  "/opleiding": "education",
-  "/beroep": "profession",
-  "/projecten": "projects",
-};
 
 function AppContent() {
   const location = useLocation();
@@ -41,11 +34,6 @@ function AppContent() {
 
     return () => cancelAnimationFrame(frame);
   }, [location.pathname, location.hash]);
-
-  // Layout effect avoids a flash of the previous page's footer color
-  useLayoutEffect(() => {
-    document.body.className = PAGE_CLASSES[location.pathname] ?? "home";
-  }, [location.pathname]);
 
   return (
     <>

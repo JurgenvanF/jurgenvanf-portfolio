@@ -84,26 +84,7 @@ footer {
   margin-top: 50px;
   text-align: center;
   color: white;
-  transition:
-    background 0.6s ease,
-    color 0.6s ease;
-}
-
-/* Page-specific footer colors */
-body.education footer {
-  background: var(--footer-education);
-}
-
-body.profession footer {
-  background: var(--footer-profession);
-}
-
-body.projects footer {
-  background: var(--footer-projects);
-}
-
-body.home footer {
-  background: var(--footer-home);
+  background: var(--footer-bg);
 }
 
 /* Keyboard focus indicator */

@@ -19,12 +19,14 @@
 :root {
   --color-bg: #faf8f5;
   --color-bg-band: #efeefb;
+  --footer-bg: #1b1f3b;
   --color-text: #0f172a;
 }
 
 .dark {
   --color-bg: #0f1424;
   --color-bg-band: #161c33;
+  --footer-bg: #0a0e1c;
   --color-text: #e5e7eb;
 }
 
@@ -97,7 +99,6 @@
   --gradient-profession: #15803d;
   --gradient-projects: #c2410c;
   --title-home: #111827;
-  --footer-home: #1e1b4b;
   --gradient-card-education: #eef3ff;
   --gradient-card-profession: #ecf8ef;
   --gradient-card-projects: #fff3e8;
@@ -105,11 +106,8 @@
   --border-color-profession-hover: #15803d;
   --border-color-projects-hover: #c2410c;
   --title-education: #1d4ed8;
-  --footer-education: #1e3a8a;
   --title-profession: #15803d;
-  --footer-profession: #14532d;
   --title-projects: #c2410c;
-  --footer-projects: #9a3412;
 }
 
 .dark {

@@ -5,11 +5,12 @@
   padding: 3.5rem 2rem;
   overflow: hidden;
   border-radius: 28px;
-  background: var(--color-finish-background);
+  // Takes the accent of the page it is on (data-theme), indigo on Home
+  background: var(--accent-gradient, var(--color-finish-background));
   color: var(--color-text-white);
   box-shadow: var(--shadow-card);
 
-  // Two flat decorative circles in the corners
+  // Two flat, translucent circles in the corners
   &::before,
   &::after {
     content: "";
@@ -31,7 +32,7 @@
     left: -50px;
     width: 180px;
     height: 180px;
-    background: color-mix(in srgb, var(--color-accent-warm) 35%, transparent);
+    background: rgba(255, 255, 255, 0.1);
   }
 
   > * {
@@ -42,8 +43,8 @@
   &__icon {
     width: 64px;
     height: 64px;
-    color: var(--color-accent-warm);
-    fill: var(--color-accent-warm);
+    color: var(--color-text-white);
+    fill: var(--color-text-white);
   }
 
   &__title {
