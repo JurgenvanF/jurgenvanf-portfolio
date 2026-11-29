@@ -30,6 +30,12 @@
       max(4%, calc((100% - var(--page-width, var(--content-width))) / 2));
     background: var(--hero-bg, #0a1446);
 
+    // All three section pages get a band of the same height
+    @media (min-width: 901px) {
+      min-height: 36rem;
+      align-content: center;
+    }
+
     @media (max-width: 900px) {
       grid-template-columns: 1fr;
     }
@@ -40,6 +46,8 @@
 
     .page-header__title {
       color: #ffffff;
+      // A little smaller than on a plain header, so every title fits in two lines
+      font-size: clamp(2.5rem, 5.4vw, 4.5rem);
     }
 
     .page-header__subtitle {
