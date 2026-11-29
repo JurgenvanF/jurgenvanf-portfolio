@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import profile from "../../assets/profilepicture2.jpg";
+import profile from "../../assets/madrid-portrait.jpg";
 import Button from "../button/Button";
 import "./AboutTeaser.scss";
 
@@ -12,7 +12,7 @@ export default function AboutTeaser({ onOpen }) {
         <img
           className="about-teaser__image"
           src={profile}
-          alt="Jurgen van Fraeijenhove op een quad"
+          alt="Jurgen van Fraeijenhove in Madrid, in de avond"
           loading="lazy"
           decoding="async"
         />

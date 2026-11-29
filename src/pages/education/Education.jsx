@@ -5,7 +5,7 @@ import { GraduationCap } from "lucide-react";
 import PageHeader from "../../components/page-header/PageHeader.jsx";
 import PdfModal from "../../components/pdf-modal/PdfModal.jsx";
 import StudyCard from "./StudyCard.jsx";
-import diplomaPhoto from "../../assets/diploma-signing.jpg";
+import classPhoto from "../../assets/class-tilburg.jpg";
 import studies from "../../data/studies/studies.js";
 import usePageTitle from "../../hooks/usePageTitle.js";
 
@@ -24,8 +24,8 @@ function Education() {
         icon={GraduationCap}
         label="Opleiding"
         image={{
-          src: diplomaPhoto,
-          alt: "Jurgen van Fraeijenhove bij het ondertekenen van zijn diploma",
+          src: classPhoto,
+          alt: "De afgestudeerden van Tilburg University met hun diploma's op het gras",
         }}
         title="De basis onder mijn werk"
         subtitle="Onderzoek, UX en software: de opleidingen waarop mijn werk als Product Owner rust."
