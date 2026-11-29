@@ -1,0 +1,19 @@
+// Slow floating animations (a few pixels over a few seconds).
+//
+// Without a 3D rendering context Firefox snaps such a slow movement to whole
+// pixels, which shows as visible stepping even though the frame rate is fine.
+// Put "stage" on the parent and "element" on the animated element.
+//
+//   .parent  { @include float.stage; }
+//   .element { @include float.element; }
+
+@mixin stage {
+  perspective: 1000px;
+}
+
+@mixin element($animation: floatBetter 3s ease-in-out infinite) {
+  animation: $animation;
+  transform-style: preserve-3d;
+  will-change: transform;
+  backface-visibility: hidden;
+}

@@ -1,9 +1,12 @@
+@use "../../styles/float";
+
 .not-found {
   padding: 100px 20px;
   text-align: center;
 
   // The number with the ghost behind it
   &__code {
+    @include float.stage;
     position: relative;
     display: inline-block;
   }
@@ -37,7 +40,7 @@
     z-index: -1;
     transform: translateX(-50%);
     font-size: 8rem;
-    animation: floatGhost 9s ease-in-out infinite;
+    @include float.element(floatGhost 9s ease-in-out infinite);
   }
 
   &__title {

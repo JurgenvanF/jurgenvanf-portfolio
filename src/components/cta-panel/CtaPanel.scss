@@ -1,4 +1,8 @@
+@use "../../styles/float";
+
 .cta-panel {
+  @include float.stage;
+
   width: min(90%, 1000px);
   margin: 0 auto;
   padding: 3.5rem 2rem;
@@ -13,7 +17,7 @@
     height: 72px;
     color: var(--color-text-white);
     fill: var(--color-text-white);
-    animation: floatBetter 3s ease-in-out infinite;
+    @include float.element;
   }
 
   &__title {

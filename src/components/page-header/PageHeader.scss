@@ -1,4 +1,8 @@
+@use "../../styles/float";
+
 .page-header {
+  @include float.stage;
+
   &__icon {
     display: inline-block;
     margin-top: 40px;
@@ -9,7 +13,7 @@
     border-radius: 30%;
     color: var(--color-text-white);
     background: var(--accent-gradient);
-    animation: floatBetter 3s ease-in-out infinite;
+    @include float.element;
   }
 
   &__subtitle {
