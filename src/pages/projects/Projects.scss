@@ -1,15 +1,15 @@
 .projects {
   &__container {
-    width: 90%;
-    max-width: 1300px;
-    margin: 50px auto 0;
-    padding: 20px 15px 40px;
+    width: min(92%, 1240px);
+    margin: 3rem auto var(--space-section);
   }
 
   &__items {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 30px;
+    gap: 28px;
+    // Cards in a row stay as tall as the tallest one
+    align-items: stretch;
 
     @media (max-width: 1100px) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -18,34 +18,5 @@
     @media (max-width: 700px) {
       grid-template-columns: minmax(0, 1fr);
     }
-  }
-
-  // Call to action on a dark panel
-  &__github {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 90%;
-    max-width: 1500px;
-    margin: auto;
-    padding: 50px 30px;
-    border-radius: 15px;
-    background-color: var(--summary-background);
-    color: var(--color-text-white);
-    transition: all 0.2s ease;
-  }
-
-  &__github-icon {
-    width: 60px;
-    height: 60px;
-  }
-
-  &__github-title {
-    margin: 1rem 0 0;
-  }
-
-  &__github-description {
-    margin: 0.75rem 0 1.5rem;
-    color: var(--color-text-white);
   }
 }

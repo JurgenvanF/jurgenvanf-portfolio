@@ -1,9 +1,10 @@
 import "./Projects.scss";
-import { Folder, Github, Code2 } from "lucide-react";
+import { Folder, Github, CodeXml } from "lucide-react";
 
 import projects from "../../data/projects/projects";
 import PageHeader from "../../components/page-header/PageHeader";
 import ProjectCard from "../../components/card/project-card/ProjectCard";
+import CtaPanel from "../../components/cta-panel/CtaPanel";
 import Button from "../../components/button/Button";
 import usePageTitle from "../../hooks/usePageTitle";
 import { GITHUB_URL } from "../../data/contact";
@@ -27,17 +28,15 @@ function Projects() {
         </div>
       </section>
 
-      <section className="projects__github">
-        <Code2 className="projects__github-icon" aria-hidden="true" />
-        <h2 className="projects__github-title">Wil je meer zien?</h2>
-        <p className="projects__github-description">
-          Bekijk mijn GitHub profiel voor meer projecten en bijdragen tijdens
-          mijn studie
-        </p>
+      <CtaPanel
+        icon={CodeXml}
+        title="Wil je meer zien?"
+        text="Bekijk mijn GitHub profiel voor meer projecten en bijdragen tijdens mijn studie."
+      >
         <Button variant="light" icon={Github} href={GITHUB_URL} external>
           Bekijk GitHub profiel
         </Button>
-      </section>
+      </CtaPanel>
     </div>
   );
 }
