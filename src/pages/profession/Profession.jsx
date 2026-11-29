@@ -2,7 +2,6 @@ import "./Profession.scss";
 import { useState } from "react";
 import { Briefcase } from "lucide-react";
 
-import notesPhoto from "../../assets/backlog-notes.jpg";
 import jobs from "../../data/jobs/jobs.js";
 import PageHeader from "../../components/page-header/PageHeader.jsx";
 import SectionHeading from "../../components/section-heading/SectionHeading.jsx";
@@ -28,11 +27,6 @@ function Profession() {
       <PageHeader
         icon={Briefcase}
         label="Beroep"
-        image={{
-          src: notesPhoto,
-          alt: "Oranje en blauwe plaknotities op een whiteboard",
-          credit: "Foto: Paymo, Unsplash",
-        }}
         title="Van developer naar Product Owner"
         subtitle="Mijn werkervaring: eerst bouwde ik zelf, nu bepaal ik samen met gebruikers en het team waar we aan bouwen."
       />
