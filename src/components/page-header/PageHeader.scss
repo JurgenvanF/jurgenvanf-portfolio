@@ -65,6 +65,17 @@
     width: 100%;
   }
 
+  // A wide strip under the title instead of a block on the right
+  &__figure--wide {
+    margin-top: 2.5rem;
+
+    .page-header__image {
+      aspect-ratio: 21 / 9;
+      max-height: 440px;
+      object-position: 50% 28%;
+    }
+  }
+
   &__credit {
     position: relative;
     margin-top: 0.5rem;

@@ -12,10 +12,11 @@ export default function PageHeader({
   aside,
 }) {
   const Icon = icon;
+  const wide = Boolean(image?.wide);
 
   return (
     <header
-      className={`page-header ${image || aside ? "page-header--with-image" : ""}`}
+      className={`page-header ${(image && !wide) || aside ? "page-header--with-image" : ""}`}
     >
       <div className="page-header__text">
         <p className="page-header__eyebrow">
@@ -29,7 +30,9 @@ export default function PageHeader({
       {aside && <div className="page-header__aside">{aside}</div>}
 
       {image && (
-        <figure className="page-header__figure">
+        <figure
+          className={`page-header__figure ${wide ? "page-header__figure--wide" : ""}`}
+        >
           <img
             className="page-header__image"
             src={image.src}

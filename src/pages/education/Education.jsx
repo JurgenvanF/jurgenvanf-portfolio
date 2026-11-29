@@ -3,7 +3,6 @@ import { useState } from "react";
 import { GraduationCap } from "lucide-react";
 
 import PageHeader from "../../components/page-header/PageHeader.jsx";
-import SectionHeading from "../../components/section-heading/SectionHeading.jsx";
 import PdfModal from "../../components/pdf-modal/PdfModal.jsx";
 import StudyCard from "./StudyCard.jsx";
 import diplomaPhoto from "../../assets/diploma-signing.jpg";
@@ -27,6 +26,7 @@ function Education() {
         image={{
           src: diplomaPhoto,
           alt: "Jurgen van Fraeijenhove bij het ondertekenen van zijn diploma",
+          wide: true,
         }}
         title="De basis onder mijn werk"
         subtitle="Onderzoek, UX en software: de opleidingen waarop mijn werk als Product Owner rust."
@@ -43,29 +43,6 @@ function Education() {
               onOpenPdf={setPdfUrl}
             />
           ))}
-        </div>
-      </section>
-
-      <section className="education__gallery" aria-labelledby="gallery-title">
-        <SectionHeading
-          eyebrow="Afstuderen"
-          title="Twee afstudeerdagen"
-          id="gallery-title"
-        />
-        <div className="education__photos">
-          {studies
-            .filter((study) => study.photo)
-            .map((study) => (
-              <figure className="education__photo" key={study.id}>
-                <img
-                  src={study.photo.src}
-                  alt={study.photo.alt}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <figcaption>{study.photo.caption}</figcaption>
-              </figure>
-            ))}
         </div>
       </section>
 
