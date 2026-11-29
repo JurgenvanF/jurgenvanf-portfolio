@@ -99,7 +99,8 @@
     position: absolute;
     inset: -40px;
     z-index: -2;
-    background-position: center;
+    // Pulled up so the person at the back of the photo is in the frame
+    background-position: 70% 22%;
     background-size: cover;
     filter: blur(16px) saturate(0.85);
   }
