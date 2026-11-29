@@ -90,10 +90,11 @@ $content-width: 1100px;
 
 .route-card {
   position: relative;
-  display: grid;
-  // Equal width tiles that wrap and stay centered
+  // Tiles have equal width and height; the content is top aligned so icons and
+  // titles line up across tiles, whatever the length of the text
+  display: flex;
+  flex-direction: column;
   flex: 0 1 320px;
-  align-items: flex-start;
   overflow: hidden;
   border: 2px solid var(--color-border-card);
   border-radius: 25px;
@@ -133,8 +134,8 @@ $content-width: 1100px;
   }
 
   &__text {
-    margin: 0 30px;
-    padding-bottom: 5px;
+    margin: 8px 30px 0;
+    padding-bottom: 30px;
     color: var(--color-text-primary);
     font-size: 15px;
   }
