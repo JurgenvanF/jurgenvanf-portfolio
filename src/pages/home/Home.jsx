@@ -11,7 +11,8 @@ import {
   Heart,
   User,
   MapPin,
-  Clock,
+  CalendarDays,
+  Users,
   Rocket,
   Sparkles,
 } from "lucide-react";
@@ -24,6 +25,7 @@ import CtaPanel from "../../components/cta-panel/CtaPanel";
 import RouteCard from "./RouteCard";
 import jobs from "../../data/jobs/jobs";
 import projects from "../../data/projects/projects";
+import studies from "../../data/studies/studies";
 import usePageTitle from "../../hooks/usePageTitle";
 import {
   MAIL_LINK,
@@ -47,18 +49,50 @@ const SKILLS = [
   { key: "ux", label: "UI/UX Design" },
 ];
 
-// Facts that can be checked, taken from the data where possible
+// Every number is a fact that can be defended, and is read from the data so it
+// cannot drift from the other pages.
+const startYear = studies
+  .find((study) => study.tag === "Bachelor")
+  ?.date.match(/\d{4}/)?.[0];
+
+// "...experimentele studie met 111 deelnemers..." in the master thesis
+const participants = studies
+  .flatMap((study) => study.accordionSections ?? [])
+  .flatMap((section) => section.items)
+  .flatMap((item) => item.paragraphs ?? [])
+  .join(" ")
+  .match(/(\d+) deelnemers/)?.[1];
+
 const STATS = [
-  { key: "years", icon: Clock, value: "5+", label: "Jaren codeer ervaring" },
-  { key: "ai", icon: Sparkles, value: "AI", label: "Veel ervaring met werken met AI" },
-  { key: "projects", icon: Rocket, value: projects.length, label: "Voltooide projecten" },
   {
-    key: "internships",
-    icon: Briefcase,
-    value: jobs.filter((job) => job.tag === "Stage").length,
-    label: "Afgeronde stages",
+    key: "since",
+    icon: CalendarDays,
+    value: startYear,
+    label: "Bouwend aan software sinds",
+    color: "var(--color-data-years)",
   },
-];
+  {
+    key: "participants",
+    icon: Users,
+    value: participants,
+    label: "Deelnemers in mijn masteronderzoek",
+    color: "var(--color-data-ai)",
+  },
+  {
+    key: "projects",
+    icon: Rocket,
+    value: projects.length,
+    label: "Voltooide projecten",
+    color: "var(--color-data-projects)",
+  },
+  {
+    key: "degrees",
+    icon: GraduationCap,
+    value: studies.length,
+    label: "Diploma's: master en bachelor",
+    color: "var(--color-data-lines)",
+  },
+].filter((stat) => stat.value);
 
 // What the visitor sees first: am I available, or what do I do right now?
 function getStatusText() {
@@ -100,6 +134,10 @@ function Home() {
             <li>
               <GraduationCap size={16} aria-hidden="true" />
               {DEGREE}
+            </li>
+            <li>
+              <Sparkles size={16} aria-hidden="true" />
+              Veel ervaring met AI
             </li>
           </ul>
 
@@ -206,7 +244,7 @@ function Home() {
               icon={stat.icon}
               value={stat.value}
               label={stat.label}
-              color={`var(--color-data-${stat.key})`}
+              color={stat.color}
             />
           ))}
         </StatGrid>
