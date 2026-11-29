@@ -25,6 +25,9 @@ export default function PageHeader({ icon, label, title, subtitle, image }) {
             alt={image.alt}
             decoding="async"
           />
+          {image.credit && (
+            <figcaption className="page-header__credit">{image.credit}</figcaption>
+          )}
         </figure>
       )}
     </header>
