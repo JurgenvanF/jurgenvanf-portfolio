@@ -1,0 +1,103 @@
+import { useState } from "react";
+import { NavLink } from "react-router-dom";
+import {
+  Menu,
+  X,
+  User,
+  GraduationCap,
+  Briefcase,
+  Folder,
+  Sun,
+  Moon,
+} from "lucide-react";
+import useScrollLock from "../../hooks/useScrollLock";
+import useDarkMode from "../../hooks/useDarkMode";
+import "./Navbar.scss";
+
+// "theme" picks the accent color of the active link; Home uses the brand color
+const NAV_ITEMS = [
+  { to: "/", label: "Home", icon: <User /> },
+  {
+    to: "/opleiding",
+    label: "Opleiding",
+    icon: <GraduationCap />,
+    theme: "education",
+  },
+  {
+    to: "/beroep",
+    label: "Beroep",
+    icon: <Briefcase />,
+    theme: "profession",
+  },
+  {
+    to: "/projecten",
+    label: "Projecten",
+    icon: <Folder />,
+    theme: "projects",
+  },
+];
+
+export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [darkMode, toggleDarkMode] = useDarkMode();
+
+  // The menu is a full-height drawer on small screens
+  useScrollLock(menuOpen);
+
+  return (
+    <nav className="navbar" aria-label="Hoofdnavigatie">
+      <NavLink to="/" className="navbar__brand">
+        <div className="navbar__logo">JF</div>
+        <p className="navbar__brand-name">Portfolio</p>
+      </NavLink>
+
+      <button
+        type="button"
+        className="navbar__toggle"
+        onClick={() => setMenuOpen((open) => !open)}
+        aria-label={menuOpen ? "Sluit menu" : "Open menu"}
+        aria-expanded={menuOpen}
+        aria-controls="main-menu"
+      >
+        {menuOpen ? <X size={28} /> : <Menu size={28} />}
+      </button>
+
+      <div
+        className={`navbar__overlay ${menuOpen ? "navbar__overlay--active" : ""}`}
+        onClick={() => setMenuOpen(false)}
+        aria-hidden="true"
+      />
+
+      <div
+        id="main-menu"
+        className={`navbar__menu ${menuOpen ? "navbar__menu--open" : ""}`}
+      >
+        <button
+          type="button"
+          className="navbar__darkmode"
+          onClick={toggleDarkMode}
+          aria-label={
+            darkMode ? "Schakel naar lichte modus" : "Schakel naar donkere modus"
+          }
+        >
+          {darkMode ? <Sun size={24} /> : <Moon size={24} />}
+        </button>
+
+        {NAV_ITEMS.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            data-theme={item.theme}
+            className={({ isActive }) =>
+              `navbar__link ${isActive ? "navbar__link--active" : ""}`
+            }
+            onClick={() => setMenuOpen(false)}
+          >
+            {item.icon}
+            <span>{item.label}</span>
+          </NavLink>
+        ))}
+      </div>
+    </nav>
+  );
+}

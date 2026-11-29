@@ -1,4 +1,9 @@
 /* Global styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 /* Card geometry, shared by the cards and by the timeline that aligns to them */
 :root {
@@ -32,6 +37,8 @@ body {
   flex: 1;
   overflow-x: hidden;
   margin-top: 72px;
+  text-align: center;
+  color: var(--color-text-primary);
 }
 
 p {
@@ -39,7 +46,7 @@ p {
 }
 
 h1 {
-  font-size: 3.2em;
+  font-size: clamp(2.25rem, 9vw, 3.2rem);
   line-height: 1.1;
   color: var(--color-text);
   margin: 0rem;
