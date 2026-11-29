@@ -21,6 +21,23 @@
     grid-template-columns: 1fr;
   }
 
+  // Every second card puts the photo on the left
+  &--reverse {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+
+    .study-intro__figure {
+      order: -1;
+    }
+
+    @media (max-width: 900px) {
+      grid-template-columns: 1fr;
+
+      .study-intro__figure {
+        order: 0;
+      }
+    }
+  }
+
   &__figure {
     margin: 25px 0 15px;
 

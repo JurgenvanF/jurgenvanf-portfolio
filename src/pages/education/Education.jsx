@@ -33,9 +33,10 @@ function Education() {
 
       <section className="education__container">
         <div className="education__container__items">
-          {studies.map((study) => (
+          {studies.map((study, index) => (
             <StudyCard
               key={study.id}
+              photoLeft={index % 2 === 0}
               study={study}
               openId={openId}
               onToggle={toggleAccordion}

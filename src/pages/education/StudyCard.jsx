@@ -46,7 +46,13 @@ function AccordionLink({ link, onOpenPdf }) {
   );
 }
 
-export default function StudyCard({ study, openId, onToggle, onOpenPdf }) {
+export default function StudyCard({
+  study,
+  openId,
+  onToggle,
+  onOpenPdf,
+  photoLeft = false,
+}) {
   return (
     <Card>
       <CardHeader
@@ -59,7 +65,7 @@ export default function StudyCard({ study, openId, onToggle, onOpenPdf }) {
       />
 
       <CardBody>
-        <div className="study-intro">
+        <div className={`study-intro ${photoLeft ? "study-intro--reverse" : ""}`}>
           <div className="study-intro__text">
             <p className="card-body__description">{study.description}</p>
             <CardFocus title="Specialisatie">{study.focus}</CardFocus>
