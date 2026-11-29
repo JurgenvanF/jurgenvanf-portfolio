@@ -5,4 +5,4 @@ export const LINKEDIN_URL =
   "https://www.linkedin.com/in/jurgen-van-fraeijenhove-480329164/";
 
 // Set to true while looking for a new job: highlights the work tile on the home page
-export const OPEN_TO_WORK = true;
+export const OPEN_TO_WORK = false;
