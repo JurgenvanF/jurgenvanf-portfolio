@@ -1,13 +1,7 @@
 import { useId } from "react";
 import "./Accordion.scss";
 
-export default function Accordion({
-  sectionTitle,
-  color,
-  isOpen,
-  onToggle,
-  children,
-}) {
+export default function Accordion({ sectionTitle, isOpen, onToggle, children }) {
   const contentId = useId();
 
   return (
@@ -21,7 +15,7 @@ export default function Accordion({
       >
         <span className="accordion__header-title">{sectionTitle}</span>
         <svg
-          className={`accordion__header-triangle accordion__header-triangle__${color} ${isOpen ? "accordion__header-triangle--rotated" : ""}`}
+          className={`accordion__header-triangle ${isOpen ? "accordion__header-triangle--rotated" : ""}`}
           width="14"
           height="14"
           viewBox="0 0 24 24"

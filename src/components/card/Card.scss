@@ -1,16 +1,15 @@
 .card__wrapper {
-  border: 2px solid var(--color-border-card);
-  border-radius: 25px;
-  transition: all 0.2s ease-in-out;
-  text-align: left;
   width: 100%;
+  border: var(--card-border-width) solid var(--color-border-card);
+  border-radius: 25px;
   background: var(--color-bg-card);
+  text-align: left;
+  transition: all 0.2s ease-in-out;
 
-  &:hover {
-    transform: scale(1.02);
-
-    @media (max-width: 750px) {
-      transform: scale(1);
+  // Only lift cards on devices that can hover
+  @media (hover: hover) {
+    &:hover {
+      transform: scale(1.02);
     }
   }
 }

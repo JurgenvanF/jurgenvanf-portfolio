@@ -45,13 +45,7 @@
       transform-origin: center;
       padding-top: 4px;
 
-      &__blue {
-        fill: var(--color-bullet--education);
-      }
-
-      &__green {
-        fill: var(--color-bullet--profession);
-      }
+      fill: var(--accent-bullet);
 
       &--rotated {
         transform: rotate(90deg);
@@ -95,7 +89,7 @@
   }
 
   &__link {
-    color: var(--color-bullet--education);
+    color: var(--accent-bullet);
     text-decoration: none;
     font-weight: 500;
     background: none;
@@ -105,7 +99,6 @@
     transition: color 0.2s ease;
 
     &:hover {
-      color: #2563eb;
       text-decoration: underline;
     }
   }

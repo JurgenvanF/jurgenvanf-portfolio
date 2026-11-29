@@ -1,29 +1,22 @@
 import "./CardHeader.scss";
 import { MapPin, Calendar } from "lucide-react";
 
-const CardHeader = ({ color, title, subtitle, tag, location, date }) => {
-  const ALLOWED_COLORS = ["blue", "green"];
-  const safeColor = ALLOWED_COLORS.includes(color) ? color : "blue";
-
+const CardHeader = ({ title, subtitle, tag, location, date }) => {
   return (
-    <div className={`card-header card-header__${safeColor}`}>
+    <div className="card-header">
       <div className="card-header__main">
-        <h2 className="card-header__main__title">{title}</h2>
-        <div
-          className={`card-header__main__tag card-header__main__tag__${safeColor}`}
-        >
-          {tag}
-        </div>
+        <h2 className="card-header__title">{title}</h2>
+        <div className="card-header__tag">{tag}</div>
       </div>
       <div className="card-header__meta">
-        <h3 className="card-header__meta__subtitle">{subtitle}</h3>
-        <div className="card-header__meta__locdate">
-          <div className="card-header__meta__locdate__location">
-            <MapPin size={20} />
+        <h3 className="card-header__subtitle">{subtitle}</h3>
+        <div className="card-header__details">
+          <div className="card-header__detail">
+            <MapPin size={20} aria-hidden="true" />
             {location}
           </div>
-          <div className="card-header__meta__locdate__date">
-            <Calendar size={20} />
+          <div className="card-header__detail">
+            <Calendar size={20} aria-hidden="true" />
             {date}
           </div>
         </div>

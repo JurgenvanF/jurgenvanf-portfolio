@@ -77,6 +77,10 @@
   --gradient-mail: linear-gradient(to right, #9333ea, #ec4899);
   --gradient-mail-hover: linear-gradient(to right, #7e22ce, #be185d);
   --color-github-background: white;
+  --color-bg-button-light: white;
+  --color-text-on-light: #111827;
+  --color-border-button: #d1d5db;
+  --color-border-navbar: #e2e8f0;
 }
 
 .dark {
@@ -84,6 +88,8 @@
   --gradient-mail: linear-gradient(to right, #7c3aed, #db2777);
   --gradient-mail-hover: linear-gradient(to right, #6b21a8, #be185d);
   --color-github-background: #1e293b;
+  --color-text-on-light: #1e293b;
+  --color-border-navbar: #374151;
 }
 
 /* ---- Section gradients (shared by navigation, home and pages) ---- */
@@ -159,6 +165,9 @@
   --summary-text-years: #155dfc;
   --summary-text-projects: #00a63e;
   --summary-text-tech: #9810fa;
+  --color-bg-summary-item: white;
+  --color-border-summary-item: #e5e7eb;
+  --color-text-summary-label: #45556c;
   --profession-modal-border: #bbf7d0;
   --profession-modal-border-hover: #86efac;
   --profession-modal-background-hover: #f0fdf4;

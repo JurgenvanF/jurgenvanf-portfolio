@@ -14,24 +14,14 @@ function isYoutube(url) {
 }
 
 function DemoButton({ demo }) {
-  // Not defined at all: render nothing
-  if (demo === undefined) return null;
-
-  // Defined but unavailable
-  if (!demo) {
-    return (
-      <div className="projects__button__demo hide">
-        <ExternalLink className="projects__button__demo__icon" />
-        Open
-      </div>
-    );
-  }
+  // No demo available: render nothing
+  if (!demo) return null;
 
   // The visitor is already on this site
   if (demo.includes(SELF_HOST)) {
     return (
-      <div className="projects__button__demo disable">
-        <MonitorCheck className="projects__button__demo__icon" />
+      <div className="project-card__action project-card__action--demo project-card__action--disabled">
+        <MonitorCheck className="project-card__action-icon" aria-hidden="true" />
         Je bent er al
       </div>
     );
@@ -45,9 +35,9 @@ function DemoButton({ demo }) {
       href={demo}
       target="_blank"
       rel="noopener noreferrer"
-      className="projects__button__demo"
+      className="project-card__action project-card__action--demo"
     >
-      <Icon className="projects__button__demo__icon" />
+      <Icon className="project-card__action-icon" aria-hidden="true" />
       {youtube ? "Demo" : "Open"}
     </a>
   );
@@ -55,22 +45,24 @@ function DemoButton({ demo }) {
 
 function ProjectCard({ project }) {
   return (
-    <div className="projects__container__item">
-      <div className="projects__type">{project.type}</div>
+    <article className="project-card">
+      <div className="project-card__type">{project.type}</div>
       <img
-        className="projects__picture"
+        className="project-card__picture"
         src={project.image}
         alt={project.alt}
         loading="lazy"
         decoding="async"
       />
-      <h3 className="projects__name">{project.title}</h3>
-      <p className="projects__description">{project.description}</p>
+      <h3 className="project-card__name">{project.title}</h3>
+      <p className="project-card__description">{project.description}</p>
 
       {project.highlights?.length > 0 && (
         <>
-          <p className="projects__highlights">Belangrijkste punten</p>
-          <ul className="projects__highlights__list">
+          <p className="project-card__highlights-title">
+            Belangrijkste punten
+          </p>
+          <ul className="project-card__highlights">
             {project.highlights.map((item) => (
               <li key={item}>{item}</li>
             ))}
@@ -79,37 +71,39 @@ function ProjectCard({ project }) {
       )}
 
       {project.tech?.length > 0 && (
-        <div className="projects__tech">
+        <ul className="project-card__tech">
           {project.tech.map((tech) => (
-            <div key={tech} className="projects__tech__item">
+            <li key={tech} className="project-card__tech-item">
               {tech}
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
 
       {project.private ? (
-        <div className="projects__private">
-          <Lock className="projects__private__icon" />
-          <span className="projects__private__text">Dit project is privé</span>
+        <div className="project-card__private">
+          <Lock aria-hidden="true" />
+          <span className="project-card__private-text">
+            Dit project is privé
+          </span>
         </div>
       ) : (
-        <div className="projects__button">
+        <div className="project-card__actions">
           {project.github && (
             <a
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="projects__button__github"
+              className="project-card__action project-card__action--code"
             >
-              <Github className="projects__button__github__icon" />
+              <Github className="project-card__action-icon" aria-hidden="true" />
               Code
             </a>
           )}
           <DemoButton demo={project.demo} />
         </div>
       )}
-    </div>
+    </article>
   );
 }
 

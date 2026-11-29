@@ -1,0 +1,74 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  font-weight: 500;
+  height: 2.5rem;
+  padding: 0 1.5rem;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+
+  &__icon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+
+  &--sm {
+    height: 2.2rem;
+    padding: 0 1.25rem;
+  }
+
+  &--primary {
+    background: var(--gradient-mail);
+    color: var(--color-text-white);
+  }
+
+  &--outline {
+    background: var(--color-github-background);
+    color: var(--color-text-primary);
+    border-color: var(--color-border-button);
+  }
+
+  // Opens the "about me" modal
+  &--accent {
+    background: var(--modal-background);
+    color: var(--modal-content-color);
+    border: 2px solid var(--modal-border);
+  }
+
+  // On top of a colored background (the home page finish block)
+  &--light {
+    background: var(--color-bg-button-light);
+    color: var(--color-text-on-light);
+    border-color: var(--color-border-button);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      transform: scale(1.05);
+      box-shadow: var(--shadow-card);
+    }
+
+    &--primary:hover {
+      background: var(--gradient-mail-hover);
+    }
+
+    &--accent:hover {
+      border-color: var(--modal-border-hover);
+      background: var(--modal-background-hover);
+    }
+  }
+}

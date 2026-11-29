@@ -1,4 +1,12 @@
 /* Global styles */
+
+/* Card geometry, shared by the cards and by the timeline that aligns to them */
+:root {
+  --card-border-width: 2px;
+  --card-header-padding-top: 5px;
+  --card-tag-height: 30px;
+}
+
 html {
   height: 100%;
   -webkit-text-size-adjust: 100%;
@@ -24,6 +32,10 @@ body {
   flex: 1;
   overflow-x: hidden;
   margin-top: 72px;
+}
+
+p {
+  color: var(--color-text-secondary);
 }
 
 h1 {
@@ -148,4 +160,17 @@ body.home footer {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Visually hidden, but available to screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
