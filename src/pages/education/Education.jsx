@@ -3,6 +3,7 @@ import { useState } from "react";
 import { GraduationCap } from "lucide-react";
 
 import PageHeader from "../../components/page-header/PageHeader.jsx";
+import SectionHeading from "../../components/section-heading/SectionHeading.jsx";
 import PdfModal from "../../components/pdf-modal/PdfModal.jsx";
 import StudyCard from "./StudyCard.jsx";
 import diplomaPhoto from "../../assets/diploma-signing.jpg";
@@ -33,16 +34,38 @@ function Education() {
 
       <section className="education__container">
         <div className="education__container__items">
-          {studies.map((study, index) => (
+          {studies.map((study) => (
             <StudyCard
               key={study.id}
-              photoLeft={index % 2 === 0}
               study={study}
               openId={openId}
               onToggle={toggleAccordion}
               onOpenPdf={setPdfUrl}
             />
           ))}
+        </div>
+      </section>
+
+      <section className="education__gallery" aria-labelledby="gallery-title">
+        <SectionHeading
+          eyebrow="Afstuderen"
+          title="Twee afstudeerdagen"
+          id="gallery-title"
+        />
+        <div className="education__photos">
+          {studies
+            .filter((study) => study.photo)
+            .map((study) => (
+              <figure className="education__photo" key={study.id}>
+                <img
+                  src={study.photo.src}
+                  alt={study.photo.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>{study.photo.caption}</figcaption>
+              </figure>
+            ))}
         </div>
       </section>
 

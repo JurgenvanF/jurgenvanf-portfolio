@@ -46,13 +46,7 @@ function AccordionLink({ link, onOpenPdf }) {
   );
 }
 
-export default function StudyCard({
-  study,
-  openId,
-  onToggle,
-  onOpenPdf,
-  photoLeft = false,
-}) {
+export default function StudyCard({ study, openId, onToggle, onOpenPdf }) {
   return (
     <Card>
       <CardHeader
@@ -65,24 +59,12 @@ export default function StudyCard({
       />
 
       <CardBody>
-        <div className={`study-intro ${photoLeft ? "study-intro--reverse" : ""}`}>
+        <div className="study-intro">
           <div className="study-intro__text">
             <p className="card-body__description">{study.description}</p>
             <CardFocus title="Specialisatie">{study.focus}</CardFocus>
-            <CardList icon={Award} title="Prestaties" items={study.list} />
           </div>
-
-          {study.photo && (
-            <figure className="study-intro__figure">
-              <img
-                src={study.photo.src}
-                alt={study.photo.alt}
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption>{study.photo.caption}</figcaption>
-            </figure>
-          )}
+          <CardList icon={Award} title="Prestaties" items={study.list} />
         </div>
         {study.accordionSections?.map((section) => (
           <div key={section.sectionTitle}>
