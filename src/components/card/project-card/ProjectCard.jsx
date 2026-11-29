@@ -1,3 +1,4 @@
+import { useRef, useId } from "react";
 import "./ProjectCard.scss";
 import {
   Github,
@@ -5,7 +6,8 @@ import {
   Youtube,
   MonitorCheck,
   Lock,
-  ChevronDown,
+  Info,
+  X,
 } from "lucide-react";
 
 const SELF_HOST = "jurgenvanfraeijenhove.nl";
@@ -54,9 +56,44 @@ function DemoButton({ demo }) {
   );
 }
 
+function Actions({ project }) {
+  if (project.private) {
+    return (
+      <div className="project-card__private">
+        <Lock size={18} aria-hidden="true" />
+        <span>Dit project is privé</span>
+      </div>
+    );
+  }
+
+  return (
+    <div className="project-card__actions">
+      {project.github && (
+        <a
+          href={project.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="project-card__action project-card__action--code"
+        >
+          <Github className="project-card__action-icon" aria-hidden="true" />
+          Code
+        </a>
+      )}
+      <DemoButton demo={project.demo} />
+    </div>
+  );
+}
+
 function ProjectCard({ project }) {
   const { lead, rest } = splitDescription(project.description);
   const hasDetails = Boolean(rest) || project.highlights?.length > 0;
+  const dialogRef = useRef(null);
+  const titleId = useId();
+
+  // A click on the dark area around the window closes it
+  const closeOnBackdrop = (event) => {
+    if (event.target === dialogRef.current) dialogRef.current.close();
+  };
 
   return (
     <article className="project-card">
@@ -86,51 +123,61 @@ function ProjectCard({ project }) {
         )}
 
         {hasDetails && (
-          <details className="project-card__details">
-            <summary className="project-card__summary">
-              <span className="project-card__summary-open">Meer details</span>
-              <span className="project-card__summary-close">Minder details</span>
-              <ChevronDown size={18} aria-hidden="true" />
-            </summary>
+          <button
+            type="button"
+            className="project-card__more"
+            onClick={() => dialogRef.current.showModal()}
+          >
+            <Info size={16} aria-hidden="true" />
+            Meer details
+          </button>
+        )}
+      </div>
 
-            {rest && <p className="project-card__description">{rest}</p>}
+      <Actions project={project} />
+
+      {hasDetails && (
+        <dialog
+          ref={dialogRef}
+          className="project-dialog"
+          aria-labelledby={titleId}
+          onClick={closeOnBackdrop}
+        >
+          <div className="project-dialog__header">
+            <div>
+              <span className="project-dialog__type">{project.type}</span>
+              <h3 id={titleId} className="project-dialog__title">
+                {project.title}
+              </h3>
+            </div>
+            <button
+              type="button"
+              className="project-dialog__close"
+              onClick={() => dialogRef.current.close()}
+              aria-label="Sluit"
+            >
+              <X size={20} aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="project-dialog__body">
+            <p className="project-dialog__text">{lead}</p>
+            {rest && <p className="project-dialog__text">{rest}</p>}
 
             {project.highlights?.length > 0 && (
               <>
-                <p className="project-card__highlights-title">
-                  Belangrijkste punten
-                </p>
-                <ul className="project-card__highlights">
+                <h4 className="project-dialog__subtitle">Belangrijkste punten</h4>
+                <ul className="project-dialog__highlights">
                   {project.highlights.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
               </>
             )}
-          </details>
-        )}
-      </div>
+          </div>
 
-      {project.private ? (
-        <div className="project-card__private">
-          <Lock size={18} aria-hidden="true" />
-          <span>Dit project is privé</span>
-        </div>
-      ) : (
-        <div className="project-card__actions">
-          {project.github && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="project-card__action project-card__action--code"
-            >
-              <Github className="project-card__action-icon" aria-hidden="true" />
-              Code
-            </a>
-          )}
-          <DemoButton demo={project.demo} />
-        </div>
+          <Actions project={project} />
+        </dialog>
       )}
     </article>
   );

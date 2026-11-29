@@ -92,96 +92,31 @@
     font-weight: 500;
   }
 
-  // The long description and highlights, hidden until asked for
-  &__details {
-    margin-top: auto;
-  }
-
-  &__summary {
-    display: flex;
+  // Opens the dialog with the long description and the highlights
+  &__more {
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 0.55rem 0.6rem 0.55rem 1rem;
+    align-self: flex-start;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding: 0.5rem 1rem;
     border: 1px solid var(--projects-divider);
-    border-radius: 12px;
+    border-radius: 999px;
     background: var(--projects-tech-bg);
     color: var(--projects-text-primary);
+    font: inherit;
     font-size: var(--text-sm);
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
-    list-style: none;
     transition: border-color 0.2s ease;
+
+    svg {
+      color: var(--color-data-projects);
+    }
 
     @media (hover: hover) {
       &:hover {
         border-color: var(--color-data-projects);
-      }
-    }
-
-    &::-webkit-details-marker {
-      display: none;
-    }
-
-    // The chevron sits in a tinted circle
-    svg {
-      box-sizing: content-box;
-      width: 18px;
-      height: 18px;
-      padding: 5px;
-      border-radius: 50%;
-      background: color-mix(in srgb, var(--color-data-projects) 16%, transparent);
-      color: var(--color-data-projects);
-      transition: transform 0.2s ease;
-    }
-  }
-
-  &__summary-close {
-    display: none;
-  }
-
-  &__details[open] &__summary-open {
-    display: none;
-  }
-
-  &__details[open] &__summary-close {
-    display: inline;
-  }
-
-  &__details[open] &__summary {
-    border-color: var(--color-data-projects);
-  }
-
-  &__details[open] &__summary svg {
-    transform: rotate(180deg);
-  }
-
-  &__description {
-    margin: 1rem 0 0;
-    color: var(--projects-text-secondary);
-    font-size: var(--text-sm);
-  }
-
-  &__highlights-title {
-    margin: 1.25rem 0 0.5rem;
-    color: var(--projects-text-primary);
-    font-size: var(--text-sm);
-    font-weight: 700;
-  }
-
-  &__highlights {
-    margin: 0;
-    padding-left: 1.25rem;
-
-    li {
-      margin-bottom: 0.4rem;
-      padding-left: 0.25rem;
-      color: var(--projects-text-secondary);
-      font-size: var(--text-sm);
-
-      &::marker {
-        content: "✓  ";
-        color: var(--color-bullet--profession);
-        font-weight: 700;
       }
     }
   }
@@ -255,4 +190,104 @@
     width: 18px;
     height: 18px;
   }
+}
+
+// The window with the long description
+.project-dialog {
+  width: min(92vw, 640px);
+  max-height: 85vh;
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--projects-border-card);
+  border-radius: 24px;
+  background: var(--projects-bg-card);
+  color: var(--projects-text-primary);
+  text-align: left;
+  box-shadow: var(--shadow-card);
+
+  &[open] {
+    animation: fadeIn 0.2s ease;
+  }
+
+  &::backdrop {
+    background: var(--color-bg-overlay);
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 1.5rem 1.5rem 0;
+  }
+
+  &__type {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: var(--projects-type-bg);
+    font-size: var(--text-xs);
+    font-weight: 600;
+  }
+
+  &__title {
+    margin: 0.6rem 0 0;
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  &__close {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: var(--projects-tech-bg);
+    color: var(--projects-text-primary);
+    cursor: pointer;
+  }
+
+  &__body {
+    padding: 1rem 1.5rem 0;
+  }
+
+  &__text {
+    margin: 0 0 0.9rem;
+    color: var(--projects-text-secondary);
+    font-size: var(--text-base);
+    line-height: 1.65;
+  }
+
+  &__subtitle {
+    margin: 1.25rem 0 0.6rem;
+    font-size: var(--text-base);
+    font-weight: 700;
+  }
+
+  &__highlights {
+    margin: 0;
+    padding-left: 1.25rem;
+
+    li {
+      margin-bottom: 0.5rem;
+      padding-left: 0.25rem;
+      color: var(--projects-text-secondary);
+      line-height: 1.55;
+
+      &::marker {
+        content: "✓  ";
+        color: var(--color-bullet--profession);
+        font-weight: 700;
+      }
+    }
+  }
+}
+
+// The page behind an open window does not scroll
+body:has(dialog[open]) {
+  overflow: hidden;
 }
