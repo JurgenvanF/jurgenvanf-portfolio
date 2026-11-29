@@ -108,6 +108,9 @@ $picture-size: 250px;
     object-fit: cover;
     border-radius: 9999px;
     box-shadow: var(--shadow-card);
+    // Promote to its own layer up front, so the first hover does not have to
+    // create it in the middle of the wiggle animation
+    will-change: transform;
   }
 
   // Only needed on devices where the photo cannot be hovered/clicked comfortably

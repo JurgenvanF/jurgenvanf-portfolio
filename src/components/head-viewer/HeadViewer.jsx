@@ -1,4 +1,4 @@
-import { useState, useCallback, lazy, Suspense } from "react";
+import { useState, useCallback, useEffect, lazy, Suspense } from "react";
 import ErrorBoundary from "../error-boundary/ErrorBoundary";
 import profile from "../../assets/profilepicture4.jpeg";
 import "./HeadViewer.scss";
@@ -12,12 +12,21 @@ function getToggleLabel({ failed, loading, show3d }) {
   return show3d ? "Maak me 2D" : "Maak me 3D";
 }
 
+// Warming up on idle costs about 2.5 MB, so only do it on a fast connection
+// and when the visitor has not asked to save data.
+function canWarmUpOnIdle() {
+  const connection = navigator.connection;
+  return Boolean(
+    connection && !connection.saveData && connection.effectiveType === "4g",
+  );
+}
+
 export default function HeadViewer() {
   // The user wants to see the 3D model
   const [want3d, setWant3d] = useState(false);
-  // The scene is mounted (and stays mounted once requested)
+  // The scene is mounted, invisible at first so it can load and compile
   const [requested, setRequested] = useState(false);
-  // The model is loaded and in the scene
+  // The model is loaded, compiled and rendered: safe to fade in
   const [ready, setReady] = useState(false);
   // Loading the scene failed (chunk, model or WebGL)
   const [failed, setFailed] = useState(false);
@@ -30,13 +39,27 @@ export default function HeadViewer() {
     setReady(false);
   }, []);
 
+  // Start loading before the click, so the click itself has little to do
+  const warmUp = useCallback(() => setRequested(true), []);
+
+  useEffect(() => {
+    if (!canWarmUpOnIdle()) return undefined;
+
+    const schedule =
+      window.requestIdleCallback ?? ((callback) => setTimeout(callback, 2000));
+    const cancel = window.cancelIdleCallback ?? clearTimeout;
+    const id = schedule(warmUp, { timeout: 4000 });
+
+    return () => cancel(id);
+  }, [warmUp]);
+
   // Keep showing the photo until the model is actually ready
   const show3d = want3d && ready;
   const loading = want3d && !ready && !failed;
 
   const toggle = () => {
     if (failed) return;
-    if (!want3d) setRequested(true);
+    setRequested(true);
     setWant3d((value) => !value);
   };
 
@@ -48,7 +71,11 @@ export default function HeadViewer() {
   };
 
   return (
-    <div className="head-viewer">
+    <div
+      className="head-viewer"
+      onPointerEnter={warmUp}
+      onFocus={warmUp}
+    >
       <div
         className={`head-viewer__stage ${show3d ? "head-viewer__stage--3d" : ""}`}
         onClick={toggle}
@@ -81,6 +108,8 @@ export default function HeadViewer() {
             className="head-viewer__picture"
             src={profile}
             alt="Portret van Jurgen van Fraeijenhove"
+            width="600"
+            height="600"
             fetchPriority="high"
             decoding="async"
           />

@@ -28,7 +28,7 @@ const IDLE_EXTRA_DELAY = 3000;
 const damp = (current, target, rate, dt) =>
   MathUtils.lerp(current, target, 1 - Math.exp(-rate * dt));
 
-export default function HeadModel({ url, onReady }) {
+export default function HeadModel({ url }) {
   const modelRef = useRef();
   const { scene, animations } = useGLTF(url);
   const gl = useThree((state) => state.gl);
@@ -44,11 +44,6 @@ export default function HeadModel({ url, onReady }) {
   const eyeTarget = useRef({ x: 1.5, z: 0 });
   const eyeFollowStrength = useRef(0);
   const headFollowStrength = useRef(0);
-
-  // Tell the parent the model is in the scene
-  useEffect(() => {
-    onReady?.();
-  }, [onReady]);
 
   // Find the bones we animate by hand
   useEffect(() => {
