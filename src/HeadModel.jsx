@@ -3,6 +3,18 @@ import { useGLTF, useAnimations } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
+// -----------------------
+// SETTINGS
+// -----------------------
+const FOLLOW_RADIUS = 2.0; // eyes always follow within this radius
+const HEAD_START_DISTANCE = 0.1; // head moves only if farther than this
+const HEAD_RADIUS_Y_OFFSET = 0.2; // vertical offset for head follow radius
+const VERTICAL_OFFSET = -0.2; // eyes look slightly down at center
+const CROSS_EYE_AMOUNT = 0.08; // subtle cross-eyed neutral
+const EYE_LERP_SPEED = 0.1;
+const HEAD_LERP_SPEED = 0.05;
+const MOUSE_RETURN_LERP = 0.05; // how fast target moves back when leaving canvas
+
 export default function HeadModel({ url }) {
   const modelRef = useRef();
   const { scene, animations } = useGLTF(url);
@@ -12,18 +24,6 @@ export default function HeadModel({ url }) {
   const neckRef = useRef();
   const eyeLRef = useRef();
   const eyeRRef = useRef();
-
-  // -----------------------
-  // SETTINGS
-  // -----------------------
-  const FOLLOW_RADIUS = 2.0; // eyes always follow within this radius
-  const HEAD_START_DISTANCE = 0.1; // head moves only if farther than this
-  const HEAD_RADIUS_Y_OFFSET = 0.2; // vertical offset for head follow radius
-  const VERTICAL_OFFSET = -0.2; // eyes look slightly down at center
-  const CROSS_EYE_AMOUNT = 0.08; // subtle cross-eyed neutral
-  const EYE_LERP_SPEED = 0.1;
-  const HEAD_LERP_SPEED = 0.05;
-  const MOUSE_RETURN_LERP = 0.05; // how fast target moves back when leaving canvas
 
   // Track actual mouse position
   const targetMouse = useRef({ x: 0, y: 0 });

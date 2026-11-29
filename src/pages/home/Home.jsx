@@ -1,8 +1,6 @@
-import { useState, useEffect, Suspense, useTransition } from "react";
+import { useState, lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import "./Home.css";
-import { Canvas } from "@react-three/fiber";
-import HeadModel from "../../HeadModel";
 import profile from "../../assets/profilepicture4.jpeg";
 import {
   GraduationCap,
@@ -16,27 +14,51 @@ import {
   User,
 } from "lucide-react";
 import ProfileModal from "../../components/profile-modal/ProfileModal";
+import usePageTitle from "../../hooks/usePageTitle";
+import {
+  MAIL_LINK,
+  GITHUB_URL,
+  LINKEDIN_URL,
+  OPEN_TO_WORK,
+} from "../../data/contact";
+
+// three.js is large, so only load the 3D scene when it is needed
+const HeadScene = lazy(() => import("../../HeadScene"));
+
+const SKILLS = [
+  { key: "html", label: "HTML" },
+  { key: "css", label: "CSS / SCSS" },
+  { key: "js", label: "JavaScript / TypeScript" },
+  { key: "react", label: "React" },
+  { key: "angular", label: "Angular" },
+  { key: "laravel", label: "PHP / Laravel" },
+  { key: "sql", label: "SQL" },
+  { key: "git", label: "Git" },
+  { key: "ux", label: "UI/UX Design" },
+];
+
+const STATS = [
+  { key: "years", icon: "⏰", value: "5+", label: "Jaren codeer ervaring" },
+  { key: "projects", icon: "🚀", value: "10+", label: "Voltooide projecten" },
+  { key: "snacks", icon: "🍔", value: "∞", label: "Snacks" },
+  { key: "lines", icon: "💻", value: "Te veel", label: "Regels code" },
+];
 
 function Home() {
   const [showCanvas, setShowCanvas] = useState(false);
   const [hasCanvasLoaded, setHasCanvasLoaded] = useState(false);
-  const [, startTransition] = useTransition();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const toggleCanvas = () => {
-    startTransition(() => {
-      if (!showCanvas && !hasCanvasLoaded) setHasCanvasLoaded(true);
-      setShowCanvas(!showCanvas);
-    });
+    if (!showCanvas) setHasCanvasLoaded(true);
+    setShowCanvas(!showCanvas);
   };
 
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
 
-  useEffect(() => {
-    document.title = "Portfolio | Home";
-  }, []);
+  usePageTitle("Home");
 
   return (
     <>
@@ -44,24 +66,21 @@ function Home() {
         className={`head-fade ${showCanvas ? "model-active" : ""}`}
         onClick={toggleCanvas}
       >
-        {(showCanvas || hasCanvasLoaded) && (
+        {hasCanvasLoaded && (
           <Suspense fallback={null}>
-            <Canvas
-              className={`model ${showCanvas ? "visible" : ""}`}
-              camera={{ position: [0, 0, 3] }}
-            >
-              <ambientLight intensity={2} />
-              <pointLight position={[100, 100, 100]} />
-              <Suspense fallback={null}>
-                <HeadModel url="/HeadModel.glb" />
-              </Suspense>
-            </Canvas>
+            <HeadScene visible={showCanvas} />
           </Suspense>
         )}
         <div className="model-cover"></div>
 
         <div className={`title__pictureFloat ${!showCanvas ? "visible" : ""}`}>
-          <img className="title__picture" src={profile} alt="Profile" />
+          <img
+            className="title__picture"
+            src={profile}
+            alt="Portret van Jurgen van Fraeijenhove"
+            fetchPriority="high"
+            decoding="async"
+          />
         </div>
       </div>
 
@@ -82,7 +101,7 @@ function Home() {
 
       <div className="title__buttons">
         <a
-          href="mailto:jurgenvanf@gmail.com?subject=Laten%20we%20samenwerken"
+          href={MAIL_LINK}
           className="title__buttons__mail"
         >
           <Mail className="title__buttons__mail__icon" />
@@ -95,7 +114,7 @@ function Home() {
         </button>
 
         <a
-          href="https://github.com/JurgenvanF"
+          href={GITHUB_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="title__buttons__github"
@@ -115,9 +134,11 @@ function Home() {
           </p>
         </Link>
 
-        <Link to="/beroep" className="pageRouting__profession">
-          {/* <Link to="/beroep" className="pageRouting__profession open-position"> */}
-          {/* <span className="open-position-icon">🔍</span> */}
+        <Link
+          to="/beroep"
+          className={`pageRouting__profession${OPEN_TO_WORK ? " open-position" : ""}`}
+        >
+          {OPEN_TO_WORK && <span className="open-position-icon">🔍</span>}
           <Briefcase className="pageRouting__profession__icon" />
           <h2 className="pageRouting__profession__title">Beroep 💼</h2>
           <p className="pageRouting__profession__text">
@@ -141,74 +162,38 @@ function Home() {
       <p>Technologieën waar ik mee gewerkt heb</p>
 
       <div className="skills__container">
-        <div className="skills__container__item">
-          <span className="skills__container__text html">HTML</span>
-        </div>
-        <div className="skills__container__item">
-          <span className="skills__container__text css">CSS / SCSS</span>
-        </div>
-        <div className="skills__container__item">
-          <span className="skills__container__text js">
-            JavaScript / TypeScript
-          </span>
-        </div>
-        <div className="skills__container__item">
-          <span className="skills__container__text react">React</span>
-        </div>
-        <div className="skills__container__item">
-          <span className="skills__container__text angular">Angular</span>
-        </div>
-        <div className="skills__container__item">
-          <span className="skills__container__text laravel">PHP / Laravel</span>
-        </div>
-        <div className="skills__container__item">
-          <span className="skills__container__text sql">SQL</span>
-        </div>
-        <div className="skills__container__item">
-          <span className="skills__container__text git">Git</span>
-        </div>
-        <div className="skills__container__item">
-          <span className="skills__container__text ux">UI/UX Design</span>
-        </div>
+        {SKILLS.map((skill) => (
+          <div className="skills__container__item" key={skill.key}>
+            <span className={`skills__container__text ${skill.key}`}>
+              {skill.label}
+            </span>
+          </div>
+        ))}
       </div>
 
       <div className="data__container">
-        <div className="data__container__item">
-          <span className="data__container__icon">⏰</span>
-          <br />
-          <span className="data__container__text years">5+</span>
-          <p className="data__container__subtext">Jaren codeer ervaring</p>
-        </div>
-        <div className="data__container__item">
-          <span className="data__container__icon">🚀</span>
-          <br />
-          <span className="data__container__text projects">10+</span>
-          <p className="data__container__subtext">Voltooide projecten</p>
-        </div>
-        <div className="data__container__item">
-          <span className="data__container__icon">🍔</span>
-          <br />
-          <span className="data__container__text snacks">∞</span>
-          <p className="data__container__subtext">Snacks</p>
-        </div>
-        <div className="data__container__item">
-          <span className="data__container__icon">💻</span>
-          <br />
-          <span className="data__container__text lines">Te veel</span>
-          <p className="data__container__subtext">Regels code</p>
-        </div>
+        {STATS.map((stat) => (
+          <div className="data__container__item" key={stat.key}>
+            <span className="data__container__icon">{stat.icon}</span>
+            <br />
+            <span className={`data__container__text ${stat.key}`}>
+              {stat.value}
+            </span>
+            <p className="data__container__subtext">{stat.label}</p>
+          </div>
+        ))}
       </div>
 
       <div className="finish">
         <Heart className="finish__icon" />
-        <h1 className="finish__text">Ik vind het leuk dat je er bent!</h1>
+        <h2 className="finish__text">Ik vind het leuk dat je er bent!</h2>
         <p className="finish__subtext">
           Heb je een interessant project in gedachten? Of wil je simpelweg
           contact met mij opnemen? Ik sta altijd open voor een praatje!!
         </p>
         <div className="finish__socialbuttons">
           <a
-            href="mailto:jurgenvanf@gmail.com?subject=Laten%20we%20samenwerken"
+            href={MAIL_LINK}
             className="finish__buttons mail"
           >
             <Mail className="finish__buttons__icon mail" />
@@ -216,7 +201,7 @@ function Home() {
           </a>
 
           <a
-            href="https://www.linkedin.com/in/jurgen-van-fraeijenhove-480329164/"
+            href={LINKEDIN_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="finish__buttons linkedin"
@@ -226,7 +211,7 @@ function Home() {
           </a>
 
           <a
-            href="https://github.com/JurgenvanF"
+            href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="finish__buttons github"
