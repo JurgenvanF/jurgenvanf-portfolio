@@ -116,7 +116,7 @@ function ProfileModal({ isModalOpen, closeModal }) {
               loading="lazy"
               decoding="async"
             />
-            <figcaption>Madrid, tijdens mijn Minor</figcaption>
+            <figcaption>Madrid</figcaption>
           </figure>
           <p>
             Buiten design heb ik een grote fascinatie voor de ruimte. Als kind
