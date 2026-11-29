@@ -26,28 +26,10 @@ $mobile: 1100px;
     flex-shrink: 0;
     font-size: large;
     text-decoration: none;
-
-    @media (hover: hover) and (min-width: #{$mobile + 1px}) {
-      &:hover .navbar__logo {
-        transform: rotate(10deg);
-      }
-    }
   }
 
   &__logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 45px;
-    height: 45px;
-    border-radius: 30%;
-    background: var(--logo-background);
-    color: var(--logo-color);
-    font-size: 24px;
-    font-weight: 800;
-    transition:
-      transform 0.3s ease,
-      background 0.3s ease;
+    flex-shrink: 0;
   }
 
   &__brand-name {

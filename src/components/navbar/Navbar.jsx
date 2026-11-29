@@ -10,6 +10,7 @@ import {
   Sun,
   Moon,
 } from "lucide-react";
+import Logo from "../logo/Logo";
 import useScrollLock from "../../hooks/useScrollLock";
 import useDarkMode from "../../hooks/useDarkMode";
 import "./Navbar.scss";
@@ -47,7 +48,7 @@ export default function Navbar() {
   return (
     <nav className="navbar" aria-label="Hoofdnavigatie">
       <NavLink to="/" className="navbar__brand">
-        <div className="navbar__logo">JF</div>
+        <Logo className="navbar__logo" />
         <p className="navbar__brand-name">Portfolio</p>
       </NavLink>
 
