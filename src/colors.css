@@ -94,37 +94,37 @@
 /* ---- Section accents (shared by navigation, home and pages) ---- */
 :root {
   --gradient-education: #1d4ed8;
-  --gradient-profession: #7e22ce;
+  --gradient-profession: #15803d;
   --gradient-projects: #c2410c;
   --title-home: #111827;
   --footer-home: #1e1b4b;
   --gradient-card-education: #eef3ff;
-  --gradient-card-profession: #f5edfd;
+  --gradient-card-profession: #ecf8ef;
   --gradient-card-projects: #fff3e8;
   --border-color-education-hover: #1d4ed8;
-  --border-color-profession-hover: #7e22ce;
+  --border-color-profession-hover: #15803d;
   --border-color-projects-hover: #c2410c;
   --title-education: #1d4ed8;
   --footer-education: #1e3a8a;
-  --title-profession: #7e22ce;
-  --footer-profession: #581c87;
+  --title-profession: #15803d;
+  --footer-profession: #14532d;
   --title-projects: #c2410c;
   --footer-projects: #9a3412;
 }
 
 .dark {
   --gradient-education: #1d4ed8;
-  --gradient-profession: #7e22ce;
+  --gradient-profession: #15803d;
   --gradient-projects: #c2410c;
   --title-home: #f9fafb;
   --title-education: #93b4ff;
-  --title-profession: #d8b4fe;
+  --title-profession: #86efac;
   --title-projects: #fdba74;
   --gradient-card-education: #16203b;
-  --gradient-card-profession: #231a35;
+  --gradient-card-profession: #12261b;
   --gradient-card-projects: #2a2019;
   --border-color-education-hover: #60a5fa;
-  --border-color-profession-hover: #c084fc;
+  --border-color-profession-hover: #4ade80;
   --border-color-projects-hover: #fb923c;
 }
 
@@ -149,31 +149,31 @@
 
 /* ---- Profession and timeline ---- */
 :root {
-  --color-bg-header--profession: #f5edfd;
-  --color-bg-level--profession: #7e22ce;
-  --color-bullet--profession: #9333ea;
-  --color-focus-border--profession: #9333ea;
+  --color-bg-header--profession: #ecf8ef;
+  --color-bg-level--profession: #15803d;
+  --color-bullet--profession: #15803d;
+  --color-focus-border--profession: #16a34a;
   --timeline-line: #d6d3cc;
   --timeline-circle: #64748b;
-  --timeline-circle-active: #7e22ce;
-  --timeline-ring: #c084fc;
-  --profession-modal-border: #e4cdfa;
-  --profession-modal-border-hover: #c084fc;
-  --profession-modal-background-hover: #f5edfd;
+  --timeline-circle-active: #16a34a;
+  --timeline-ring: #4ade80;
+  --profession-modal-border: #bbf7d0;
+  --profession-modal-border-hover: #86efac;
+  --profession-modal-background-hover: #ecf8ef;
 }
 
 .dark {
-  --color-bg-header--profession: #231a35;
-  --color-bg-level--profession: #7e22ce;
-  --color-bullet--profession: #c084fc;
-  --color-focus-border--profession: #c084fc;
+  --color-bg-header--profession: #12261b;
+  --color-bg-level--profession: #15803d;
+  --color-bullet--profession: #4ade80;
+  --color-focus-border--profession: #4ade80;
   --timeline-line: #2c3550;
   --timeline-circle: #718096;
-  --timeline-circle-active: #a855f7;
-  --timeline-ring: #c084fc;
-  --profession-modal-border: #581c87;
-  --profession-modal-border-hover: #c084fc;
-  --profession-modal-background-hover: #2a2040;
+  --timeline-circle-active: #22c55e;
+  --timeline-ring: #4ade80;
+  --profession-modal-border: #166534;
+  --profession-modal-border-hover: #4ade80;
+  --profession-modal-background-hover: #16301f;
 }
 
 /* ---- Projects ---- */
