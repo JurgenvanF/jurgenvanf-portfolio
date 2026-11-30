@@ -123,13 +123,40 @@ $stack: 960px; // below this width the hero becomes a single column
     grid-template-columns: 1fr;
     padding-top: 1.5rem;
 
+    // The dots of the wide layout move along with the photo
     &::before {
       display: none;
     }
 
     &__visual {
+      position: relative;
       order: -1;
       justify-content: flex-start;
+      // As wide as the photo (see HeroPhoto), so the dots stay close to it
+      // at every screen width
+      width: min(100%, 300px);
+
+      @media (max-width: 600px) {
+        width: min(100%, 230px);
+      }
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: -1rem;
+        right: -45%;
+        bottom: -0.5rem;
+        z-index: -1;
+        width: 150%;
+        background-image: radial-gradient(
+          circle,
+          color-mix(in srgb, var(--color-brand) 32%, transparent) 1.5px,
+          transparent 1.5px
+        );
+        background-size: 20px 20px;
+        mask-image: radial-gradient(closest-side, #000 35%, transparent);
+        pointer-events: none;
+      }
     }
   }
 }
