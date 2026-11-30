@@ -1,6 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const STORAGE_KEY = "darkMode";
+
+// How long the fade between light and dark lasts, in ms (see index.css)
+const FADE_MS = 600;
 
 function readSavedChoice() {
   try {
@@ -18,9 +21,27 @@ export default function useDarkMode() {
     () => readSavedChoice() ?? window.matchMedia("(prefers-color-scheme: dark)").matches,
   );
 
+  const isFirstRun = useRef(true);
+  const fadeTimer = useRef(null);
+
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", darkMode);
+    const root = document.documentElement;
+
+    // Switching themes fades every color; the first render must not animate
+    if (!isFirstRun.current) {
+      root.classList.add("theme-fading");
+      clearTimeout(fadeTimer.current);
+      fadeTimer.current = setTimeout(
+        () => root.classList.remove("theme-fading"),
+        FADE_MS,
+      );
+    }
+    isFirstRun.current = false;
+
+    root.classList.toggle("dark", darkMode);
   }, [darkMode]);
+
+  useEffect(() => () => clearTimeout(fadeTimer.current), []);
 
   // Follow the system while the visitor has not chosen
   useEffect(() => {

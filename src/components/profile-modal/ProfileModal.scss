@@ -187,13 +187,19 @@
   @media (max-width: 760px) {
     display: block;
     overflow-y: auto;
+    // The same purple as the panel at the top, so no light line shows at the
+    // rounded top edge; the text area below sets its own background
+    background: var(--color-finish-background);
 
     // The close button stays in view while the window scrolls: it sticks to the
-    // top and overlaps the panel below it through its negative bottom margin
+    // top and overlaps the panel below it through its negative bottom margin.
+    // The offsets of the desktop version are reset, so it starts in its place.
     &__close {
       position: sticky;
       top: 12px;
-      margin: 12px 12px -50px auto;
+      right: auto;
+      left: auto;
+      margin: 12px 14px -50px auto;
     }
 
     // The aside dissolves, so its parts become direct children of the window
@@ -239,6 +245,7 @@
       max-height: none;
       overflow: visible;
       padding: 1.75rem 1.5rem;
+      background: var(--modal-background);
     }
   }
 }

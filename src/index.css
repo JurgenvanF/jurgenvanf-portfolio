@@ -175,6 +175,25 @@ h1 {
   outline-offset: 2px;
 }
 
+/* While the theme switches (see useDarkMode), every color fades from light to
+   dark instead of jumping. The class is only there for a moment. */
+.theme-fading,
+.theme-fading *,
+.theme-fading *::before,
+.theme-fading *::after {
+  transition:
+    color 0.45s ease,
+    background-color 0.45s ease,
+    border-color 0.45s ease,
+    outline-color 0.45s ease,
+    fill 0.45s ease,
+    stroke 0.45s ease,
+    box-shadow 0.45s ease,
+    text-decoration-color 0.45s ease,
+    filter 0.45s ease,
+    opacity 0.45s ease !important;
+}
+
 /* Respect users who prefer less motion */
 @media (prefers-reduced-motion: reduce) {
   *,
