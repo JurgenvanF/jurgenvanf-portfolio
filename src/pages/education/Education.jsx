@@ -14,7 +14,7 @@ function Education() {
 
   // Only one accordion item is open at a time, across all studies
   const [openId, setOpenId] = useState(null);
-  const [pdfUrl, setPdfUrl] = useState(null);
+  const [pdf, setPdf] = useState(null);
 
   const toggleAccordion = (id) => setOpenId((current) => (current === id ? null : id));
 
@@ -40,16 +40,17 @@ function Education() {
               study={study}
               openId={openId}
               onToggle={toggleAccordion}
-              onOpenPdf={setPdfUrl}
+              onOpenPdf={setPdf}
             />
           ))}
         </div>
       </section>
 
       <PdfModal
-        isOpen={pdfUrl !== null}
-        onClose={() => setPdfUrl(null)}
-        pdfUrl={pdfUrl ?? ""}
+        isOpen={pdf !== null}
+        onClose={() => setPdf(null)}
+        pdfUrl={pdf?.url ?? ""}
+        title={pdf?.title}
       />
     </div>
   );

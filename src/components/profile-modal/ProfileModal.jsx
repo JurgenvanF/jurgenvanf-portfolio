@@ -59,16 +59,19 @@ function ProfileModal({ isModalOpen, closeModal }) {
         </button>
 
         <aside className="profile-modal__aside">
-          <img
-            className="profile-modal__picture"
-            src={profile2}
-            alt="Portret van Jurgen van Fraeijenhove"
-            decoding="async"
-          />
-          <h2 id="profile-modal-title" className="profile-modal__title">
-            Jurgen van Fraeijenhove
-          </h2>
-          <p className="profile-modal__role">Product Owner</p>
+          {/* Photo, name and role: stays in view while a small screen scrolls */}
+          <div className="profile-modal__identity">
+            <img
+              className="profile-modal__picture"
+              src={profile2}
+              alt="Portret van Jurgen van Fraeijenhove"
+              decoding="async"
+            />
+            <h2 id="profile-modal-title" className="profile-modal__title">
+              Jurgen van Fraeijenhove
+            </h2>
+            <p className="profile-modal__role">Product Owner</p>
+          </div>
 
           <ul className="profile-modal__info">
             <li>

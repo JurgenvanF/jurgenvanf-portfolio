@@ -24,13 +24,13 @@ function ListItemText({ text }) {
   );
 }
 
-function AccordionLink({ link, onOpenPdf }) {
+function AccordionLink({ link, title, onOpenPdf }) {
   if (link.startsWith("http")) {
     return (
       <button
         type="button"
         className="accordion__link"
-        onClick={() => onOpenPdf(link)}
+        onClick={() => onOpenPdf({ url: link, title })}
       >
         <FileText size={16} aria-hidden="true" />
         Bekijk de volledige scriptie
@@ -115,7 +115,11 @@ export default function StudyCard({ study, openId, onToggle, onOpenPdf }) {
                   )}
 
                   {item.link && (
-                    <AccordionLink link={item.link} onOpenPdf={onOpenPdf} />
+                    <AccordionLink
+                      link={item.link}
+                      title={item.linkTitle}
+                      onOpenPdf={onOpenPdf}
+                    />
                   )}
                 </Accordion>
               );

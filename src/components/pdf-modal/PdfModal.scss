@@ -1,45 +1,142 @@
+// A document viewer: a slim bar with the title, a link to open the file in its
+// own tab and a close button, above the document itself
 .pdf-modal {
   position: fixed;
   inset: 0;
+  z-index: 2200;
   display: flex;
-  justify-content: center;
   align-items: center;
-  z-index: 1000;
+  justify-content: center;
+  padding: 24px;
 
   &__overlay {
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: var(--color-bg-overlay, rgba(0, 0, 0, 0.55));
+    animation: fadeIn 0.2s ease;
   }
 
   &__content {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 90%;
-    max-width: 1000px;
-    height: 90%;
-    background: #fff;
-    border-radius: 8px;
-    overflow: hidden;
+    position: relative;
     display: flex;
     flex-direction: column;
+    width: min(100%, 1000px);
+    height: min(100%, 900px);
+    overflow: hidden;
+    border: 1px solid var(--color-border-card);
+    border-radius: 20px;
+    background: var(--color-card-bg);
+    box-shadow: var(--shadow-card);
+    animation: modalPopIn 0.25s ease;
+  }
+
+  &__bar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px 12px 20px;
+    border-bottom: 1px solid var(--color-border-card);
+    color: var(--color-text-primary);
+
+    svg {
+      flex-shrink: 0;
+      color: var(--color-brand);
+    }
+  }
+
+  &__title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--text-base);
+    font-weight: 700;
+  }
+
+  &__open {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid var(--color-border-card);
+    border-radius: 999px;
+    color: var(--color-text-primary);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    svg {
+      color: currentColor;
+    }
+
+    &:hover {
+      border-color: var(--color-brand);
+      color: var(--color-brand);
+    }
   }
 
   &__close {
-    color: #000;
-    align-self: flex-end;
-    margin: 8px;
-    background: none;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 38px;
+    height: 38px;
     border: none;
+    border-radius: 50%;
+    background: var(--color-bg-band);
+    color: var(--color-text-primary);
     cursor: pointer;
+
+    svg {
+      color: currentColor;
+    }
   }
 
   &__iframe {
     flex: 1;
-    border: none;
     width: 100%;
-    height: 100%;
+    min-height: 0;
+    border: none;
+    background: #fff;
+  }
+
+  // Phones: almost the full screen, and only an icon for "open in new tab"
+  @media (max-width: 600px) {
+    padding: 10px;
+
+    &__content {
+      height: 100%;
+      border-radius: 16px;
+    }
+
+    &__bar {
+      gap: 10px;
+      padding: 10px 10px 10px 14px;
+    }
+
+    &__title {
+      display: -webkit-box;
+      font-size: var(--text-sm);
+      line-height: 1.3;
+      white-space: normal;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+
+    &__open span {
+      display: none;
+    }
+
+    &__open {
+      padding: 0;
+      width: 38px;
+      height: 38px;
+      justify-content: center;
+    }
   }
 }

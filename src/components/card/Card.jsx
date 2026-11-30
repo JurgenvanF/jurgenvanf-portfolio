@@ -5,6 +5,21 @@ import "./Card.scss";
 // function that switches off the card that is lit right now
 let switchOffLitCard = null;
 
+// A touch outside every card switches the lit card off again. One listener for
+// the whole page is enough.
+if (typeof document !== "undefined") {
+  document.addEventListener(
+    "touchstart",
+    (event) => {
+      if (switchOffLitCard && !event.target.closest?.(".card__wrapper")) {
+        switchOffLitCard();
+        switchOffLitCard = null;
+      }
+    },
+    { passive: true },
+  );
+}
+
 const Card = ({ children }) => {
   // On a touch screen there is no hover: a card lights up when a finger lands
   // on it (also if the finger then scrolls) and stays lit until another card

@@ -74,7 +74,7 @@ const STATS = [
     key: "clients",
     value: clientCount,
     label: "Opdrachtgevers waarvoor ik heb gebouwd",
-    color: "var(--color-data-projects)",
+    color: "var(--color-data-clients)",
   },
   {
     key: "months",

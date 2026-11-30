@@ -214,12 +214,42 @@
     background: var(--color-bg-overlay);
   }
 
+  // The header, with the close button, stays at the top while the text scrolls
   &__header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 16px;
-    padding: 1.5rem 1.5rem 0;
+    padding: 1.5rem 1.5rem 0.75rem;
+    overflow: hidden;
+    background: var(--projects-bg-card);
+
+    // Above the watermark
+    > :not(.project-dialog__watermark) {
+      position: relative;
+      z-index: 1;
+    }
+  }
+
+  // The project logo as a faint, grey watermark behind the title
+  &__watermark {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: auto;
+    max-width: 60%;
+    height: 150%;
+    object-fit: contain;
+    object-position: right center;
+    transform: translateY(-50%);
+    opacity: 0.12;
+    filter: grayscale(1);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    user-select: none;
   }
 
   &__type {
@@ -285,6 +315,12 @@
       }
     }
   }
+}
+
+.dark .project-dialog__watermark {
+  opacity: 0.07;
+  filter: grayscale(1) invert(1);
+  mix-blend-mode: screen;
 }
 
 // The page behind an open window does not scroll

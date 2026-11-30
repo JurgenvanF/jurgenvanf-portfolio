@@ -44,6 +44,7 @@ const studies = [
               "Exploratieve vraag: Wanneer kleur en vorm met elkaar in conflict waren, had kleur een duidelijk sterkere invloed op ervaren duidelijkheid dan vorm.",
             ],
             link: "https://drive.google.com/file/d/1F6wOfVD4yq90sjVhUr1LKp0i213hlp53/preview",
+            linkTitle: "Masterscriptie: Visual Congruence in Interface Design",
           },
         ],
       },

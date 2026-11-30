@@ -8,10 +8,21 @@ import logoSKC from "../../assets/projects/SKC/logo.jpg";
 import logoYourSurprise from "../../assets/projects/yoursurprise/logo.jpg";
 import logoVinylVault from "../../assets/projects/vinylvault/logo.jpg";
 
+import markIsoaAdvies from "../../assets/projects/isoaadvies/mark.png";
+import markEmergis from "../../assets/projects/emergis/mark.png";
+import markGardenConnect from "../../assets/projects/gardenconnect/mark.png";
+import markNedbase from "../../assets/orgs/nedbase.svg";
+import markKledingbank from "../../assets/projects/kledingbank/mark.png";
+import markPortfolio from "../../assets/projects/portfolio/mark.png";
+import markSKC from "../../assets/projects/SKC/mark.png";
+import markYourSurprise from "../../assets/orgs/yoursurprise-mark.svg";
+import markVinylVault from "../../assets/projects/vinylvault/mark.png";
+
 const projects = [
   {
     type: "Website",
     image: logoVinylVault,
+    mark: markVinylVault,
     alt: "Vinyl Vault",
     title: "Vinyl Vault",
 
@@ -46,6 +57,7 @@ const projects = [
   {
     type: "Website",
     image: logoPortfolio,
+    mark: markPortfolio,
     alt: "Portfolio Website",
     title: "Portfolio Pagina",
     description:
@@ -63,6 +75,7 @@ const projects = [
   {
     type: "Webapplicatie",
     image: logoMijnNedbase,
+    mark: markNedbase,
     alt: "MijnNedbase",
     title: "MijnNedbase",
     client: "Nedbase",
@@ -81,6 +94,7 @@ const projects = [
   {
     type: "Website",
     image: logoIsoaAdvies,
+    mark: markIsoaAdvies,
     alt: "IsoAadvies",
     title: "IsoAadvies",
     client: "Isolatiebedrijf van mijn oom",
@@ -100,6 +114,7 @@ const projects = [
   {
     type: "Webapplicatie",
     image: logoEmergis,
+    mark: markEmergis,
     alt: "Emergis",
     title: "Emergis",
     client: "Emergis",
@@ -117,6 +132,7 @@ const projects = [
   {
     type: "Website",
     image: logoGardenConnect,
+    mark: markGardenConnect,
     alt: "Garden Connect Zeeland",
     title: "Garden Connect Zeeland",
     client: "Garden Connect Zeeland",
@@ -134,6 +150,7 @@ const projects = [
   {
     type: "Webapplicatie",
     image: logoYourSurprise,
+    mark: markYourSurprise,
     alt: "YourSurprise TIM",
     title: "YourSurprise - Theme Image Manager (TIM)",
     client: "YourSurprise",
@@ -152,6 +169,7 @@ const projects = [
   {
     type: "Data Science",
     image: logoSKC,
+    mark: markSKC,
     alt: "Strategisch Kenniscentrum Prototype",
     title: "Strategisch Kenniscentrum",
     client: "Strategisch Kenniscentrum",
@@ -171,6 +189,7 @@ const projects = [
   {
     type: "Data Science",
     image: logoYourSurprise,
+    mark: markYourSurprise,
     alt: "YourSurprise Data Science Project",
     title: "YourSurprise - Data Science",
     client: "YourSurprise",
@@ -196,6 +215,7 @@ const projects = [
   {
     type: "Webapplicatie",
     image: logoKledingbank,
+    mark: markKledingbank,
     alt: "Kledingbank Zeeland",
     title: "Kledingbank Zeeland",
     client: "Kledingbank Zeeland",

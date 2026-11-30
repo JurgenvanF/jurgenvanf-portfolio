@@ -221,6 +221,7 @@
 :root {
   --color-data-work: #15803d;
   --color-data-study: #1d4ed8;
+  --color-data-clients: #be185d;
   --color-finish-background: #3730a3;
   --modal-border: #d9d6f5;
   --modal-border-hover: #a5b4fc;
@@ -232,6 +233,7 @@
 .dark {
   --color-data-work: #4ade80;
   --color-data-study: #60a5fa;
+  --color-data-clients: #f472b6;
   --color-finish-background: #2b2780;
   --modal-border: #3b3f7a;
   --modal-border-hover: #6366f1;

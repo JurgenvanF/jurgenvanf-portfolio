@@ -195,7 +195,7 @@ $mobile: 1100px;
       gap: 6px;
       width: min(86vw, 340px);
       height: 100dvh;
-      padding: 88px 24px 28px;
+      padding: 76px 24px calc(20px + env(safe-area-inset-bottom));
       overflow-y: auto;
       background-color: var(--color-bg-navbar);
       box-shadow: var(--shadow-card);
@@ -221,12 +221,13 @@ $mobile: 1100px;
       order: 1;
       width: 100%;
       gap: 14px;
-      padding: 14px 14px;
+      padding: 9px 14px;
       border-left: 3px solid transparent;
       border-radius: 10px;
       font-family: var(--font-family-serif);
       font-size: var(--text-xl);
       font-weight: 400;
+      line-height: 1.3;
 
       svg {
         flex-shrink: 0;
@@ -257,7 +258,7 @@ $mobile: 1100px;
       gap: 12px;
       width: 100%;
       margin: auto 0 0;
-      padding: 14px 16px;
+      padding: 11px 16px;
       border: 1px solid var(--color-border-card);
       border-radius: 12px;
       font-size: var(--text-sm);
@@ -276,13 +277,13 @@ $mobile: 1100px;
       order: 3;
       display: flex;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 10px;
 
       a {
         display: grid;
         place-items: center;
-        width: 46px;
-        height: 46px;
+        width: 42px;
+        height: 42px;
         border: 1px solid var(--color-border-card);
         border-radius: 12px;
         color: var(--color-text-primary);
@@ -292,6 +293,33 @@ $mobile: 1100px;
     &__toggle {
       display: block;
       margin-right: -12px;
+    }
+
+    // Short screens (a phone with large browser bars): tighten the drawer so
+    // it never needs a scrollbar
+    @media (max-height: 560px) {
+      &__menu {
+        padding-top: 64px;
+        padding-bottom: calc(14px + env(safe-area-inset-bottom));
+      }
+
+      &__menu-title {
+        margin-bottom: 0.4rem;
+      }
+
+      &__link {
+        padding-top: 6px;
+        padding-bottom: 6px;
+      }
+
+      &__darkmode {
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+
+      &__menu-footer {
+        margin-top: 8px;
+      }
     }
   }
 }

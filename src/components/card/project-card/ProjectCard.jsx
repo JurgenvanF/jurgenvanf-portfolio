@@ -144,7 +144,15 @@ function ProjectCard({ project }) {
           onClick={closeOnBackdrop}
         >
           <div className="project-dialog__header">
-            <div>
+            <img
+              className="project-dialog__watermark"
+              src={project.mark}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+            />
+            <div className="project-dialog__heading">
               <span className="project-dialog__type">{project.type}</span>
               <h3 id={titleId} className="project-dialog__title">
                 {project.title}

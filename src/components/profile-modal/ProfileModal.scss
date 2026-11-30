@@ -185,15 +185,33 @@
 
   // Small screens: the panel sits above the text and the whole window scrolls
   @media (max-width: 760px) {
-    grid-template-columns: 1fr;
+    display: block;
     overflow-y: auto;
 
+    // The close button stays in view while the window scrolls: it sticks to the
+    // top and overlaps the panel below it through its negative bottom margin
+    &__close {
+      position: sticky;
+      top: 12px;
+      margin: 12px 12px -50px auto;
+    }
+
+    // The aside dissolves, so its parts become direct children of the window
+    // and the identity can stick to the top of the whole scrolling area
     &__aside {
+      display: contents;
+    }
+
+    &__identity {
+      position: sticky;
+      top: 0;
+      z-index: 1;
       display: grid;
-      grid-template-columns: 110px minmax(0, 1fr);
+      grid-template-columns: 96px minmax(0, 1fr);
       gap: 0 1.25rem;
       align-items: center;
-      padding: 1.5rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--color-finish-background);
     }
 
     &__picture {
@@ -202,7 +220,8 @@
 
     &__title {
       margin: 0;
-      padding-right: 2rem;
+      padding-right: 2.75rem;
+      font-size: var(--text-xl);
     }
 
     &__role {
@@ -210,8 +229,10 @@
     }
 
     &__info {
-      grid-column: 1 / -1;
-      margin-top: 1.25rem;
+      margin: 0;
+      padding: 1.25rem 1.5rem 1.5rem;
+      background: var(--color-finish-background);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
     }
 
     &__content {
