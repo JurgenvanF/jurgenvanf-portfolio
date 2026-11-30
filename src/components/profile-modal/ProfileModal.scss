@@ -187,9 +187,15 @@
   @media (max-width: 760px) {
     display: block;
     overflow-y: auto;
-    // The same purple as the panel at the top, so no light line shows at the
-    // rounded top edge; the text area below sets its own background
-    background: var(--color-finish-background);
+    // The upper half is the same purple as the panel at the top, so no light
+    // line shows at the rounded top edge. The lower half is the color of the
+    // text, so a phone that pulls the content past the end shows that color
+    // instead of purple. The text area sets its own background as well.
+    background: linear-gradient(
+      to bottom,
+      var(--color-finish-background) 50%,
+      var(--modal-background) 50%
+    );
 
     // The close button stays in view while the window scrolls: it sticks to the
     // top and overlaps the panel below it through its negative bottom margin.
