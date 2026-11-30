@@ -199,7 +199,9 @@
       top: 12px;
       right: auto;
       left: auto;
-      margin: 12px 14px -50px auto;
+      // 12px above + 38px high, minus 52px: the panel below starts 2px above the
+      // top edge, the same place where it sticks, so it never jumps
+      margin: 12px 14px -52px auto;
     }
 
     // The aside dissolves, so its parts become direct children of the window
