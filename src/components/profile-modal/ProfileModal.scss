@@ -209,14 +209,16 @@
     }
 
     &__identity {
+      // Sticks 2px above the top edge (the window clips it), so scrolling text
+      // can never show through a sub-pixel gap at the rounded top
       position: sticky;
-      top: 0;
+      top: -2px;
       z-index: 1;
       display: grid;
       grid-template-columns: 96px minmax(0, 1fr);
       gap: 0 1.25rem;
       align-items: center;
-      padding: 1.25rem 1.5rem;
+      padding: calc(1.25rem + 2px) 1.5rem 1.25rem;
       background: var(--color-finish-background);
     }
 
