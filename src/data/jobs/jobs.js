@@ -1,7 +1,7 @@
 // Official logos of the organisations, shown in the card header
 import infodatekLogo from "../../assets/orgs/infodatek-mark.svg";
 import nedbaseLogo from "../../assets/orgs/nedbase.svg";
-import yoursurpriseLogo from "../../assets/orgs/yoursurprise.svg";
+import yoursurpriseLogo from "../../assets/orgs/yoursurprise-mark.svg";
 
 const jobs = [
   {
@@ -15,21 +15,23 @@ const jobs = [
     date: "Augustus 2026 - heden",
     tag: "Fulltime",
     description:
-      "Als Product Owner bij Infodatek werk ik aan de ontwikkeling van digitale oplossingen die de samenwerking tussen klanten en organisatie verbeteren. Ik houd mij bezig met het vertalen van gebruikersbehoeften naar duidelijke requirements, het prioriteren van werkzaamheden en het verbinden van business, gebruikers en development. Hierbij combineer ik mijn technische achtergrond met mijn kennis van UX en digitale producten.",
+      "Sinds augustus 2026 ben ik Product Owner bij Infodatek, mijn eerste baan na mijn studie. Ik ben de eigenaar van een intern platform voor technische specialisten. Ik ontdek wat gebruikers echt nodig hebben, bepaal wat er gebouwd wordt en in welke volgorde, en zorg dat developers precies weten wat er van hen verwacht wordt. Waar nodig bouw ik zelf het gereedschap om dat werk te sturen.",
     focus: "Productontwikkeling",
     responsibilities: [
-      "Vertalen van gebruikerswensen en bedrijfsdoelen naar concrete requirements",
-      "Opstellen en beheren van user stories en backlog items",
-      "Prioriteren van werkzaamheden in samenwerking met stakeholders en het ontwikkelteam",
-      "Ondersteunen bij het verbeteren van digitale producten en gebruikerservaringen",
-      "Samenwerken met verschillende disciplines om waardevolle oplossingen te realiseren",
+      "Gebruikers en stakeholders bevragen en hun wensen omzetten in duidelijke tickets",
+      "Prioriteren in één geordende rij, met een vast afwegingskader",
+      "Een jaarroadmap bijhouden en tot drie weken vooruit plannen",
+      "Een idee tastbaar maken met een klikbaar voorbeeld voordat er gebouwd wordt",
+      "Na oplevering navragen of het probleem echt is opgelost",
     ],
     achievements: [
-      "Gestart als Product Owner binnen een omgeving gericht op digitale dienstverlening",
-      "Verantwoordelijk voor het verbinden van gebruikersbehoeften met technische mogelijkheden",
-      "Ervaring opgedaan met productontwikkeling, stakeholdermanagement en Agile werken",
+      "Handmatig werk uit een belangrijk proces gehaald, met een duidelijk resultaat in cijfers",
+      "Een ingewikkeld proces omgezet naar een eenvoudige tool, met een klikbaar voorbeeld vooraf",
+      "Een roadmap met vaste datums ingevoerd, waar die eerder ontbraken",
+      "Gebruikers bevraagd en hun wensen vastgelegd in profielen",
+      "Mijn plannen gepresenteerd aan de directie",
     ],
-    tech: ["Claude", "Agile / Scrum", "UX Research", "Product Management"],
+    tech: ["Claude", "Agile / Scrum", "Roadmapping", "Prioriteren", "UX Research", "Product Management"],
   },
   {
     id: "nedbase",

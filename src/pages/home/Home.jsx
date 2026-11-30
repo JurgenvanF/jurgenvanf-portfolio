@@ -5,6 +5,8 @@ import {
   GraduationCap,
   Briefcase,
   Folder,
+  Compass,
+  ArrowRight,
   Mail,
   Github,
   Linkedin,
@@ -20,6 +22,7 @@ import CtaPanel from "../../components/cta-panel/CtaPanel";
 import AboutTeaser from "../../components/about-teaser/AboutTeaser";
 import RouteCard from "./RouteCard";
 import jobs from "../../data/jobs/jobs";
+import { WORKING_STEPS } from "../../data/way-of-working";
 import usePageTitle from "../../hooks/usePageTitle";
 import {
   projectCount,
@@ -35,27 +38,6 @@ import {
   DEGREE,
   OPEN_TO_WORK,
 } from "../../data/contact";
-
-// How I work as a Product Owner, taken from the responsibilities of the role
-// and from what I did during my internships
-const APPROACH = [
-  {
-    title: "Luisteren",
-    text: "Ik haal wensen op bij gebruikers en stakeholders. Bij Nedbase en YourSurprise deed ik dat in interviews met de afdelingen.",
-  },
-  {
-    title: "Vertalen",
-    text: "Gebruikerswensen en bedrijfsdoelen worden concrete requirements, user stories en backlog items.",
-  },
-  {
-    title: "Prioriteren",
-    text: "Samen met stakeholders en het ontwikkelteam bepaal ik wat er het eerst gebouwd wordt.",
-  },
-  {
-    title: "Verbinden",
-    text: "Met mijn technische achtergrond en kennis van UX verbind ik business, gebruikers en development.",
-  },
-];
 
 const PRODUCT_SKILLS = [
   "Product Management",
@@ -213,9 +195,16 @@ function Home() {
         <SectionHeading
           eyebrow="Werkwijze"
           title="Hoe ik als Product Owner werk"
+          subtitle="Vijf stappen waarin ik waarde toevoeg, elk met wat het jouw team oplevert."
           id="approach-title"
         />
-        <ProcessSteps steps={APPROACH} />
+        <ProcessSteps steps={WORKING_STEPS} />
+        <p className="home__more-link">
+          <Link to="/werkwijze">
+            Bekijk mijn aanpak, met drie voorbeelden in cijfers
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+        </p>
       </section>
 
       <div className="home-section">
@@ -230,10 +219,18 @@ function Home() {
         />
         <nav className="home__routes" aria-label="Pagina's">
           <RouteCard
+            to="/werkwijze"
+            theme="approach"
+            icon={Compass}
+            number="01"
+            title="Werkwijze"
+            text="Hoe ik werk als Product Owner, met drie voorbeelden"
+          />
+          <RouteCard
             to="/beroep"
             theme="profession"
             icon={Briefcase}
-            number="01"
+            number="02"
             title="Beroep"
             text="Mijn rol als Product Owner en de ervaring die daaraan voorafging"
           />
@@ -241,7 +238,7 @@ function Home() {
             to="/opleiding"
             theme="education"
             icon={GraduationCap}
-            number="02"
+            number="03"
             title="Opleiding"
             text="Onderzoek, UX en software: de basis onder mijn werk"
           />
@@ -249,7 +246,7 @@ function Home() {
             to="/projecten"
             theme="projects"
             icon={Folder}
-            number="03"
+            number="04"
             title="Projecten"
             text="Producten die ik heb ontworpen en gebouwd"
           />

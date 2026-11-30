@@ -26,7 +26,7 @@
     gap: 2.5rem 4rem;
     width: 100%;
     margin: 0;
-    padding: clamp(3rem, 6vw, 5rem)
+    padding: var(--pad-hero-y)
       max(4%, calc((100% - var(--page-width, var(--content-width))) / 2));
     background: var(--hero-bg, #0a1446);
 
@@ -47,7 +47,7 @@
     .page-header__title {
       color: #ffffff;
       // A little smaller than on a plain header, so every title fits in two lines
-      font-size: clamp(2.5rem, 5.4vw, 4.5rem);
+      font-size: var(--fs-page-title-hero);
     }
 
     .page-header__subtitle {
@@ -103,7 +103,7 @@
     margin: 0;
     color: var(--accent-title);
     font-family: var(--font-family-serif);
-    font-size: clamp(2.75rem, 7vw, 4.75rem);
+    font-size: var(--fs-page-title);
     font-weight: 400;
     letter-spacing: -0.025em;
     line-height: 1.05;

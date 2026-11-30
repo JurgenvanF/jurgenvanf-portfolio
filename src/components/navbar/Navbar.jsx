@@ -7,6 +7,7 @@ import {
   GraduationCap,
   Briefcase,
   Folder,
+  Compass,
   Sun,
   Moon,
   Mail,
@@ -22,6 +23,12 @@ import "./Navbar.scss";
 // "theme" picks the accent color of the active link; Home uses the brand color
 const NAV_ITEMS = [
   { to: "/", label: "Home", icon: <User /> },
+  {
+    to: "/werkwijze",
+    label: "Werkwijze",
+    icon: <Compass />,
+    theme: "approach",
+  },
   {
     to: "/beroep",
     label: "Beroep",

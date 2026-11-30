@@ -1,5 +1,5 @@
 .card-header {
-  padding: var(--card-header-padding-top) 30px 22px;
+  padding: var(--card-header-padding-top) var(--pad-card-x) 22px;
   background: var(--accent-header-bg);
   border-radius: var(--radius-card) var(--radius-card) 0 0;
   transition: all 0.2s ease;
@@ -59,11 +59,11 @@
   &__watermark {
     position: absolute;
     top: 50%;
-    right: -4%;
+    right: -3%;
     z-index: 0;
     width: auto;
     max-width: 60%;
-    height: 160%;
+    height: 135%;
     object-fit: contain;
     object-position: right center;
     transform: translateY(-50%);
@@ -72,6 +72,9 @@
     mix-blend-mode: multiply;
     pointer-events: none;
     user-select: none;
+    transition:
+      opacity 0.4s ease,
+      filter 0.4s ease;
   }
 
   &__subtitle {
@@ -110,4 +113,30 @@
   opacity: 0.1;
   filter: grayscale(1) invert(1);
   mix-blend-mode: screen;
+}
+
+// With a mouse, the logo gets its own colors when you point anywhere at the card
+@media (hover: hover) {
+  .card__wrapper:hover .card-header__watermark {
+    opacity: 0.55;
+    filter: none;
+  }
+
+  .dark .card__wrapper:hover .card-header__watermark {
+    opacity: 0.6;
+    mix-blend-mode: normal;
+  }
+}
+
+// Touch screens: the logo has its colors as long as a finger is on the card
+@media (hover: none) {
+  .card__wrapper--touched .card-header__watermark {
+    opacity: 0.55;
+    filter: none;
+  }
+
+  .dark .card__wrapper--touched .card-header__watermark {
+    opacity: 0.6;
+    mix-blend-mode: normal;
+  }
 }

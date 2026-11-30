@@ -31,8 +31,8 @@
   }
 
   &--lg {
-    height: 3.25rem;
-    padding: 0 1.75rem;
+    height: var(--btn-lg-height);
+    padding: 0 var(--btn-lg-pad);
     font-size: var(--text-base);
   }
 

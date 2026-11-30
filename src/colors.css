@@ -279,3 +279,28 @@
   --hero-bg: #3b1d0a;
   --hero-accent: #fed7aa;
 }
+
+/* Approach is raspberry, so it differs from the indigo brand (Home), the blue
+   of education, the green of profession and the orange of projects */
+[data-theme="approach"] {
+  --accent-gradient: #be185d;
+  --accent-title: #be185d;
+  --accent-header-bg: #fdf0f6;
+  --accent-level-bg: #be185d;
+  --accent-bullet: #be185d;
+  --accent-focus-border: #be185d;
+  --accent-card-bg: #fdf0f6;
+  --accent-border-hover: #be185d;
+  --hero-bg: #4a0d28;
+  --hero-accent: #fbcfe8;
+}
+
+.dark [data-theme="approach"] {
+  --accent-gradient: #be185d;
+  --accent-title: #f9a8d4;
+  --accent-header-bg: #3a1227;
+  --accent-bullet: #f9a8d4;
+  --accent-focus-border: #f9a8d4;
+  --accent-card-bg: #3a1227;
+  --accent-border-hover: #f9a8d4;
+}

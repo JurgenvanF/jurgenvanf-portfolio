@@ -11,6 +11,7 @@ import {
 
 const PAGES = [
   { to: "/", label: "Home" },
+  { to: "/werkwijze", label: "Werkwijze" },
   { to: "/beroep", label: "Beroep" },
   { to: "/opleiding", label: "Opleiding" },
   { to: "/projecten", label: "Projecten" },

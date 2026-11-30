@@ -105,7 +105,7 @@ function ProfileModal({ isModalOpen, closeModal }) {
             Mijn technische achtergrond komt uit front-end development. Als Product Owner gebruik ik die om de brug te slaan tussen gebruikers, business en development. Ik vind het belangrijk om zowel technisch als conceptueel te denken, zodat ideeën niet alleen mooi aanvoelen, maar ook goed functioneren.
           </p>
           <p>
-            Als Product Owner combineer ik mijn technische achtergrond met mijn kennis van UX en digitale producten. Ik wil me blijven ontwikkelen in het vertalen van gebruikersbehoeften naar producten die echt waarde leveren.
+            Sinds augustus 2026 ben ik Product Owner bij Infodatek, mijn eerste baan. Ik werk in vijf stappen: begrijpen wat gebruikers echt nodig hebben, het tastbaar maken voordat er gebouwd wordt, kiezen en zeggen waarom, opleveren met duidelijke tickets, en navragen of het werkt. Ik wil me blijven ontwikkelen in het vertalen van gebruikersbehoeften naar producten die echt waarde leveren.
           </p>
 
           <h3 className="profile-modal__heading">Buiten werk</h3>

@@ -6,7 +6,7 @@
   gap: 2rem 3rem;
   width: min(92%, var(--content-width));
   margin: 0 auto;
-  padding: clamp(2.5rem, 6vw, 4.5rem);
+  padding: var(--pad-cta);
   overflow: hidden;
   border-radius: 24px;
   background: var(--accent-gradient, var(--color-finish-background));

@@ -26,6 +26,87 @@
   --radius-card: 16px;
   --radius-control: 12px;
   --reading-width: 68ch;
+
+  /* Sizes that become smaller on tablets and phones (see the media queries below) */
+  --fs-hero-title: clamp(3rem, 7vw, 5.5rem);
+  --fs-page-title: clamp(2.75rem, 7vw, 4.75rem);
+  --fs-page-title-hero: clamp(2.5rem, 5.4vw, 4.5rem);
+  --fs-section-title: clamp(2rem, 4.2vw, 3rem);
+  --fs-big-number: clamp(3rem, 6vw, 4.5rem);
+  --fs-stack-number: clamp(2.5rem, 4vw, 3.5rem);
+  --fs-step-number: 2.75rem;
+  --fs-case-title: clamp(1.5rem, 2.6vw, 2rem);
+  --fs-route-title: clamp(1.75rem, 3vw, 2.25rem);
+  --pad-card-x: 30px;
+  --pad-panel: 2rem;
+  --pad-hero-y: clamp(3rem, 6vw, 5rem);
+  --pad-hero-top: clamp(2.5rem, 6vw, 5rem);
+  --pad-band-home: clamp(4rem, 8vw, 6rem);
+  --pad-band: clamp(3.5rem, 7vw, 5.5rem);
+  --pad-cta: clamp(2.5rem, 6vw, 4.5rem);
+  --pad-footer-top: 4rem;
+  --gap-heading: 3rem;
+  --gap-timeline: 30px;
+  --btn-lg-height: 3.25rem;
+  --btn-lg-pad: 1.75rem;
+}
+
+/* Tablets: a little smaller. Nothing changes from 901px up. */
+@media (max-width: 900px) {
+  :root {
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --space-section: clamp(3.5rem, 8vw, 4.5rem);
+    --fs-hero-title: clamp(2.75rem, 7vw, 3.5rem);
+    --fs-page-title: clamp(2.5rem, 7vw, 3.5rem);
+    --fs-page-title-hero: clamp(2.5rem, 6vw, 3.5rem);
+    --fs-section-title: clamp(1.75rem, 4.2vw, 2.5rem);
+    --fs-big-number: clamp(2.75rem, 6vw, 3.5rem);
+    --pad-panel: 1.5rem;
+    --pad-band-home: clamp(3rem, 7vw, 4.5rem);
+    --pad-band: clamp(3rem, 7vw, 4.5rem);
+    --gap-heading: 2.25rem;
+  }
+}
+
+/* Phones: noticeably smaller text and tighter spacing, so more fits on a small
+   screen (an iPhone SE is 375 by 667) */
+@media (max-width: 600px) {
+  :root {
+    --text-xs: 0.8125rem;
+    --text-sm: 0.875rem;
+    --text-base: 0.9375rem;
+    --text-lg: 1.0625rem;
+    --text-xl: 1.125rem;
+    --text-2xl: 1.3125rem;
+    --text-3xl: clamp(1.5rem, 6.5vw, 1.875rem);
+    --line-height: 1.55;
+    --space-section: 3.25rem;
+    --hero-height: 60px;
+    --fs-hero-title: 2.25rem;
+    --fs-page-title: 2.125rem;
+    --fs-page-title-hero: 2.125rem;
+    --fs-section-title: 1.625rem;
+    --fs-big-number: 2.5rem;
+    --fs-stack-number: 2.25rem;
+    --fs-step-number: 2rem;
+    --fs-case-title: 1.3rem;
+    --fs-route-title: 1.5rem;
+    --pad-card-x: 18px;
+    --pad-panel: 1.25rem;
+    --pad-hero-y: 2.25rem;
+    --pad-hero-top: 1.25rem;
+    --pad-band-home: 2.75rem;
+    --pad-band: 2.75rem;
+    --pad-cta: 1.75rem;
+    --pad-footer-top: 2.5rem;
+    --gap-heading: 1.75rem;
+    --gap-timeline: 14px;
+    --btn-lg-height: 2.75rem;
+    --btn-lg-pad: 1.25rem;
+  }
 }
 
 html {
@@ -58,7 +139,7 @@ body {
   flex: 1;
   flex-direction: column;
   overflow-x: hidden;
-  margin-top: 72px;
+  margin-top: calc(var(--hero-height) + 2px);
   text-align: center;
   color: var(--color-text-primary);
 }

@@ -12,7 +12,7 @@ $stack: 960px; // below this width the hero becomes a single column
   gap: 3rem 4rem;
   width: min(92%, var(--content-width));
   margin: 0 auto;
-  padding: clamp(2.5rem, 6vw, 5rem) 0 0;
+  padding: var(--pad-hero-top) 0 0;
   text-align: left;
 
   // A quiet dotted texture behind the photo
@@ -58,7 +58,7 @@ $stack: 960px; // below this width the hero becomes a single column
     margin: 0;
     color: var(--title-home);
     font-family: var(--font-family-serif);
-    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-size: var(--fs-hero-title);
     font-weight: 400;
     letter-spacing: -0.03em;
     line-height: 1;
@@ -143,8 +143,28 @@ $stack: 960px; // below this width the hero becomes a single column
 
   // A full width tinted band that sets a section apart
   &--band {
-    padding: clamp(4rem, 8vw, 6rem) 0;
+    padding: var(--pad-band-home) 0;
     background: var(--color-bg-band);
+  }
+}
+
+// A link under the steps to the page with the full approach
+.home__more-link {
+  width: min(92%, var(--content-width));
+  margin: 2.5rem auto 0;
+  text-align: left;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-brand);
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
   }
 }
 
@@ -163,7 +183,7 @@ $stack: 960px; // below this width the hero becomes a single column
 .route-card {
   display: flex;
   flex-direction: column;
-  padding: 2rem;
+  padding: var(--pad-panel);
   border: 1px solid var(--color-border-card);
   border-top: 4px solid var(--accent-gradient);
   border-radius: var(--radius-card);
@@ -206,7 +226,7 @@ $stack: 960px; // below this width the hero becomes a single column
     margin: 1.75rem 0 0;
     color: var(--color-text-primary);
     font-family: var(--font-family-serif);
-    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-size: var(--fs-route-title);
     font-weight: 400;
     letter-spacing: -0.02em;
     line-height: 1.1;

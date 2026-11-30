@@ -6,6 +6,7 @@ import Footer from "./components/footer/Footer.jsx";
 import ErrorBoundary from "./components/error-boundary/ErrorBoundary.jsx";
 
 const Education = lazy(() => import("./pages/education/Education.jsx"));
+const Approach = lazy(() => import("./pages/approach/Approach.jsx"));
 const Profession = lazy(() => import("./pages/profession/Profession.jsx"));
 const Projects = lazy(() => import("./pages/projects/Projects.jsx"));
 const NotFound = lazy(() => import("./pages/error/NotFound.jsx"));
@@ -47,6 +48,7 @@ function AppContent() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/opleiding" element={<Education />} />
+              <Route path="/werkwijze" element={<Approach />} />
               <Route path="/beroep" element={<Profession />} />
               <Route path="/projecten" element={<Projects />} />
               <Route path="*" element={<NotFound />} />

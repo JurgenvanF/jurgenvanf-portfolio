@@ -9,6 +9,10 @@
     width: min(100%, 300px);
   }
 
+  @media (max-width: 600px) {
+    width: min(100%, 230px);
+  }
+
   // A tinted block, offset behind the photo
   &::before {
     content: "";

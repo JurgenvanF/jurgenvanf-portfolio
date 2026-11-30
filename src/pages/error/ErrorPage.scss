@@ -57,7 +57,7 @@
     margin: 0;
     color: var(--title-home);
     font-family: var(--font-family-serif);
-    font-size: clamp(2.75rem, 7vw, 4.75rem);
+    font-size: var(--fs-page-title);
     font-weight: 400;
     letter-spacing: -0.025em;
     line-height: 1.05;

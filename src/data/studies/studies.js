@@ -1,6 +1,6 @@
 // Official logos of the schools, shown in the card header
-import tilburgLogo from "../../assets/orgs/tilburg-university.svg";
-import hzLogo from "../../assets/orgs/hz.svg";
+import tilburgLogo from "../../assets/orgs/tilburg-mark.svg";
+import hzLogo from "../../assets/orgs/hz-mark.svg";
 import tilburgClass from "../../assets/class-tilburg.jpg";
 import hzClass from "../../assets/class-hz.jpg";
 

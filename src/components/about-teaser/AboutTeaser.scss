@@ -58,7 +58,7 @@
     margin: 0 0 1.5rem;
     color: var(--color-text-primary);
     font-family: var(--font-family-serif);
-    font-size: clamp(2rem, 4.2vw, 3rem);
+    font-size: var(--fs-section-title);
     font-weight: 400;
     letter-spacing: -0.02em;
     line-height: 1.12;
@@ -81,6 +81,10 @@
     &__photo {
       justify-self: start;
       width: min(100%, 320px);
+
+      @media (max-width: 600px) {
+        width: min(100%, 240px);
+      }
     }
   }
 }

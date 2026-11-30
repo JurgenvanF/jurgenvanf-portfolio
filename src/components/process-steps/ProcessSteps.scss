@@ -1,16 +1,12 @@
 .process-steps {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 2.5rem;
   width: min(92%, var(--content-width));
   margin: 0 auto;
   padding: 0;
   list-style: none;
   text-align: left;
-
-  @media (max-width: 960px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 
   @media (max-width: 560px) {
     grid-template-columns: minmax(0, 1fr);
@@ -27,9 +23,19 @@
     display: block;
     color: var(--color-brand);
     font-family: var(--font-family-serif);
-    font-size: 2.75rem;
+    font-size: var(--fs-step-number);
     letter-spacing: -0.02em;
     line-height: 1;
+  }
+
+  // A label such as a month, set small above the title
+  &__number--label {
+    font-family: var(--font-family);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 2.75rem;
+    text-transform: uppercase;
   }
 
   &__title {
@@ -43,5 +49,25 @@
     margin: 0;
     font-size: var(--text-base);
     line-height: 1.65;
+  }
+
+  // A concrete example from practice, under the text of the step
+  &__example {
+    margin: 1rem 0 0;
+    padding: 0.75rem 0 0 0.9rem;
+    border-left: 3px solid color-mix(in srgb, var(--color-brand) 35%, transparent);
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+
+    span {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: var(--color-brand);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
   }
 }

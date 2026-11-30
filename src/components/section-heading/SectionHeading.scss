@@ -2,7 +2,7 @@
 // subtitle, all aligned to the left edge of the content.
 .section-heading {
   width: min(92%, var(--content-width));
-  margin: 0 auto 3rem;
+  margin: 0 auto var(--gap-heading);
   text-align: left;
 
   &__eyebrow {
@@ -29,7 +29,7 @@
     margin: 0;
     color: var(--color-text-primary);
     font-family: var(--font-family-serif);
-    font-size: clamp(2rem, 4.2vw, 3rem);
+    font-size: var(--fs-section-title);
     font-weight: 400;
     letter-spacing: -0.02em;
     line-height: 1.12;
