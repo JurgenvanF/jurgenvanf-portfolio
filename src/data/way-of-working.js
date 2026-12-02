@@ -39,6 +39,22 @@ export const WORKING_STEPS = [
   },
 ];
 
+// The five steps as one sentence for the home page: strings are plain text,
+// objects are a marked step (numbered like WORKING_STEPS)
+export const APPROACH_SENTENCE = [
+  "Ik ",
+  { words: "begrijp", step: 1 },
+  " wat gebruikers echt nodig hebben, ",
+  { words: "maak het tastbaar", step: 2 },
+  " voordat er een regel code geschreven wordt, ",
+  { words: "kies", step: 3 },
+  " wat het meeste oplevert, ",
+  { words: "maak helder wat er gebouwd wordt", step: 4 },
+  " en ",
+  { words: "leer", step: 5 },
+  " wat echt werkt.",
+];
+
 // Three examples in the same form: what I saw, what I chose, what it brought
 export const CASES = [
   {

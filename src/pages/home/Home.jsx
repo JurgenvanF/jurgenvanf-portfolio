@@ -16,13 +16,13 @@ import HeroPhoto from "../../components/hero-photo/HeroPhoto";
 import ProfileModal from "../../components/profile-modal/ProfileModal";
 import Button from "../../components/button/Button";
 import SectionHeading from "../../components/section-heading/SectionHeading";
-import ProcessSteps from "../../components/process-steps/ProcessSteps";
 import StatCard, { StatGrid } from "../../components/stat-card/StatCard";
 import CtaPanel from "../../components/cta-panel/CtaPanel";
 import AboutTeaser from "../../components/about-teaser/AboutTeaser";
 import RouteCard from "./RouteCard";
 import jobs from "../../data/jobs/jobs";
-import { WORKING_STEPS } from "../../data/way-of-working";
+import { WORKING_STEPS, APPROACH_SENTENCE } from "../../data/way-of-working";
+import StepSentence from "../../components/step-sentence/StepSentence";
 import usePageTitle from "../../hooks/usePageTitle";
 import {
   projectCount,
@@ -195,13 +195,13 @@ function Home() {
         <SectionHeading
           eyebrow="Werkwijze"
           title="Hoe ik als Product Owner werk"
-          subtitle="Vijf stappen waarin ik waarde toevoeg, elk met wat het jouw team oplevert."
+          subtitle="Vijf stappen waarin ik waarde toevoeg aan jouw team."
           id="approach-title"
         />
-        <ProcessSteps steps={WORKING_STEPS} />
+        <StepSentence parts={APPROACH_SENTENCE} steps={WORKING_STEPS} />
         <p className="home__more-link">
           <Link to="/werkwijze">
-            Bekijk mijn aanpak, met drie voorbeelden in cijfers
+            Lees per stap wat ik doe, met drie voorbeelden in cijfers
             <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </p>
