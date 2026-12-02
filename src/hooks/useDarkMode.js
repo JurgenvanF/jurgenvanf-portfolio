@@ -27,18 +27,36 @@ export default function useDarkMode() {
   useEffect(() => {
     const root = document.documentElement;
 
-    // Switching themes fades every color; the first render must not animate
-    if (!isFirstRun.current) {
+    const applyTheme = () => root.classList.toggle("dark", darkMode);
+
+    // The first render must not animate
+    if (isFirstRun.current) {
+      isFirstRun.current = false;
+      applyTheme();
+      return;
+    }
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (reducedMotion) {
+      applyTheme();
+    } else if (document.startViewTransition) {
+      // The browser cross-fades one picture of the old page into one of the
+      // new page, so text and background change at exactly the same speed,
+      // also on a phone. See ::view-transition-* in index.css.
+      document.startViewTransition(applyTheme);
+    } else {
+      // Older browsers: fade every color on its own for a moment
       root.classList.add("theme-fading");
       clearTimeout(fadeTimer.current);
       fadeTimer.current = setTimeout(
         () => root.classList.remove("theme-fading"),
         FADE_MS,
       );
+      applyTheme();
     }
-    isFirstRun.current = false;
-
-    root.classList.toggle("dark", darkMode);
   }, [darkMode]);
 
   useEffect(() => () => clearTimeout(fadeTimer.current), []);

@@ -175,8 +175,16 @@ h1 {
   outline-offset: 2px;
 }
 
-/* While the theme switches (see useDarkMode), every color fades from light to
-   dark instead of jumping. The class is only there for a moment. */
+/* Switching theme: the whole page cross-fades as one picture (see
+   useDarkMode), so everything changes at the same speed */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: ease;
+}
+
+/* Fallback for browsers without view transitions: every color fades on its
+   own for a moment. The class is only there during the switch. */
 .theme-fading,
 .theme-fading *,
 .theme-fading *::before,
